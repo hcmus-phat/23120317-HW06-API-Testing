@@ -1,3 +1,5 @@
+2d3b68c | 2026-12-03 15:27:17 +0700 | hcmus-phat | generator: self-drawn architecture diagram (draw.io), linked in DESIGN.md and report
+a750af0 | 2026-12-03 10:53:22 +0700 | hcmus-phat | docs: update git log
 d472e85 | 2026-12-03 10:53:22 +0700 | hcmus-phat | evidence: Postman Console screenshot (X-Student-Id header + log) and collection pre-request script
 1e055f7 | 2026-12-03 10:43:26 +0700 | hcmus-phat | docs: git commit log (text)
 0f9e7ac | 2026-12-03 10:43:26 +0700 | hcmus-phat | docs: CI/CD report with sample runs A/B/C, issue links #25-#40, issue page captures, PDFs
