@@ -1,0 +1,7 @@
+# Course materials (not redistributed)
+*.pdf
+!docs/*.pdf
+!docs/**/*.pdf
+AI Templates-*/
+node_modules/
+.env
