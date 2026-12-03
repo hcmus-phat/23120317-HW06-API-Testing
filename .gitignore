@@ -5,3 +5,4 @@
 AI Templates-*/
 node_modules/
 .env
+*.zip
