@@ -1,8 +1,10 @@
 # AI-driven API test generator — design (G9.5 Create)
 
-> **Diagram:** `generator/diagram.png` must be **drawn by the student** (draw.io / Excalidraw / paper),
-> following the components and flow listed below. The HW06 anti-cheat rule forbids an AI-generated diagram,
-> so this repo only gives the component list; no AI-generated picture is included.
+## Diagram (drawn by the student in draw.io)
+
+![Generator architecture](diagram.png)
+
+Solid arrows = main pipeline C1 → C8; dashed arrows = feedback loops (C5 → C3 audit findings become new rules, C8 → C5 a missed bug becomes an EXT case) and the prompt/response exchange with the LLM. Colours: blue = deterministic code, purple = AI, orange = human, green = execution.
 
 ## Components (boxes to draw)
 

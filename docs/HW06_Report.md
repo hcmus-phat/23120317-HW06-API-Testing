@@ -172,12 +172,14 @@ See `docs/CICD_Report.md`. Pipeline: checkout test repo + SUT → `npm ci` → s
 
 ## 10. Agent Skill — AI-driven test generator (G9.5)
 
-`generator/SKILL.md` (reusable Claude Code skill), `generator/api_test_generator.py` (spec parser + rule-based EP/BVA, FR-10 transition table, SEC catalogue, optional 4-step LLM chain, Postman skeleton export), `generator/DESIGN.md` (components + pseudocode). Example output for the three APIs: `generator/out/`. The diagram `generator/diagram.png` is **drawn by the student** (anti-AI-cheat rule).
+`generator/SKILL.md` (reusable Claude Code skill), `generator/api_test_generator.py` (spec parser + rule-based EP/BVA, FR-10 transition table, SEC catalogue, optional 4-step LLM chain, Postman skeleton export), `generator/DESIGN.md` (components + pseudocode). Example output for the three APIs: `generator/out/`. The diagram `generator/diagram.png` is **drawn by the student** in draw.io (anti-AI-cheat rule):
+
+![Generator diagram](../generator/diagram.png)
 
 ## 11. Items the student must still do by hand (anti-AI-cheat)
 
 - [x] Screenshot of the **Postman Console** showing `[X-Student-Id=23120317] …` → §8.1, `evidence/postman_console_x_student_id.png`.
-- [ ] **Self-drawn** generator diagram → `generator/diagram.png` (components C1–C8 in `generator/DESIGN.md`).
+- [x] **Self-drawn** generator diagram → `generator/diagram.png` (§10).
 - [ ] Optional: Postman workspace / monitor / mock server screenshots if you want to claim them.
 - [ ] Review the AI Critique and Audit wording (`docs/AI_Audit_Report.md`) — it must be your own reflection.
 

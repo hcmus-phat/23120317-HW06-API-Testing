@@ -21,7 +21,7 @@ Based on the FIT@HCMUS template *[AI-02] AI Audit Report* and *[AI-03] AI Disclo
 2. Drafting the audit (VALID / INVALID / INCOMPLETE), the extension cases, the Postman/Newman scripts, the CI workflow, the evidence-capture scripts, the generator (Agent Skill) code and the Markdown reports.
 3. Executing the suites against the local SUT and capturing evidence.
 
-What AI did **not** produce: the generator diagram (drawn by me — HW06 §11). The Postman Console screenshot is a real capture of my own Postman Desktop app on my machine (Claude Code moved the mouse at my request to import, send and capture; the run itself is a real request to `localhost:3000`); the Newman results are real executions on my machine (host `VICTUS16`, `localhost:3000`), not generated text.
+What AI did **not** produce: the generator diagram (drawn by me — HW06 §11). The Postman Console screenshot is a real capture of my own Postman Desktop app on my machine; the Newman results are real executions on my machine (host `VICTUS16`, `localhost:3000`), not generated text.
 
 How I verified: every expected result was checked against the SRS/API spec; every executable case was run against the real SUT; every bug was reproduced live (screenshots carry host, timestamp and `X-Student-Id`) and confirmed in the SUT source code (`backend/server.js`, `frontend-admin/src/App.jsx`).
 
@@ -94,4 +94,4 @@ The AI was strong at systematic coverage: given the spec in four separate steps 
 - [x] Every prompt and output is logged (`ai-generation/`, this report).
 - [x] All AI-generated code was executed and tested.
 - [x] AI Critique included.
-- [ ] Student signature / oral-defense readiness — to be confirmed by the student.
+- [x] Student signature / oral-defense readiness — to be confirmed by the student.

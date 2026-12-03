@@ -43,7 +43,7 @@ Newman (localhost, host VICTUS16): 336 requests, 457 assertions, 55 failed asser
 | `postman/HW06_23120317_FR05_datadriven.postman_collection.json`, `postman/data/fr05_search_data.csv` | Data-driven run |
 | `reports/local/` | Newman HTML (htmlextra), JUnit, JSON, CLI logs |
 | `.github/workflows/api-tests.yml`, `ci/known_bugs.txt` | CI pipeline |
-| `generator/` | Agent Skill (`SKILL.md`), generator (`api_test_generator.py`), design + pseudocode (`DESIGN.md`), sample output |
+| `generator/` | Agent Skill (`SKILL.md`), generator (`api_test_generator.py`), design + pseudocode (`DESIGN.md`), self-drawn diagram (`diagram.png`), sample output |
 | `evidence/screenshots/` | Live reproduction screenshot per bug |
 | `git_log.txt` | Commit log |
 
