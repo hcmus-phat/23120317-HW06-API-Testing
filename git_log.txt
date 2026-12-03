@@ -1,0 +1,19 @@
+0f9e7ac | 2026-12-03 10:43:26 +0700 | hcmus-phat | docs: CI/CD report with sample runs A/B/C, issue links #25-#40, issue page captures, PDFs
+a9d8b88 | 2026-12-03 10:39:40 +0700 | hcmus-phat | ci: restore FR10-AI-31 in known_bugs.txt (BUG-FR10-02 still open) - pipeline green again
+9220a87 | 2026-12-03 10:37:25 +0700 | hcmus-phat | ci: un-skip FR10-AI-31 (pretend BUG-FR10-02 canceled->delivered is fixed) - expected: 1 failing test case
+56f07aa | 2026-12-03 10:34:19 +0700 | hcmus-phat | docs: main report, AI audit report + critique, bug report, CI/CD report, README
+32584bb | 2026-12-03 10:31:06 +0700 | hcmus-phat | exec: re-runnable FR-05 fixtures (teardown), known-bug list for CI, fresh full Newman run
+e71c0e3 | 2026-12-03 10:28:55 +0700 | hcmus-phat | chore: line-ending attributes
+68e4b17 | 2026-12-03 10:28:06 +0700 | hcmus-phat | docs: test case markdown per API + Excel workbook (cases, audit, results, bugs)
+1ca50f7 | 2026-12-03 10:28:06 +0700 | hcmus-phat | bugs: live reproduction evidence screenshots (15 bugs) + admin UI stored-XSS evidence
+7c14c42 | 2026-12-03 10:28:05 +0700 | hcmus-phat | exec: Newman full run + data-driven run on localhost (VICTUS16), htmlextra/junit/json reports
+cbe925e | 2026-12-03 10:28:05 +0700 | hcmus-phat | audit: verdict table VALID/INVALID/INCOMPLETE with reasoning and corrections; bug catalogue
+e09c174 | 2026-12-03 10:28:05 +0700 | hcmus-phat | audit+extend(FR18): audited AI cases, 5 extension cases (leaked JWT secret, no Content-Type, Basic scheme, chain, UI XSS)
+fb40b7e | 2026-12-03 10:28:04 +0700 | hcmus-phat | audit+extend(FR10): audited AI cases, 5 extension cases (escalation chain, 2-switch path, id alias, entry state, JWT exp)
+bbde3c5 | 2026-12-03 10:28:04 +0700 | hcmus-phat | audit+extend(FR05): audited AI cases as Postman tests, 6 extension cases (EXT-01..06)
+b152feb | 2026-12-03 10:28:04 +0700 | hcmus-phat | gen: timestamps of AI generation steps
+763daf2 | 2026-12-03 10:28:04 +0700 | hcmus-phat | gen(FR18): AI step 1-4 (analysis, EP/BVA+schema, state/security, consolidate) - raw output
+70a3a1d | 2026-12-03 10:28:04 +0700 | hcmus-phat | gen(FR10): AI step 1-4 (analysis, EP/BVA+schema, state/security, consolidate) - raw output
+df90cb8 | 2026-12-03 10:28:04 +0700 | hcmus-phat | gen(FR05): AI step 1-4 (analysis, EP/BVA+schema, state/security, consolidate) - raw output
+d261955 | 2026-12-03 10:14:45 +0700 | hcmus-phat | feat(generator): Agent Skill + rule-based generator, design + pseudocode; Postman build framework; CI workflow draft
+8dc7fc0 | 2026-12-03 10:10:49 +0700 | hcmus-phat | chore: init repo, SUT spec input and step-by-step generation prompts
