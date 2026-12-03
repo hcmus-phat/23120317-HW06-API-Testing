@@ -156,6 +156,16 @@ Several overlap with issues already filed by a team-mate for FR-06/FR-11/FR-17 (
 | **CI** (Newman in GitHub Actions) | `.github/workflows/api-tests.yml`, `docs/CICD_Report.md` |
 | Workspace / Monitor / Mock server | require a Postman cloud account → to be done by the student in the Postman app (see §11 checklist); not claimed as done here |
 
+### 8.1 Evidence: X-Student-Id in the Postman app
+
+Collection + environment imported into Postman Desktop (v11, host VICTUS16), environment *HW06 EShop - localhost (23120317)* selected, `SETUP-01` / `SETUP-02` sent against `localhost:3000`. The Console shows the pre-request log `[X-Student-Id=23120317] SETUP-01 Login admin -> POST …` and the request headers contain `X-Student-Id: "23120317"`:
+
+![Postman Console](../evidence/postman_console_x_student_id.png)
+
+Collection-level pre-request script that adds the header (`pm.request.headers.upsert`):
+
+![Pre-request script](../evidence/postman_prerequest_x_student_id.png)
+
 ## 9. CI/CD
 
 See `docs/CICD_Report.md`. Pipeline: checkout test repo + SUT → `npm ci` → start backend on `localhost:3000` → build collection → Newman (CI mode: test cases listed in `ci/known_bugs.txt` are skipped so the regression suite is green) → data-driven run → upload HTML/JUnit artifacts. Two sample commits: all-passing, and one where a known-bug line is removed so exactly one test case runs and fails.
@@ -166,7 +176,7 @@ See `docs/CICD_Report.md`. Pipeline: checkout test repo + SUT → `npm ci` → s
 
 ## 11. Items the student must still do by hand (anti-AI-cheat)
 
-- [ ] Screenshot of the **Postman Console** showing `[X-Student-Id=23120317] …` from the pre-request script (import collection + environment, run, open Console).
+- [x] Screenshot of the **Postman Console** showing `[X-Student-Id=23120317] …` → §8.1, `evidence/postman_console_x_student_id.png`.
 - [ ] **Self-drawn** generator diagram → `generator/diagram.png` (components C1–C8 in `generator/DESIGN.md`).
 - [ ] Optional: Postman workspace / monitor / mock server screenshots if you want to claim them.
 - [ ] Review the AI Critique and Audit wording (`docs/AI_Audit_Report.md`) — it must be your own reflection.
