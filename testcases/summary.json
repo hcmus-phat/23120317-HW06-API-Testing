@@ -1,0 +1,32 @@
+{
+ "FR05": {
+  "gen": 36,
+  "VALID": 28,
+  "INVALID": 5,
+  "INCOMPLETE": 3,
+  "ext": 6,
+  "exe": 38,
+  "pas": 24,
+  "fail": 14
+ },
+ "FR10": {
+  "gen": 40,
+  "VALID": 32,
+  "INVALID": 2,
+  "INCOMPLETE": 6,
+  "ext": 5,
+  "exe": 44,
+  "pas": 35,
+  "fail": 9
+ },
+ "FR18": {
+  "gen": 39,
+  "VALID": 33,
+  "INVALID": 0,
+  "INCOMPLETE": 6,
+  "ext": 5,
+  "exe": 39,
+  "pas": 28,
+  "fail": 11
+ }
+}
