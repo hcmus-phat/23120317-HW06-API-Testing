@@ -23,7 +23,7 @@ Iteration 2/10
   │ '[X-Student-Id=23120317] iteration 1 DD-02 search=ipho
   │ ne'
   └
-  GET http://localhost:3000/api/products?search=iphone [200 OK, 453B, 3ms]
+  GET http://localhost:3000/api/products?search=iphone [200 OK, 453B, 4ms]
   √  [DD-02] status 200
   √  [DD-02] JSON array
   √  [DD-02] count in [1,1]
@@ -50,7 +50,7 @@ Iteration 4/10
   ┌
   │ '[X-Student-Id=23120317] iteration 3 DD-04 search=Pro'
   └
-  GET http://localhost:3000/api/products?search=Pro [200 OK, 827B, 3ms]
+  GET http://localhost:3000/api/products?search=Pro [200 OK, 827B, 2ms]
   √  [DD-04] status 200
   √  [DD-04] JSON array
   √  [DD-04] count in [3,3]
@@ -78,7 +78,7 @@ Iteration 6/10
   │ '[X-Student-Id=23120317] iteration 5 DD-06 search=Bàn 
   │ phím'
   └
-  GET http://localhost:3000/api/products?search=Bàn phím [200 OK, 469B, 3ms]
+  GET http://localhost:3000/api/products?search=Bàn phím [200 OK, 469B, 9ms]
   √  [DD-06] status 200
   √  [DD-06] JSON array
   √  [DD-06] count in [1,1]
@@ -104,7 +104,7 @@ Iteration 8/10
   ┌
   │ '[X-Student-Id=23120317] iteration 7 DD-08 search=M3'
   └
-  GET http://localhost:3000/api/products?search=M3 [200 OK, 450B, 3ms]
+  GET http://localhost:3000/api/products?search=M3 [200 OK, 450B, 2ms]
   √  [DD-08] status 200
   √  [DD-08] JSON array
   √  [DD-08] count in [1,1]
@@ -117,7 +117,7 @@ Iteration 9/10
   ┌
   │ '[X-Student-Id=23120317] iteration 8 DD-09 search=a'
   └
-  GET http://localhost:3000/api/products?search=a [200 OK, 2.21kB, 4ms]
+  GET http://localhost:3000/api/products?search=a [200 OK, 2.21kB, 3ms]
   √  [DD-09] status 200
   √  [DD-09] JSON array
   √  [DD-09] count in [1,200]
@@ -130,7 +130,7 @@ Iteration 10/10
   │ '[X-Student-Id=23120317] iteration 9 DD-10 search=Keyc
   │ hron Q1'
   └
-  GET http://localhost:3000/api/products?search=Keychron Q1 [200 OK, 469B, 2ms]
+  GET http://localhost:3000/api/products?search=Keychron Q1 [200 OK, 469B, 3ms]
   √  [DD-10] status 200
   √  [DD-10] JSON array
   √  [DD-10] count in [1,1]
@@ -150,9 +150,9 @@ Iteration 10/10
 ├─────────────────────────┼─────────────────┼─────────────────┤
 │              assertions │              48 │               0 │
 ├─────────────────────────┴─────────────────┴─────────────────┤
-│ total run duration: 906ms                                   │
+│ total run duration: 929ms                                   │
 ├─────────────────────────────────────────────────────────────┤
 │ total data received: 3.85kB (approx)                        │
 ├─────────────────────────────────────────────────────────────┤
-│ average response time: 4ms [min: 2ms, max: 21ms, s.d.: 5ms] │
+│ average response time: 5ms [min: 2ms, max: 21ms, s.d.: 5ms] │
 └─────────────────────────────────────────────────────────────┘

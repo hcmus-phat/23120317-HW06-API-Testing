@@ -8,7 +8,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ '[X-Student-Id=23120317] SETUP-01 Login admin -> POST 
   │ {{baseUrl}}/api/login'
   └
-  POST http://localhost:3000/api/login [200 OK, 640B, 41ms]
+  POST http://localhost:3000/api/login [200 OK, 640B, 42ms]
   √  [common] response time < 2000 ms
   √  admin login 200
 
@@ -17,7 +17,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ '[X-Student-Id=23120317] SETUP-02 Login user (test@esh
   │ op.com) -> POST {{baseUrl}}/api/login'
   └
-  POST http://localhost:3000/api/login [200 OK, 635B, 5ms]
+  POST http://localhost:3000/api/login [200 OK, 635B, 6ms]
   √  [common] response time < 2000 ms
   √  user login 200
 
@@ -26,7 +26,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ '[X-Student-Id=23120317] SETUP-03 Register second user
   │  (user2) -> POST {{baseUrl}}/api/register'
   └
-  POST http://localhost:3000/api/register [200 OK, 316B, 8ms]
+  POST http://localhost:3000/api/register [200 OK, 316B, 6ms]
   √  [common] response time < 2000 ms
   √  register 200
 
@@ -46,14 +46,15 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ eates QA05 products (not a test case) -> GET {{baseUrl
   │ }}/api/products'
   └
-  POST http://localhost:3000/api/products   POST http://localhost:3000/api/products   POST http://localhost:3000/api/products   POST http://localhost:3000/api/products   POST http://localhost:3000/api/products   POST http://localhost:3000/api/products   POST http://localhost:3000/api/products   POST http://localhost:3000/api/products [200 OK, 303B, 15ms]
-[200 OK, 303B, 13ms]
+  GET http://localhost:3000/api/products [200 OK, 1.24kB, 4ms]
+  POST http://localhost:3000/api/products   POST http://localhost:3000/api/products   POST http://localhost:3000/api/products   POST http://localhost:3000/api/products   POST http://localhost:3000/api/products   POST http://localhost:3000/api/products   POST http://localhost:3000/api/products   POST http://localhost:3000/api/products [200 OK, 303B, 11ms]
+[200 OK, 303B, 11ms]
 [200 OK, 303B, 29ms]
-[200 OK, 303B, 32ms]
+[200 OK, 303B, 31ms]
+[200 OK, 304B, 32ms]
+[200 OK, 304B, 34ms]
+[200 OK, 304B, 37ms]
 [200 OK, 304B, 38ms]
-[200 OK, 304B, 39ms]
-[200 OK, 304B, 40ms]
-[200 OK, 304B, 39ms]
   GET http://localhost:3000/api/products [200 OK, 2.33kB, 3ms]
   √  [common] response time < 2000 ms
 
@@ -100,7 +101,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ ll name -> GET {{baseUrl}}/api/products?search=QA05%20
   │ Alpha%20Phone'
   └
-  GET http://localhost:3000/api/products?search=QA05%20Alpha%20Phone [200 OK, 366B, 3ms]
+  GET http://localhost:3000/api/products?search=QA05%20Alpha%20Phone [200 OK, 366B, 2ms]
   √  [common] response time < 2000 ms
   √  status 200
   √  contains QA05 Alpha Phone
@@ -124,7 +125,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ ensitive (ASCII) -> GET {{baseUrl}}/api/products?searc
   │ h=qa05%20ALPHA'
   └
-  GET http://localhost:3000/api/products?search=qa05%20ALPHA [200 OK, 465B, 3ms]
+  GET http://localhost:3000/api/products?search=qa05%20ALPHA [200 OK, 464B, 3ms]
   √  [common] response time < 2000 ms
   √  status 200
   √  returns both QA05 Alpha Phone and QA05 alpha case
@@ -325,7 +326,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ is treated literally -> GET {{baseUrl}}/api/products?s
   │ earch=%25'
   └
-  GET http://localhost:3000/api/products?search=%25 [200 OK, 2.33kB, 3ms]
+  GET http://localhost:3000/api/products?search=%25 [200 OK, 2.33kB, 2ms]
   √  [common] response time < 2000 ms
   √  status 200
   1. no product name contains "%" -> body must be []
@@ -349,7 +350,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ uest, user and admin get identical results -> GET {{ba
   │ seUrl}}/api/products?search=QA05'
   └
-  GET http://localhost:3000/api/products?search=QA05 [200 OK, 1.36kB, 3ms]
+  GET http://localhost:3000/api/products?search=QA05 [200 OK, 1.36kB, 2ms]
   √  [common] response time < 2000 ms
   √  status 200
   GET http://localhost:3000/api/products?search=QA05 [200 OK, 1.36kB, 2ms]
@@ -377,7 +378,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │  new product appears in list and search -> GET {{baseU
   │ rl}}/api/products?search=QA05_NEW_STATE'
   └
-  POST http://localhost:3000/api/products [200 OK, 304B, 7ms]
+  POST http://localhost:3000/api/products [200 OK, 304B, 6ms]
   GET http://localhost:3000/api/products?search=QA05_NEW_STATE [200 OK, 365B, 2ms]
   √  [common] response time < 2000 ms
   √  status 200
@@ -389,12 +390,12 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ : search finds new name only -> GET {{baseUrl}}/api/pr
   │ oducts?search=QA05_RENAMED'
   └
-  PUT http://localhost:3000/api/products/13 [200 OK, 296B, 5ms]
-  GET http://localhost:3000/api/products?search=QA05_RENAMED [200 OK, 363B, 2ms]
+  PUT http://localhost:3000/api/products/10 [200 OK, 296B, 5ms]
+  GET http://localhost:3000/api/products?search=QA05_RENAMED [200 OK, 363B, 3ms]
   √  [common] response time < 2000 ms
   √  status 200
   √  new name found with same id and new price
-  GET http://localhost:3000/api/products?search=QA05_OLD_NAME [200 OK, 267B, 2ms]
+  GET http://localhost:3000/api/products?search=QA05_OLD_NAME [200 OK, 267B, 3ms]
   √  old name no longer found
 
 └ FR05-AI-23 Created -> Deleted: product disappears from list and search
@@ -403,7 +404,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ : product disappears from list and search -> GET {{bas
   │ eUrl}}/api/products'
   └
-  DELETE http://localhost:3000/api/products/7 [200 OK, 296B, 5ms]
+  DELETE http://localhost:3000/api/products/7 [200 OK, 296B, 4ms]
   GET http://localhost:3000/api/products [200 OK, 2.32kB, 2ms]
   √  [common] response time < 2000 ms
   √  status 200
@@ -432,7 +433,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   GET http://localhost:3000/api/products?search=QA05 [200 OK, 1.44kB, 2ms]
   √  [common] response time < 2000 ms
   √  status 200
-  GET http://localhost:3000/api/products?search=QA05 [200 OK, 1.44kB, 2ms]
+  GET http://localhost:3000/api/products?search=QA05 [200 OK, 1.44kB, 3ms]
   √  second read deep-equals first read
 
 └ FR05-AI-27 SQL injection: tautology ' OR '1'='1
@@ -452,7 +453,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ ment truncation %' -- -> GET {{baseUrl}}/api/products?
   │ search=%25'%20--%20"
   └
-  GET http://localhost:3000/api/products?search=%25'%20--%20 [200 OK, 2.41kB, 3ms]
+  GET http://localhost:3000/api/products?search=%25'%20--%20 [200 OK, 2.41kB, 2ms]
   √  [common] response time < 2000 ms
   √  status 200
   5. injection did NOT return the whole catalogue / extra rows
@@ -495,7 +496,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   √  [common] response time < 2000 ms
   √  status 200
  10. injection did NOT return the whole catalogue / extra rows
-  GET http://localhost:3000/api/products [200 OK, 2.41kB, 3ms]
+  GET http://localhost:3000/api/products [200 OK, 2.41kB, 2ms]
   √  products table still intact
 
 └ FR05-AI-32 Single quote must not cause 500 / leak internals
@@ -504,7 +505,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ not cause 500 / leak internals -> GET {{baseUrl}}/api/
   │ products?search='"
   └
-  GET http://localhost:3000/api/products?search=' [500 Internal Server Error, 346B, 3ms]
+  GET http://localhost:3000/api/products?search=' [500 Internal Server Error, 346B, 2ms]
   √  [common] response time < 2000 ms
  11. status 200
  12. Content-Type is application/json
@@ -517,7 +518,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │  name returned as inert JSON string -> GET {{baseUrl}}
   │ /api/products?search=QA05%20%3Cimg'
   └
-  GET http://localhost:3000/api/products?search=QA05%20%3Cimg [200 OK, 394B, 2ms]
+  GET http://localhost:3000/api/products?search=QA05%20%3Cimg [200 OK, 395B, 2ms]
   √  [common] response time < 2000 ms
   √  status 200
   √  Content-Type is application/json
@@ -543,7 +544,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ ains no sensitive data -> GET {{baseUrl}}/api/products
   │ '
   └
-  GET http://localhost:3000/api/products [200 OK, 2.41kB, 2ms]
+  GET http://localhost:3000/api/products [200 OK, 2.41kB, 3ms]
   √  [common] response time < 2000 ms
   √  status 200
   √  no user data (emails / passwords / roles) in response
@@ -556,7 +557,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ ducts?search=x'%20'%3Cimg%20src%3Dx%20onerror%3Dalert(
   │ 1)%3E"
   └
-  GET http://localhost:3000/api/products?search=x'%20'%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E [500 Internal Server Error, 375B, 2ms]
+  GET http://localhost:3000/api/products?search=x'%20'%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E [500 Internal Server Error, 375B, 3ms]
   √  [common] response time < 2000 ms
  15. no 5xx for any search input
  16. Content-Type is never text/html
@@ -616,7 +617,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │  disclose server technology (X-Powered-By) -> GET {{ba
   │ seUrl}}/api/products'
   └
-  GET http://localhost:3000/api/products [200 OK, 2.41kB, 3ms]
+  GET http://localhost:3000/api/products [200 OK, 2.41kB, 2ms]
   √  [common] response time < 2000 ms
   √  status 200
  22. no X-Powered-By header
@@ -628,15 +629,15 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ pending order -> PUT {{baseUrl}}/api/orders/{{orderId}
   │ }/cancel'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 312B, 9ms]
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 7ms]
   ┌
   │ 'prepareOrder: order 1 is now pending'
   └
-  PUT http://localhost:3000/api/orders/1/cancel [200 OK, 308B, 5ms]
+  PUT http://localhost:3000/api/orders/1/cancel [200 OK, 308B, 6ms]
   √  [common] response time < 2000 ms
   √  status 200
   √  JSON body with non-empty message
-  GET http://localhost:3000/api/admin/orders [200 OK, 442B, 3ms]
+  GET http://localhost:3000/api/admin/orders [200 OK, 442B, 4ms]
   √  read-back: order 1 status is "canceled"
 
 └ FR10-AI-02 Owner cancels own confirmed order
@@ -645,16 +646,16 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ confirmed order -> PUT {{baseUrl}}/api/orders/{{orderI
   │ d}}/cancel'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 312B, 5ms]
-  PUT http://localhost:3000/api/admin/orders/2/status [200 OK, 301B, 5ms]
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 7ms]
+  PUT http://localhost:3000/api/admin/orders/2/status [200 OK, 301B, 7ms]
   ┌
   │ 'prepareOrder: order 2 is now confirmed'
   └
-  PUT http://localhost:3000/api/orders/2/cancel [200 OK, 308B, 5ms]
+  PUT http://localhost:3000/api/orders/2/cancel [200 OK, 308B, 6ms]
   √  [common] response time < 2000 ms
   √  status 200
   √  JSON body with non-empty message
-  GET http://localhost:3000/api/admin/orders [200 OK, 616B, 7ms]
+  GET http://localhost:3000/api/admin/orders [200 OK, 616B, 4ms]
   √  read-back: order 2 status is "canceled"
 
 └ FR10-AI-03 Owner cannot cancel a shipping order
@@ -663,16 +664,16 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ l a shipping order -> PUT {{baseUrl}}/api/orders/{{ord
   │ erId}}/cancel'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 312B, 5ms]
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 7ms]
+  PUT http://localhost:3000/api/admin/orders/3/status [200 OK, 301B, 7ms]
   PUT http://localhost:3000/api/admin/orders/3/status [200 OK, 301B, 6ms]
-  PUT http://localhost:3000/api/admin/orders/3/status [200 OK, 301B, 5ms]
   ┌
   │ 'prepareOrder: order 3 is now shipping'
   └
-  PUT http://localhost:3000/api/orders/3/cancel [200 OK, 308B, 5ms]
+  PUT http://localhost:3000/api/orders/3/cancel [200 OK, 308B, 6ms]
   √  [common] response time < 2000 ms
  23. status 400
-  GET http://localhost:3000/api/admin/orders [200 OK, 789B, 2ms]
+  GET http://localhost:3000/api/admin/orders [200 OK, 789B, 4ms]
  24. read-back: order 3 status is "shipping"
 
 └ FR10-AI-04 Owner cannot cancel a delivered order (final state)
@@ -682,17 +683,17 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ pi/orders/{{orderId}}/cancel'
   └
   POST http://localhost:3000/api/checkout [200 OK, 312B, 5ms]
-  PUT http://localhost:3000/api/admin/orders/4/status [200 OK, 301B, 8ms]
+  PUT http://localhost:3000/api/admin/orders/4/status [200 OK, 301B, 5ms]
   PUT http://localhost:3000/api/admin/orders/4/status [200 OK, 301B, 6ms]
-  PUT http://localhost:3000/api/admin/orders/4/status [200 OK, 301B, 4ms]
+  PUT http://localhost:3000/api/admin/orders/4/status [200 OK, 301B, 5ms]
   ┌
   │ 'prepareOrder: order 4 is now delivered'
   └
-  PUT http://localhost:3000/api/orders/4/cancel [400 Bad Request, 313B, 4ms]
+  PUT http://localhost:3000/api/orders/4/cancel [400 Bad Request, 313B, 3ms]
   √  [common] response time < 2000 ms
   √  status 400
   √  JSON error body with non-empty message
-  GET http://localhost:3000/api/admin/orders [200 OK, 963B, 2ms]
+  GET http://localhost:3000/api/admin/orders [200 OK, 963B, 3ms]
   √  read-back: order 4 status is "delivered"
 
 └ FR10-AI-05 Double cancel of an already canceled order
@@ -701,12 +702,12 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ n already canceled order -> PUT {{baseUrl}}/api/orders
   │ /{{orderId}}/cancel'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 312B, 5ms]
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 6ms]
   PUT http://localhost:3000/api/admin/orders/5/status [200 OK, 301B, 6ms]
   ┌
   │ 'prepareOrder: order 5 is now canceled'
   └
-  PUT http://localhost:3000/api/orders/5/cancel [400 Bad Request, 313B, 3ms]
+  PUT http://localhost:3000/api/orders/5/cancel [400 Bad Request, 313B, 4ms]
   √  [common] response time < 2000 ms
   √  status 400
   √  JSON error body with non-empty message
@@ -719,11 +720,11 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ s user1's pending order -> PUT {{baseUrl}}/api/orders/
   │ {{orderId}}/cancel"
   └
-  POST http://localhost:3000/api/checkout [200 OK, 312B, 5ms]
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 6ms]
   ┌
   │ 'prepareOrder: order 6 is now pending'
   └
-  PUT http://localhost:3000/api/orders/6/cancel [404 Not Found, 301B, 2ms]
+  PUT http://localhost:3000/api/orders/6/cancel [404 Not Found, 301B, 4ms]
   √  [common] response time < 2000 ms
   √  status in [403,404]
   √  JSON error body with non-empty message
@@ -736,15 +737,15 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ horization header -> PUT {{baseUrl}}/api/orders/{{orde
   │ rId}}/cancel'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 312B, 5ms]
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 6ms]
   ┌
   │ 'prepareOrder: order 7 is now pending'
   └
-  PUT http://localhost:3000/api/orders/7/cancel [401 Unauthorized, 301B, 1ms]
+  PUT http://localhost:3000/api/orders/7/cancel [401 Unauthorized, 301B, 2ms]
   √  [common] response time < 2000 ms
   √  status 401
   √  JSON error body with non-empty message
-  GET http://localhost:3000/api/admin/orders [200 OK, 1.48kB, 4ms]
+  GET http://localhost:3000/api/admin/orders [200 OK, 1.48kB, 3ms]
   √  read-back: order 7 status is "pending"
 
 └ FR10-AI-09 Cancel with malformed token
@@ -774,7 +775,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   ┌
   │ 'prepareOrder: order 9 is now pending'
   └
-  PUT http://localhost:3000/api/orders/9/cancel [401 Unauthorized, 301B, 1ms]
+  PUT http://localhost:3000/api/orders/9/cancel [401 Unauthorized, 301B, 2ms]
   √  [common] response time < 2000 ms
   √  status in [401,403]
   √  JSON error body with non-empty message
@@ -794,7 +795,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   PUT http://localhost:3000/api/admin/orders/10/status [403 Forbidden, 295B, 2ms]
   √  [common] response time < 2000 ms
   √  status in [401,403]
-  GET http://localhost:3000/api/admin/orders [200 OK, 2kB, 2ms]
+  GET http://localhost:3000/api/admin/orders [200 OK, 2kB, 3ms]
   √  read-back: order 10 status is "pending"
 
 └ FR10-AI-12 Tampered JWT (id claim changed to user1, old signature)
@@ -803,14 +804,14 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ laim changed to user1, old signature) -> PUT {{baseUrl
   │ }}/api/orders/{{orderId}}/cancel'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 4ms]
   ┌
   │ 'prepareOrder: order 11 is now pending'
   └
-  PUT http://localhost:3000/api/orders/11/cancel [403 Forbidden, 295B, 3ms]
+  PUT http://localhost:3000/api/orders/11/cancel [403 Forbidden, 295B, 2ms]
   √  [common] response time < 2000 ms
   √  status in [401,403]
-  GET http://localhost:3000/api/admin/orders [200 OK, 2.17kB, 3ms]
+  GET http://localhost:3000/api/admin/orders [200 OK, 2.17kB, 2ms]
   √  read-back: order 11 status is "pending"
 
 └ FR10-AI-13 Token of a deleted user can no longer cancel
@@ -819,14 +820,14 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │  user can no longer cancel -> PUT {{baseUrl}}/api/orde
   │ rs/{{orderId}}/cancel'
   └
-  POST http://localhost:3000/api/register [200 OK, 316B, 5ms]
-  POST http://localhost:3000/api/login [200 OK, 648B, 3ms]
-  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  POST http://localhost:3000/api/register [200 OK, 316B, 4ms]
+  POST http://localhost:3000/api/login [200 OK, 648B, 4ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 4ms]
   DELETE http://localhost:3000/api/admin/users/4 [200 OK, 293B, 5ms]
-  PUT http://localhost:3000/api/orders/12/cancel [200 OK, 308B, 6ms]
+  PUT http://localhost:3000/api/orders/12/cancel [200 OK, 308B, 5ms]
   √  [common] response time < 2000 ms
  25. status in [401,403]
-  GET http://localhost:3000/api/admin/orders [200 OK, 2.31kB, 5ms]
+  GET http://localhost:3000/api/admin/orders [200 OK, 2.31kB, 2ms]
  26. read-back: order 12 status is "pending"
 
 └ FR10-AI-14 Non-existent order id (max + 1000)
@@ -835,7 +836,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │  id (max + 1000) -> PUT {{baseUrl}}/api/orders/{{bigId
   │ }}/cancel'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 4ms]
   ┌
   │ 'prepareOrder: order 13 is now pending'
   └
@@ -849,7 +850,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ '[X-Student-Id=23120317] FR10-AI-15 Lower boundary id 
   │ 0 -> PUT {{baseUrl}}/api/orders/0/cancel'
   └
-  PUT http://localhost:3000/api/orders/0/cancel [404 Not Found, 301B, 2ms]
+  PUT http://localhost:3000/api/orders/0/cancel [404 Not Found, 301B, 3ms]
   √  [common] response time < 2000 ms
   √  status 404
   √  JSON error body with non-empty message
@@ -859,7 +860,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ '[X-Student-Id=23120317] FR10-AI-16 Non-numeric id "ab
   │ c" -> PUT {{baseUrl}}/api/orders/abc/cancel'
   └
-  PUT http://localhost:3000/api/orders/abc/cancel [404 Not Found, 301B, 2ms]
+  PUT http://localhost:3000/api/orders/abc/cancel [404 Not Found, 301B, 3ms]
   √  [common] response time < 2000 ms
   √  status in [400,404]
   √  JSON error body with non-empty message
@@ -870,7 +871,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ id ("1 OR 1=1") -> PUT {{baseUrl}}/api/orders/1%20OR%2
   │ 01%3D1/cancel'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 313B, 7ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
   ┌
   │ 'prepareOrder: order 14 is now pending'
   └
@@ -886,16 +887,16 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ on cancel are ignored (mass assignment) -> PUT {{baseU
   │ rl}}/api/orders/{{orderId}}/cancel'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 4ms]
   ┌
   │ 'prepareOrder: order 15 is now pending'
   └
-  PUT http://localhost:3000/api/orders/15/cancel [200 OK, 308B, 6ms]
+  PUT http://localhost:3000/api/orders/15/cancel [200 OK, 308B, 5ms]
   √  [common] response time < 2000 ms
   √  status 200
-  GET http://localhost:3000/api/admin/orders   GET http://localhost:3000/api/admin/orders [200 OK, 2.83kB, 5ms]
+  GET http://localhost:3000/api/admin/orders   GET http://localhost:3000/api/admin/orders [200 OK, 2.83kB, 18ms]
   √  read-back: order 15 status is "canceled"
-[200 OK, 2.83kB, 9ms]
+[200 OK, 2.83kB, 40ms]
   √  user_id unchanged
 
 └ FR10-AI-20 User token cannot drive the state machine via admin endpoint
@@ -904,7 +905,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ drive the state machine via admin endpoint -> PUT {{ba
   │ seUrl}}/api/admin/orders/{{orderId}}/status'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 313B, 7ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
   ┌
   │ 'prepareOrder: order 16 is now pending'
   └
@@ -920,11 +921,11 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ status endpoint -> PUT {{baseUrl}}/api/admin/orders/{{
   │ orderId}}/status'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
   ┌
   │ 'prepareOrder: order 17 is now pending'
   └
-  PUT http://localhost:3000/api/admin/orders/17/status [401 Unauthorized, 301B, 2ms]
+  PUT http://localhost:3000/api/admin/orders/17/status [401 Unauthorized, 301B, 1ms]
   √  [common] response time < 2000 ms
   √  status 401
   √  JSON error body with non-empty message
@@ -941,7 +942,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   ┌
   │ 'prepareOrder: order 18 is now pending'
   └
-  PUT http://localhost:3000/api/orders/18/cancel [200 OK, 308B, 4ms]
+  PUT http://localhost:3000/api/orders/18/cancel [200 OK, 308B, 5ms]
   √  [common] response time < 2000 ms
   √  status 200
   √  application/json + {message: string}
@@ -952,14 +953,14 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ r response for an illegal cancel -> PUT {{baseUrl}}/ap
   │ i/orders/{{orderId}}/cancel'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
-  PUT http://localhost:3000/api/admin/orders/19/status [200 OK, 301B, 5ms]
-  PUT http://localhost:3000/api/admin/orders/19/status [200 OK, 301B, 5ms]
-  PUT http://localhost:3000/api/admin/orders/19/status [200 OK, 301B, 5ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/19/status [200 OK, 301B, 4ms]
+  PUT http://localhost:3000/api/admin/orders/19/status [200 OK, 301B, 4ms]
+  PUT http://localhost:3000/api/admin/orders/19/status [200 OK, 301B, 4ms]
   ┌
   │ 'prepareOrder: order 19 is now delivered'
   └
-  PUT http://localhost:3000/api/orders/19/cancel [400 Bad Request, 313B, 2ms]
+  PUT http://localhost:3000/api/orders/19/cancel [400 Bad Request, 313B, 3ms]
   √  [common] response time < 2000 ms
   √  status 400
   √  JSON error body with non-empty message
@@ -972,12 +973,12 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ {baseUrl}}/api/admin/orders/{{orderId}}/status'
   └
   POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
-  PUT http://localhost:3000/api/admin/orders/20/status [200 OK, 301B, 5ms]
-  PUT http://localhost:3000/api/admin/orders/20/status [200 OK, 301B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/20/status [200 OK, 301B, 4ms]
+  PUT http://localhost:3000/api/admin/orders/20/status [200 OK, 301B, 6ms]
   ┌
   │ 'prepareOrder: order 20 is now shipping'
   └
-  PUT http://localhost:3000/api/admin/orders/20/status [200 OK, 301B, 6ms]
+  PUT http://localhost:3000/api/admin/orders/20/status [200 OK, 301B, 5ms]
   √  [common] response time < 2000 ms
   √  status 200
   GET http://localhost:3000/api/admin/orders [200 OK, 3.7kB, 3ms]
@@ -989,14 +990,14 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ nding order -> PUT {{baseUrl}}/api/admin/orders/{{orde
   │ rId}}/status'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 4ms]
   ┌
   │ 'prepareOrder: order 21 is now pending'
   └
   PUT http://localhost:3000/api/admin/orders/21/status [200 OK, 301B, 6ms]
   √  [common] response time < 2000 ms
   √  status 200
-  GET http://localhost:3000/api/admin/orders [200 OK, 3.87kB, 19ms]
+  GET http://localhost:3000/api/admin/orders [200 OK, 3.87kB, 2ms]
   √  read-back: order 21 status is "canceled"
 
 └ FR10-AI-26 Admin cancels a confirmed order
@@ -1005,7 +1006,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ nfirmed order -> PUT {{baseUrl}}/api/admin/orders/{{or
   │ derId}}/status'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 4ms]
   PUT http://localhost:3000/api/admin/orders/22/status [200 OK, 301B, 5ms]
   ┌
   │ 'prepareOrder: order 22 is now confirmed'
@@ -1013,7 +1014,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   PUT http://localhost:3000/api/admin/orders/22/status [200 OK, 301B, 5ms]
   √  [common] response time < 2000 ms
   √  status 200
-  GET http://localhost:3000/api/admin/orders [200 OK, 4.05kB, 2ms]
+  GET http://localhost:3000/api/admin/orders [200 OK, 4.05kB, 3ms]
   √  read-back: order 22 status is "canceled"
 
 └ FR10-AI-27 Illegal skip pending -> shipping
@@ -1022,15 +1023,15 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ ng -> shipping -> PUT {{baseUrl}}/api/admin/orders/{{o
   │ rderId}}/status'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 4ms]
   ┌
   │ 'prepareOrder: order 23 is now pending'
   └
-  PUT http://localhost:3000/api/admin/orders/23/status [400 Bad Request, 337B, 2ms]
+  PUT http://localhost:3000/api/admin/orders/23/status [400 Bad Request, 337B, 3ms]
   √  [common] response time < 2000 ms
   √  status 400
   √  JSON error body with non-empty message
-  GET http://localhost:3000/api/admin/orders [200 OK, 4.22kB, 2ms]
+  GET http://localhost:3000/api/admin/orders [200 OK, 4.22kB, 3ms]
   √  read-back: order 23 status is "pending"
 
 └ FR10-AI-27b Illegal skip pending -> delivered
@@ -1039,7 +1040,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ ing -> delivered -> PUT {{baseUrl}}/api/admin/orders/{
   │ {orderId}}/status'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 313B, 4ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
   ┌
   │ 'prepareOrder: order 24 is now pending'
   └
@@ -1047,7 +1048,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   √  [common] response time < 2000 ms
   √  status 400
   √  JSON error body with non-empty message
-  GET http://localhost:3000/api/admin/orders [200 OK, 4.39kB, 4ms]
+  GET http://localhost:3000/api/admin/orders [200 OK, 4.39kB, 3ms]
   √  read-back: order 24 status is "pending"
 
 └ FR10-AI-28 Illegal skip confirmed -> delivered
@@ -1061,7 +1062,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   ┌
   │ 'prepareOrder: order 25 is now confirmed'
   └
-  PUT http://localhost:3000/api/admin/orders/25/status [400 Bad Request, 340B, 2ms]
+  PUT http://localhost:3000/api/admin/orders/25/status [400 Bad Request, 340B, 3ms]
   √  [common] response time < 2000 ms
   √  status 400
   √  JSON error body with non-empty message
@@ -1075,8 +1076,8 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ rs/{{orderId}}/status'
   └
   POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/26/status [200 OK, 301B, 5ms]
   PUT http://localhost:3000/api/admin/orders/26/status [200 OK, 301B, 4ms]
-  PUT http://localhost:3000/api/admin/orders/26/status [200 OK, 301B, 6ms]
   ┌
   │ 'prepareOrder: order 26 is now shipping'
   └
@@ -1084,7 +1085,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   √  [common] response time < 2000 ms
   √  status 400
   √  JSON error body with non-empty message
-  GET http://localhost:3000/api/admin/orders [200 OK, 4.74kB, 4ms]
+  GET http://localhost:3000/api/admin/orders [200 OK, 4.74kB, 3ms]
   √  read-back: order 26 status is "shipping"
 
 └ FR10-AI-30 Final state delivered: delivered -> canceled rejected
@@ -1094,17 +1095,17 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ /api/admin/orders/{{orderId}}/status'
   └
   POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
-  PUT http://localhost:3000/api/admin/orders/27/status [200 OK, 301B, 4ms]
   PUT http://localhost:3000/api/admin/orders/27/status [200 OK, 301B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/27/status [200 OK, 301B, 6ms]
   PUT http://localhost:3000/api/admin/orders/27/status [200 OK, 301B, 5ms]
   ┌
   │ 'prepareOrder: order 27 is now delivered'
   └
-  PUT http://localhost:3000/api/admin/orders/27/status [400 Bad Request, 339B, 3ms]
+  PUT http://localhost:3000/api/admin/orders/27/status [400 Bad Request, 339B, 2ms]
   √  [common] response time < 2000 ms
   √  status 400
   √  JSON error body with non-empty message
-  GET http://localhost:3000/api/admin/orders [200 OK, 4.92kB, 2ms]
+  GET http://localhost:3000/api/admin/orders [200 OK, 4.92kB, 3ms]
   √  read-back: order 27 status is "delivered"
 
 └ FR10-AI-31 Final state canceled: canceled -> delivered rejected
@@ -1113,16 +1114,16 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ ed: canceled -> delivered rejected -> PUT {{baseUrl}}/
   │ api/admin/orders/{{orderId}}/status'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
-  PUT http://localhost:3000/api/admin/orders/28/status [200 OK, 301B, 5ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 26ms]
+  PUT http://localhost:3000/api/admin/orders/28/status [200 OK, 301B, 4ms]
   ┌
   │ 'prepareOrder: order 28 is now canceled'
   └
-  PUT http://localhost:3000/api/admin/orders/28/status [200 OK, 301B, 4ms]
+  PUT http://localhost:3000/api/admin/orders/28/status [200 OK, 301B, 7ms]
   √  [common] response time < 2000 ms
  29. status 400
   √  JSON error body with non-empty message
-  GET http://localhost:3000/api/admin/orders [200 OK, 5.09kB, 3ms]
+  GET http://localhost:3000/api/admin/orders [200 OK, 5.09kB, 4ms]
  30. read-back: order 28 status is "canceled"
 
 └ FR10-AI-31b Final state canceled: canceled -> confirmed rejected
@@ -1132,7 +1133,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ /api/admin/orders/{{orderId}}/status'
   └
   POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
-  PUT http://localhost:3000/api/admin/orders/29/status [200 OK, 301B, 4ms]
+  PUT http://localhost:3000/api/admin/orders/29/status [200 OK, 301B, 5ms]
   ┌
   │ 'prepareOrder: order 29 is now canceled'
   └
@@ -1140,7 +1141,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   √  [common] response time < 2000 ms
   √  status 400
   √  JSON error body with non-empty message
-  GET http://localhost:3000/api/admin/orders [200 OK, 5.27kB, 3ms]
+  GET http://localhost:3000/api/admin/orders [200 OK, 5.27kB, 2ms]
   √  read-back: order 29 status is "canceled"
 
 └ FR10-AI-32 Same-state transition confirmed -> confirmed rejected
@@ -1149,16 +1150,16 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ ion confirmed -> confirmed rejected -> PUT {{baseUrl}}
   │ /api/admin/orders/{{orderId}}/status'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
-  PUT http://localhost:3000/api/admin/orders/30/status [200 OK, 301B, 5ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 4ms]
+  PUT http://localhost:3000/api/admin/orders/30/status [200 OK, 301B, 4ms]
   ┌
   │ 'prepareOrder: order 30 is now confirmed'
   └
-  PUT http://localhost:3000/api/admin/orders/30/status [400 Bad Request, 340B, 2ms]
+  PUT http://localhost:3000/api/admin/orders/30/status [400 Bad Request, 340B, 15ms]
   √  [common] response time < 2000 ms
   √  status 400
   √  JSON error body with non-empty message
-  GET http://localhost:3000/api/admin/orders [200 OK, 5.44kB, 3ms]
+  GET http://localhost:3000/api/admin/orders [200 OK, 5.44kB, 2ms]
   √  read-back: order 30 status is "confirmed"
 
 └ FR10-AI-33 Admin cancel from shipping (edge absent from diagram)
@@ -1167,13 +1168,13 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ shipping (edge absent from diagram) -> PUT {{baseUrl}}
   │ /api/admin/orders/{{orderId}}/status'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
-  PUT http://localhost:3000/api/admin/orders/31/status [200 OK, 301B, 6ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 4ms]
   PUT http://localhost:3000/api/admin/orders/31/status [200 OK, 301B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/31/status [200 OK, 301B, 4ms]
   ┌
   │ 'prepareOrder: order 31 is now shipping'
   └
-  PUT http://localhost:3000/api/admin/orders/31/status [400 Bad Request, 338B, 2ms]
+  PUT http://localhost:3000/api/admin/orders/31/status [400 Bad Request, 338B, 3ms]
   √  [common] response time < 2000 ms
   √  status 400
   √  JSON error body with non-empty message
@@ -1186,15 +1187,15 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ ser cancel -> admin ship is refused -> PUT {{baseUrl}}
   │ /api/orders/{{orderId}}/cancel'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
   PUT http://localhost:3000/api/admin/orders/32/status [200 OK, 301B, 5ms]
   ┌
   │ 'prepareOrder: order 32 is now confirmed'
   └
-  PUT http://localhost:3000/api/orders/32/cancel [200 OK, 308B, 8ms]
+  PUT http://localhost:3000/api/orders/32/cancel [200 OK, 308B, 6ms]
   √  [common] response time < 2000 ms
   √  status 200
-  PUT http://localhost:3000/api/admin/orders/32/status   GET http://localhost:3000/api/admin/orders [400 Bad Request, 338B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/32/status   GET http://localhost:3000/api/admin/orders [400 Bad Request, 338B, 4ms]
   √  admin ship after cancel -> 400
 [200 OK, 5.79kB, 6ms]
   √  read-back: order 32 status is "canceled"
@@ -1206,15 +1207,15 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ rl}}/api/orders/{{orderId}}/cancel'
   └
   POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
-  PUT http://localhost:3000/api/admin/orders/33/status [200 OK, 301B, 4ms]
+  PUT http://localhost:3000/api/admin/orders/33/status [200 OK, 301B, 6ms]
   PUT http://localhost:3000/api/admin/orders/33/status [200 OK, 301B, 5ms]
   ┌
   │ 'prepareOrder: order 33 is now shipping'
   └
-  PUT http://localhost:3000/api/orders/33/cancel [200 OK, 308B, 5ms]
+  PUT http://localhost:3000/api/orders/33/cancel [200 OK, 308B, 4ms]
   √  [common] response time < 2000 ms
  31. status 400
-  PUT http://localhost:3000/api/admin/orders/33/status [200 OK, 301B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/33/status [200 OK, 301B, 6ms]
   √  admin can still deliver -> 200
 
 └ FR10-AI-36 SQL injection in admin status body
@@ -1223,7 +1224,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ dmin status body -> PUT {{baseUrl}}/api/admin/orders/{
   │ {orderId}}/status'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
   ┌
   │ 'prepareOrder: order 34 is now pending'
   └
@@ -1256,15 +1257,15 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ ss stored literally across transitions -> PUT {{baseUr
   │ l}}/api/orders/{{orderId}}/cancel'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
-  PUT http://localhost:3000/api/admin/orders/36/status [200 OK, 301B, 5ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 4ms]
+  PUT http://localhost:3000/api/admin/orders/36/status [200 OK, 301B, 6ms]
   ┌
   │ 'prepareOrder: order 36 is now confirmed'
   └
-  PUT http://localhost:3000/api/orders/36/cancel [200 OK, 308B, 5ms]
+  PUT http://localhost:3000/api/orders/36/cancel [200 OK, 308B, 4ms]
   √  [common] response time < 2000 ms
   √  status 200
-  GET http://localhost:3000/api/admin/orders   GET http://localhost:3000/api/admin/orders [200 OK, 6.49kB, 4ms]
+  GET http://localhost:3000/api/admin/orders   GET http://localhost:3000/api/admin/orders [200 OK, 6.49kB, 3ms]
   √  read-back: order 36 status is "canceled"
 [200 OK, 6.49kB, 9ms]
   √  shipping_address returned as the exact literal string
@@ -1277,7 +1278,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   └
   POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
   PUT http://localhost:3000/api/admin/orders/37/status [200 OK, 301B, 5ms]
-  PUT http://localhost:3000/api/admin/orders/37/status [200 OK, 301B, 4ms]
+  PUT http://localhost:3000/api/admin/orders/37/status [200 OK, 301B, 6ms]
   ┌
   │ 'prepareOrder: order 37 is now shipping'
   └
@@ -1294,18 +1295,18 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ own order -> PUT {{baseUrl}}/api/admin/orders/{{orderI
   │ d}}/status'
   └
-  POST http://localhost:3000/api/register [200 OK, 316B, 6ms]
+  POST http://localhost:3000/api/register [200 OK, 316B, 4ms]
   POST http://localhost:3000/api/login [200 OK, 642B, 3ms]
-  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
-  POST http://localhost:3000/api/login [200 OK, 645B, 2ms]
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+  POST http://localhost:3000/api/login [200 OK, 645B, 3ms]
   POST http://localhost:3000/api/checkout [200 OK, 313B, 4ms]
   ┌
   │ 'prepareOrder: order 38 is now pending'
   └
-  PUT http://localhost:3000/api/admin/orders/38/status [200 OK, 301B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/38/status [200 OK, 301B, 4ms]
   √  [common] response time < 2000 ms
  32. status 403
-  GET http://localhost:3000/api/admin/orders [200 OK, 6.83kB, 3ms]
+  GET http://localhost:3000/api/admin/orders [200 OK, 6.83kB, 2ms]
  33. read-back: order 38 status is "pending"
 
 └ FR10-EXT-02 2-switch path: user cancels while shipping, admin then marks it delivered
@@ -1316,11 +1317,11 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   └
   POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
   PUT http://localhost:3000/api/admin/orders/39/status [200 OK, 301B, 5ms]
-  PUT http://localhost:3000/api/admin/orders/39/status [200 OK, 301B, 4ms]
+  PUT http://localhost:3000/api/admin/orders/39/status [200 OK, 301B, 7ms]
   ┌
   │ 'prepareOrder: order 39 is now shipping'
   └
-  PUT http://localhost:3000/api/orders/39/cancel [200 OK, 308B, 6ms]
+  PUT http://localhost:3000/api/orders/39/cancel [200 OK, 308B, 5ms]
   √  [common] response time < 2000 ms
   PUT http://localhost:3000/api/admin/orders/39/status [200 OK, 301B, 5ms]
  34. sequence must be (400 user cancel, 200 deliver) - never (200 cancel, 200 deliver)
@@ -1331,14 +1332,14 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ alias "0<id>" must not address order <id> -> PUT {{bas
   │ eUrl}}/api/orders/0{{orderId}}/cancel'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 7ms]
   ┌
   │ 'prepareOrder: order 40 is now pending'
   └
-  PUT http://localhost:3000/api/orders/040/cancel [200 OK, 308B, 8ms]
+  PUT http://localhost:3000/api/orders/040/cancel [200 OK, 308B, 6ms]
   √  [common] response time < 2000 ms
  35. status in [400,404]
-  GET http://localhost:3000/api/admin/orders [200 OK, 7.18kB, 6ms]
+  GET http://localhost:3000/api/admin/orders [200 OK, 7.18kB, 3ms]
  36. read-back: order 40 status is "pending"
 
 └ FR10-EXT-04 Initial state cannot be injected at checkout (status:"delivered" in body)
@@ -1350,7 +1351,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   POST http://localhost:3000/api/checkout [200 OK, 313B, 4ms]
   √  [common] response time < 2000 ms
   √  status 200
-  GET http://localhost:3000/api/admin/orders [200 OK, 7.32kB, 4ms]
+  GET http://localhost:3000/api/admin/orders [200 OK, 7.32kB, 2ms]
   √  read-back: order 41 status is "pending"
 
 └ FR10-EXT-05 Session token must expire (JWT has exp claim)
@@ -1391,15 +1392,15 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ orders of every user -> GET {{baseUrl}}/api/admin/orde
   │ rs'
   └
-  POST http://localhost:3000/api/checkout   POST http://localhost:3000/api/checkout [200 OK, 313B, 7ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
   ┌
   │ 'prepareOrder: order 43 is now pending'
   └
-[200 OK, 313B, 8ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 4ms]
   ┌
   │ 'prepareOrder: order 44 is now pending'
   └
-  GET http://localhost:3000/api/admin/orders [200 OK, 7.84kB, 2ms]
+  GET http://localhost:3000/api/admin/orders [200 OK, 7.84kB, 3ms]
   √  [common] response time < 2000 ms
   √  status 200
   √  contains orderA (user1) and orderB (user2)
@@ -1434,7 +1435,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ USER token is forbidden -> GET {{baseUrl}}/api/admin/o
   │ rders'
   └
-  GET http://localhost:3000/api/admin/orders [200 OK, 7.84kB, 3ms]
+  GET http://localhost:3000/api/admin/orders [200 OK, 7.84kB, 19ms]
   √  [common] response time < 2000 ms
  38. status 403
  39. no order data leaked
@@ -1446,7 +1447,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ }}/api/admin/orders?user_id=2&status=pending'%20OR%20'
   │ 1'='1"
   └
-  GET http://localhost:3000/api/admin/orders?user_id=2&status=pending'%20OR%20'1'='1 [200 OK, 7.84kB, 3ms]
+  GET http://localhost:3000/api/admin/orders?user_id=2&status=pending'%20OR%20'1'='1 [200 OK, 7.84kB, 4ms]
   √  [common] response time < 2000 ms
   √  status 200
   √  same length as unfiltered list
@@ -1458,7 +1459,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ ng -> confirmed: response and side effects -> PUT {{ba
   │ seUrl}}/api/admin/orders/{{orderId}}/status'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 7ms]
   ┌
   │ 'prepareOrder: order 45 is now pending'
   └
@@ -1474,7 +1475,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ '[X-Student-Id=23120317] FR18-AI-08 :id lower boundary
   │  0 -> PUT {{baseUrl}}/api/admin/orders/0/status'
   └
-  PUT http://localhost:3000/api/admin/orders/0/status [404 Not Found, 301B, 4ms]
+  PUT http://localhost:3000/api/admin/orders/0/status [404 Not Found, 301B, 3ms]
   √  [common] response time < 2000 ms
   √  status 404
   √  JSON error body
@@ -1484,7 +1485,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ '[X-Student-Id=23120317] FR18-AI-08b :id lower boundar
   │ y -1 -> PUT {{baseUrl}}/api/admin/orders/-1/status'
   └
-  PUT http://localhost:3000/api/admin/orders/-1/status [404 Not Found, 301B, 4ms]
+  PUT http://localhost:3000/api/admin/orders/-1/status [404 Not Found, 301B, 3ms]
   √  [common] response time < 2000 ms
   √  status 404
   √  JSON error body
@@ -1495,7 +1496,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ -existent) -> PUT {{baseUrl}}/api/admin/orders/{{maxPl
   │ us1}}/status'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 7ms]
   ┌
   │ 'prepareOrder: order 46 is now pending'
   └
@@ -1510,7 +1511,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ 99999999999999 -> PUT {{baseUrl}}/api/admin/orders/999
   │ 9999999999999999/status'
   └
-  PUT http://localhost:3000/api/admin/orders/9999999999999999999/status [404 Not Found, 301B, 3ms]
+  PUT http://localhost:3000/api/admin/orders/9999999999999999999/status [404 Not Found, 301B, 2ms]
   √  [common] response time < 2000 ms
   √  status 404
   √  JSON error body
@@ -1530,7 +1531,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   √  [common] response time < 2000 ms
   √  status in [400,404]
   √  no stack trace / SQL / HTML in body
-  GET http://localhost:3000/api/admin/orders [200 OK, 8.36kB, 2ms]
+  GET http://localhost:3000/api/admin/orders [200 OK, 8.36kB, 4ms]
   √  read-back: order 47 status is "pending"
 
 └ FR18-AI-12 status outside the enum (completed / cancelled / confirme)
@@ -1539,7 +1540,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │  enum (completed / cancelled / confirme) -> PUT {{base
   │ Url}}/api/admin/orders/{{orderId}}/status'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 313B, 11ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 10ms]
   ┌
   │ 'prepareOrder: order 48 is now pending'
   └
@@ -1547,9 +1548,9 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   √  [common] response time < 2000 ms
   √  status 400
   √  JSON error body
-  PUT http://localhost:3000/api/admin/orders/48/status   PUT http://localhost:3000/api/admin/orders/48/status   GET http://localhost:3000/api/admin/orders [400 Bad Request, 338B, 6ms]
+  PUT http://localhost:3000/api/admin/orders/48/status   PUT http://localhost:3000/api/admin/orders/48/status   GET http://localhost:3000/api/admin/orders [400 Bad Request, 338B, 5ms]
   √  body {"status":"cancelled"} -> 400
-[400 Bad Request, 337B, 8ms]
+[400 Bad Request, 337B, 6ms]
   √  body {"status":"confirme"} -> 400
 [200 OK, 8.53kB, 8ms]
   √  read-back: order 48 status is "pending"
@@ -1564,15 +1565,15 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   ┌
   │ 'prepareOrder: order 49 is now pending'
   └
-  PUT http://localhost:3000/api/admin/orders/49/status [400 Bad Request, 338B, 3ms]
+  PUT http://localhost:3000/api/admin/orders/49/status [400 Bad Request, 338B, 4ms]
   √  [common] response time < 2000 ms
   √  status 400
   PUT http://localhost:3000/api/admin/orders/49/status   PUT http://localhost:3000/api/admin/orders/49/status   GET http://localhost:3000/api/admin/orders [400 Bad Request, 338B, 5ms]
   √  body {"status":"Confirmed"} -> 400
-[200 OK, 8.71kB, 6ms]
-  √  read-back: order 49 status is "pending"
-[400 Bad Request, 340B, 17ms]
+[400 Bad Request, 340B, 7ms]
   √  body {"status":" confirmed "} -> 400
+[200 OK, 8.71kB, 7ms]
+  √  read-back: order 49 status is "pending"
 
 └ FR18-AI-14 status missing / empty / null
   ┌
@@ -1580,20 +1581,20 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ mpty / null -> PUT {{baseUrl}}/api/admin/orders/{{orde
   │ rId}}/status'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
   ┌
   │ 'prepareOrder: order 50 is now pending'
   └
-  PUT http://localhost:3000/api/admin/orders/50/status [400 Bad Request, 338B, 2ms]
+  PUT http://localhost:3000/api/admin/orders/50/status [400 Bad Request, 338B, 3ms]
   √  [common] response time < 2000 ms
   √  status 400
   √  JSON error body
   PUT http://localhost:3000/api/admin/orders/50/status   PUT http://localhost:3000/api/admin/orders/50/status   GET http://localhost:3000/api/admin/orders [400 Bad Request, 329B, 5ms]
   √  body {"status":""} -> 400
-[400 Bad Request, 333B, 5ms]
-  √  body {"status":null} -> 400
 [200 OK, 8.88kB, 5ms]
   √  read-back: order 50 status is "pending"
+[400 Bad Request, 333B, 15ms]
+  √  body {"status":null} -> 400
 
 └ FR18-AI-15 status with wrong JSON type
   ┌
@@ -1601,18 +1602,18 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ JSON type -> PUT {{baseUrl}}/api/admin/orders/{{orderI
   │ d}}/status'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
   ┌
   │ 'prepareOrder: order 51 is now pending'
   └
   PUT http://localhost:3000/api/admin/orders/51/status [400 Bad Request, 338B, 3ms]
   √  [common] response time < 2000 ms
   √  status 400
-  PUT http://localhost:3000/api/admin/orders/51/status   PUT http://localhost:3000/api/admin/orders/51/status   PUT http://localhost:3000/api/admin/orders/51/status   GET http://localhost:3000/api/admin/orders [400 Bad Request, 330B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/51/status   PUT http://localhost:3000/api/admin/orders/51/status   PUT http://localhost:3000/api/admin/orders/51/status   GET http://localhost:3000/api/admin/orders [400 Bad Request, 330B, 6ms]
   √  body {"status":1} -> 400
-[400 Bad Request, 333B, 7ms]
+[400 Bad Request, 333B, 8ms]
   √  body {"status":true} -> 400
-[400 Bad Request, 344B, 7ms]
+[400 Bad Request, 344B, 8ms]
   √  body {"status":{"v":"confirmed"}} -> 400
 [200 OK, 9.05kB, 8ms]
   √  read-back: order 51 status is "pending"
@@ -1627,7 +1628,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   ┌
   │ 'prepareOrder: order 52 is now pending'
   └
-  PUT http://localhost:3000/api/admin/orders/52/status [400 Bad Request, 1.45kB, 3ms]
+  PUT http://localhost:3000/api/admin/orders/52/status [400 Bad Request, 1.45kB, 2ms]
   √  [common] response time < 2000 ms
   √  status 400
  40. JSON error body
@@ -1641,7 +1642,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ (10 000 chars) -> PUT {{baseUrl}}/api/admin/orders/{{o
   │ rderId}}/status'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
   ┌
   │ 'prepareOrder: order 53 is now pending'
   └
@@ -1658,7 +1659,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ are not applied (mass assignment) -> PUT {{baseUrl}}/a
   │ pi/admin/orders/{{orderId}}/status'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 313B, 9ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
   ┌
   │ 'prepareOrder: order 54 is now pending'
   └
@@ -1682,9 +1683,9 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   √  [common] response time < 2000 ms
   √  status 401
   √  JSON error body
-  PUT http://localhost:3000/api/admin/orders/55/status [403 Forbidden, 295B, 1ms]
+  PUT http://localhost:3000/api/admin/orders/55/status   GET http://localhost:3000/api/admin/orders [403 Forbidden, 295B, 2ms]
   √  malformed token -> 401/403
-  GET http://localhost:3000/api/admin/orders [200 OK, 9.75kB, 2ms]
+[200 OK, 9.75kB, 3ms]
   √  read-back: order 55 status is "pending"
 
 └ FR18-AI-19 Full path keeps total_amount and shipping_address unchanged
@@ -1713,21 +1714,21 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   └
   POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
   PUT http://localhost:3000/api/admin/orders/57/status [200 OK, 301B, 4ms]
-  PUT http://localhost:3000/api/admin/orders/57/status [200 OK, 301B, 4ms]
-  PUT http://localhost:3000/api/admin/orders/57/status [200 OK, 301B, 6ms]
+  PUT http://localhost:3000/api/admin/orders/57/status [200 OK, 301B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/57/status [200 OK, 301B, 5ms]
   ┌
   │ 'prepareOrder: order 57 is now delivered'
   └
-  PUT http://localhost:3000/api/admin/orders/57/status [400 Bad Request, 338B, 3ms]
+  PUT http://localhost:3000/api/admin/orders/57/status [400 Bad Request, 338B, 2ms]
   √  [common] response time < 2000 ms
   √  status 400
-  PUT http://localhost:3000/api/admin/orders/57/status   PUT http://localhost:3000/api/admin/orders/57/status   PUT http://localhost:3000/api/admin/orders/57/status   GET http://localhost:3000/api/admin/orders [400 Bad Request, 340B, 4ms]
+  PUT http://localhost:3000/api/admin/orders/57/status   PUT http://localhost:3000/api/admin/orders/57/status   PUT http://localhost:3000/api/admin/orders/57/status   GET http://localhost:3000/api/admin/orders [400 Bad Request, 340B, 8ms]
   √  body {"status":"confirmed"} -> 400
-[400 Bad Request, 339B, 6ms]
+[400 Bad Request, 339B, 9ms]
   √  body {"status":"shipping"} -> 400
-[400 Bad Request, 339B, 6ms]
+[400 Bad Request, 339B, 10ms]
   √  body {"status":"canceled"} -> 400
-[200 OK, 10.1kB, 7ms]
+[200 OK, 10.1kB, 10ms]
   √  read-back: order 57 status is "delivered"
 
 └ FR18-AI-26 canceled is final for all 4 targets
@@ -1736,21 +1737,21 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ for all 4 targets -> PUT {{baseUrl}}/api/admin/orders/
   │ {{orderId}}/status'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 7ms]
   PUT http://localhost:3000/api/admin/orders/58/status [200 OK, 301B, 5ms]
   ┌
   │ 'prepareOrder: order 58 is now canceled'
   └
-  PUT http://localhost:3000/api/admin/orders/58/status [400 Bad Request, 337B, 18ms]
+  PUT http://localhost:3000/api/admin/orders/58/status [400 Bad Request, 337B, 3ms]
   √  [common] response time < 2000 ms
   √  status 400
-  PUT http://localhost:3000/api/admin/orders/58/status   PUT http://localhost:3000/api/admin/orders/58/status   PUT http://localhost:3000/api/admin/orders/58/status   GET http://localhost:3000/api/admin/orders [400 Bad Request, 339B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/58/status   PUT http://localhost:3000/api/admin/orders/58/status   PUT http://localhost:3000/api/admin/orders/58/status   GET http://localhost:3000/api/admin/orders [400 Bad Request, 339B, 6ms]
   √  body {"status":"confirmed"} -> 400
-[400 Bad Request, 338B, 7ms]
+[400 Bad Request, 338B, 9ms]
   √  body {"status":"shipping"} -> 400
 [200 OK, 10.27kB, 8ms]
   √  read-back: order 58 status is "canceled"
-[200 OK, 301B, 16ms]
+[200 OK, 301B, 17ms]
  42. body {"status":"delivered"} -> 400
 
 └ FR18-AI-27 Same-state pending -> pending rejected
@@ -1763,7 +1764,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   ┌
   │ 'prepareOrder: order 59 is now pending'
   └
-  PUT http://localhost:3000/api/admin/orders/59/status [400 Bad Request, 336B, 2ms]
+  PUT http://localhost:3000/api/admin/orders/59/status [400 Bad Request, 336B, 3ms]
   √  [common] response time < 2000 ms
   √  status 400
   √  JSON error body
@@ -1776,12 +1777,12 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ eflects a new order and its status change -> GET {{bas
   │ eUrl}}/api/admin/orders'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
-  PUT http://localhost:3000/api/admin/orders/60/status [200 OK, 301B, 6ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/60/status [200 OK, 301B, 5ms]
   ┌
   │ 'prepareOrder: order 60 is now confirmed'
   └
-  GET http://localhost:3000/api/admin/orders [200 OK, 10.62kB, 3ms]
+  GET http://localhost:3000/api/admin/orders [200 OK, 10.62kB, 2ms]
   √  [common] response time < 2000 ms
   √  status 200
   √  new order present with status confirmed and owner user1
@@ -1806,7 +1807,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ '[X-Student-Id=23120317] FR18-AI-32 JWT with alg:none 
   │ -> GET {{baseUrl}}/api/admin/orders'
   └
-  GET http://localhost:3000/api/admin/orders [403 Forbidden, 295B, 2ms]
+  GET http://localhost:3000/api/admin/orders [403 Forbidden, 295B, 1ms]
   √  [common] response time < 2000 ms
   √  status in [401,403]
   √  no order data leaked
@@ -1816,7 +1817,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ '[X-Student-Id=23120317] FR18-AI-33 Expired admin toke
   │ n is rejected -> GET {{baseUrl}}/api/admin/orders'
   └
-  GET http://localhost:3000/api/admin/orders [403 Forbidden, 295B, 2ms]
+  GET http://localhost:3000/api/admin/orders [403 Forbidden, 295B, 3ms]
   √  [common] response time < 2000 ms
   √  status in [401,403]
   √  no order data leaked
@@ -1827,16 +1828,16 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ s of own shipping order via admin route -> PUT {{baseU
   │ rl}}/api/admin/orders/{{orderId}}/status'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
-  PUT http://localhost:3000/api/admin/orders/61/status [200 OK, 301B, 4ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/61/status [200 OK, 301B, 6ms]
   PUT http://localhost:3000/api/admin/orders/61/status [200 OK, 301B, 5ms]
   ┌
   │ 'prepareOrder: order 61 is now shipping'
   └
-  PUT http://localhost:3000/api/admin/orders/61/status [400 Bad Request, 338B, 3ms]
+  PUT http://localhost:3000/api/admin/orders/61/status [400 Bad Request, 338B, 4ms]
   √  [common] response time < 2000 ms
  43. status 403
-  GET http://localhost:3000/api/admin/orders [200 OK, 10.8kB, 5ms]
+  GET http://localhost:3000/api/admin/orders [200 OK, 10.8kB, 3ms]
   √  read-back: order 61 status is "shipping"
 
 └ FR18-AI-35 User cancels ANOTHER user's order via admin route
@@ -1852,7 +1853,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   PUT http://localhost:3000/api/admin/orders/62/status [200 OK, 301B, 5ms]
   √  [common] response time < 2000 ms
  44. status 403
-  GET http://localhost:3000/api/admin/orders [200 OK, 10.97kB, 3ms]
+  GET http://localhost:3000/api/admin/orders [200 OK, 10.97kB, 2ms]
  45. read-back: order 62 status is "pending"
 
 └ FR18-AI-36 XSS payload in shipping_address returned literally as JSON
@@ -1861,11 +1862,11 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ pping_address returned literally as JSON -> GET {{base
   │ Url}}/api/admin/orders'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 4ms]
   ┌
   │ 'prepareOrder: order 63 is now pending'
   └
-  GET http://localhost:3000/api/admin/orders [200 OK, 11.17kB, 4ms]
+  GET http://localhost:3000/api/admin/orders [200 OK, 11.17kB, 3ms]
   √  [common] response time < 2000 ms
   √  status 200
   √  application/json
@@ -1877,16 +1878,16 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ tatus body field -> PUT {{baseUrl}}/api/admin/orders/{
   │ {orderId}}/status'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
   ┌
   │ 'prepareOrder: order 64 is now pending'
   └
-  PUT http://localhost:3000/api/admin/orders/64/status [400 Bad Request, 357B, 3ms]
+  PUT http://localhost:3000/api/admin/orders/64/status [400 Bad Request, 357B, 23ms]
   √  [common] response time < 2000 ms
   √  status 400
-  GET http://localhost:3000/api/admin/orders   GET http://localhost:3000/api/admin/orders [200 OK, 11.34kB, 4ms]
+  GET http://localhost:3000/api/admin/orders   GET http://localhost:3000/api/admin/orders [200 OK, 11.34kB, 5ms]
   √  read-back: order 64 status is "pending"
-[200 OK, 11.34kB, 15ms]
+[200 OK, 11.34kB, 13ms]
   √  total_amount unchanged
 
 └ FR18-AI-38 Error responses do not disclose internals (raw body "{")
@@ -1906,7 +1907,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ t expose user secrets -> GET {{baseUrl}}/api/admin/ord
   │ ers'
   └
-  GET http://localhost:3000/api/admin/orders [200 OK, 11.34kB, 3ms]
+  GET http://localhost:3000/api/admin/orders [200 OK, 11.34kB, 5ms]
   √  [common] response time < 2000 ms
   √  status 200
   √  no password / reset_token / JWT values
@@ -1917,7 +1918,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ hout Content-Type (no JSON body) must not crash -> PUT
   │  {{baseUrl}}/api/admin/orders/{{orderId}}/status'
   └
-  POST http://localhost:3000/api/checkout [200 OK, 313B, 8ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 7ms]
   ┌
   │ 'prepareOrder: order 65 is now pending'
   └
@@ -1926,7 +1927,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
  47. status 400
  48. JSON error body
  49. no stack trace / SQL / HTML in body
-  GET http://localhost:3000/api/admin/orders [200 OK, 11.52kB, 3ms]
+  GET http://localhost:3000/api/admin/orders [200 OK, 11.52kB, 4ms]
   √  read-back: order 65 status is "pending"
 
 └ FR18-EXT-03 Token forged with the JWT secret hard-coded in the public repo is rejected
@@ -1947,10 +1948,10 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ rs -> GET {{baseUrl}}/api/admin/orders'
   └
   POST http://localhost:3000/api/register [200 OK, 316B, 5ms]
-  POST http://localhost:3000/api/login [200 OK, 644B, 2ms]
-  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
-  POST http://localhost:3000/api/login [200 OK, 647B, 3ms]
-  GET http://localhost:3000/api/admin/orders [200 OK, 11.52kB, 2ms]
+  POST http://localhost:3000/api/login [200 OK, 644B, 3ms]
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 7ms]
+  POST http://localhost:3000/api/login [200 OK, 647B, 5ms]
+  GET http://localhost:3000/api/admin/orders [200 OK, 11.52kB, 5ms]
   √  [common] response time < 2000 ms
  52. status 403
  53. no order data leaked
@@ -1961,7 +1962,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
   │ ent with wrong scheme "Basic" is rejected -> GET {{bas
   │ eUrl}}/api/admin/orders'
   └
-  GET http://localhost:3000/api/admin/orders [200 OK, 11.52kB, 7ms]
+  GET http://localhost:3000/api/admin/orders [200 OK, 11.52kB, 4ms]
   √  [common] response time < 2000 ms
  54. status 401
  55. no order data leaked
@@ -1971,7 +1972,7 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
 ├─────────────────────────┼─────────────────┼─────────────────┤
 │              iterations │               1 │               0 │
 ├─────────────────────────┼─────────────────┼─────────────────┤
-│                requests │             335 │               0 │
+│                requests │             336 │               0 │
 ├─────────────────────────┼─────────────────┼─────────────────┤
 │            test-scripts │             250 │               0 │
 ├─────────────────────────┼─────────────────┼─────────────────┤
@@ -1979,11 +1980,11 @@ HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
 ├─────────────────────────┼─────────────────┼─────────────────┤
 │              assertions │             457 │              55 │
 ├─────────────────────────┴─────────────────┴─────────────────┤
-│ total run duration: 13.5s                                   │
+│ total run duration: 13.2s                                   │
 ├─────────────────────────────────────────────────────────────┤
-│ total data received: 473.28kB (approx)                      │
+│ total data received: 474.25kB (approx)                      │
 ├─────────────────────────────────────────────────────────────┤
-│ average response time: 5ms [min: 1ms, max: 41ms, s.d.: 5ms] │
+│ average response time: 5ms [min: 1ms, max: 42ms, s.d.: 5ms] │
 └─────────────────────────────────────────────────────────────┘
 
 [31m   # [39m[31m failure        [39m[31m detail                                                                                                                                                                                     [39m

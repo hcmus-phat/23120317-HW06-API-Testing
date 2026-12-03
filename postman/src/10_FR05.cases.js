@@ -55,9 +55,20 @@ const names = [
   ['QA05 Alpha Phone', 'd'], ['QA05 alpha case', 'd'], ['QA05 Điện thoại Beta', 'd'], ['QA05 Gamma', 'uniqueDescOnlyQA05'],
   ['QA05 <img src=x onerror=alert(1)>', 'xss fixture'], ['QA05' + 'x'.repeat(251), '255 chars'], ['QA05_OLD_NAME', 'rename me'], ['QA05_TO_DELETE', 'delete me']
 ];
-names.forEach(function (n, i) {
-  pm.sendRequest(lib.req('POST', '/api/products', admin, { name: n[0], price: 100000 + i, description: n[1], imageUrl: '', category_id: 1 }), function (e, r) {
-    pm.collectionVariables.set('fx' + i, r.json().id);
+// teardown of a previous run: delete every product whose name starts with QA05 (makes the suite re-runnable without DB reset)
+pm.sendRequest(lib.req('GET', '/api/products'), function (e0, r0) {
+  const old = r0.json().filter(function (p) { return String(p.name).indexOf('QA05') === 0; });
+  let left = old.length;
+  function create() {
+    names.forEach(function (n, i) {
+      pm.sendRequest(lib.req('POST', '/api/products', admin, { name: n[0], price: 100000 + i, description: n[1], imageUrl: '', category_id: 1 }), function (e, r) {
+        pm.collectionVariables.set('fx' + i, r.json().id);
+      });
+    });
+  }
+  if (!left) return create();
+  old.forEach(function (p) {
+    pm.sendRequest(lib.req('DELETE', '/api/products/' + p.id, admin), function () { if (--left === 0) create(); });
   });
 });`,
       tests: `pm.collectionVariables.set('N_before', pm.response.json().length);`,

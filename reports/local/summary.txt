@@ -39,4 +39,4 @@ FR18-EXT-03  [200] Token forged with the JWT secret hard-coded in the public rep
 FR18-EXT-04  [200] Escalation chain: PUT /api/users/me role=admin, re-login, read all ord :: status 403; no order data leaked
 FR18-EXT-05  [200] Valid admin JWT sent with wrong scheme "Basic" is rejected :: status 401; no order data leaked
 
-requests {'total': 335, 'pending': 0, 'failed': 0} assertions {'total': 457, 'pending': 0, 'failed': 55}
+requests {'total': 336, 'pending': 0, 'failed': 0} assertions {'total': 457, 'pending': 0, 'failed': 55}
