@@ -1,3 +1,5 @@
+fa188ca | 2026-12-03 15:35:56 +0700 | hcmus-phat | docs: self-assessment updated to 97
+7ddfb53 | 2026-12-03 15:27:18 +0700 | hcmus-phat | docs: update git log
 2d3b68c | 2026-12-03 15:27:17 +0700 | hcmus-phat | generator: self-drawn architecture diagram (draw.io), linked in DESIGN.md and report
 a750af0 | 2026-12-03 10:53:22 +0700 | hcmus-phat | docs: update git log
 d472e85 | 2026-12-03 10:53:22 +0700 | hcmus-phat | evidence: Postman Console screenshot (X-Student-Id header + log) and collection pre-request script
