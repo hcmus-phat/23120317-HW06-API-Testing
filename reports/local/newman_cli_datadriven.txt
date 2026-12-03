@@ -1,0 +1,158 @@
+newman
+
+HW06 23120317 - FR-05 data-driven search
+
+Iteration 1/10
+
+→ FR05-DD {{tcId}} search="{{keyword}}"
+  ┌
+  │ '[X-Student-Id=23120317] iteration 0 DD-01 search=iPho
+  │ ne'
+  └
+  GET http://localhost:3000/api/products?search=iPhone [200 OK, 453B, 21ms]
+  √  [DD-01] status 200
+  √  [DD-01] JSON array
+  √  [DD-01] count in [1,1]
+  √  [DD-01] every name contains keyword (case-insensitive)
+  √  [DD-01] contains iPhone 15 Pro Max
+
+Iteration 2/10
+
+→ FR05-DD {{tcId}} search="{{keyword}}"
+  ┌
+  │ '[X-Student-Id=23120317] iteration 1 DD-02 search=ipho
+  │ ne'
+  └
+  GET http://localhost:3000/api/products?search=iphone [200 OK, 453B, 3ms]
+  √  [DD-02] status 200
+  √  [DD-02] JSON array
+  √  [DD-02] count in [1,1]
+  √  [DD-02] every name contains keyword (case-insensitive)
+  √  [DD-02] contains iPhone 15 Pro Max
+
+Iteration 3/10
+
+→ FR05-DD {{tcId}} search="{{keyword}}"
+  ┌
+  │ '[X-Student-Id=23120317] iteration 2 DD-03 search=IPHO
+  │ NE'
+  └
+  GET http://localhost:3000/api/products?search=IPHONE [200 OK, 453B, 3ms]
+  √  [DD-03] status 200
+  √  [DD-03] JSON array
+  √  [DD-03] count in [1,1]
+  √  [DD-03] every name contains keyword (case-insensitive)
+  √  [DD-03] contains iPhone 15 Pro Max
+
+Iteration 4/10
+
+→ FR05-DD {{tcId}} search="{{keyword}}"
+  ┌
+  │ '[X-Student-Id=23120317] iteration 3 DD-04 search=Pro'
+  └
+  GET http://localhost:3000/api/products?search=Pro [200 OK, 827B, 3ms]
+  √  [DD-04] status 200
+  √  [DD-04] JSON array
+  √  [DD-04] count in [3,3]
+  √  [DD-04] every name contains keyword (case-insensitive)
+  √  [DD-04] contains MacBook Pro M3
+
+Iteration 5/10
+
+→ FR05-DD {{tcId}} search="{{keyword}}"
+  ┌
+  │ '[X-Student-Id=23120317] iteration 4 DD-05 search=Sams
+  │ ung Galaxy S24 Ultra'
+  └
+  GET http://localhost:3000/api/products?search=Samsung Galaxy S24 Ultra [200 OK, 480B, 3ms]
+  √  [DD-05] status 200
+  √  [DD-05] JSON array
+  √  [DD-05] count in [1,1]
+  √  [DD-05] every name contains keyword (case-insensitive)
+  √  [DD-05] contains Samsung Galaxy S24 Ultra
+
+Iteration 6/10
+
+→ FR05-DD {{tcId}} search="{{keyword}}"
+  ┌
+  │ '[X-Student-Id=23120317] iteration 5 DD-06 search=Bàn 
+  │ phím'
+  └
+  GET http://localhost:3000/api/products?search=Bàn phím [200 OK, 469B, 3ms]
+  √  [DD-06] status 200
+  √  [DD-06] JSON array
+  √  [DD-06] count in [1,1]
+  √  [DD-06] every name contains keyword (case-insensitive)
+  √  [DD-06] contains Bàn phím cơ Keychron Q1
+
+Iteration 7/10
+
+→ FR05-DD {{tcId}} search="{{keyword}}"
+  ┌
+  │ '[X-Student-Id=23120317] iteration 6 DD-07 search=zzz_
+  │ no_match_23120317'
+  └
+  GET http://localhost:3000/api/products?search=zzz_no_match_23120317 [200 OK, 267B, 3ms]
+  √  [DD-07] status 200
+  √  [DD-07] JSON array
+  √  [DD-07] count in [0,0]
+  √  [DD-07] every name contains keyword (case-insensitive)
+
+Iteration 8/10
+
+→ FR05-DD {{tcId}} search="{{keyword}}"
+  ┌
+  │ '[X-Student-Id=23120317] iteration 7 DD-08 search=M3'
+  └
+  GET http://localhost:3000/api/products?search=M3 [200 OK, 450B, 3ms]
+  √  [DD-08] status 200
+  √  [DD-08] JSON array
+  √  [DD-08] count in [1,1]
+  √  [DD-08] every name contains keyword (case-insensitive)
+  √  [DD-08] contains MacBook Pro M3
+
+Iteration 9/10
+
+→ FR05-DD {{tcId}} search="{{keyword}}"
+  ┌
+  │ '[X-Student-Id=23120317] iteration 8 DD-09 search=a'
+  └
+  GET http://localhost:3000/api/products?search=a [200 OK, 2.21kB, 4ms]
+  √  [DD-09] status 200
+  √  [DD-09] JSON array
+  √  [DD-09] count in [1,200]
+  √  [DD-09] every name contains keyword (case-insensitive)
+
+Iteration 10/10
+
+→ FR05-DD {{tcId}} search="{{keyword}}"
+  ┌
+  │ '[X-Student-Id=23120317] iteration 9 DD-10 search=Keyc
+  │ hron Q1'
+  └
+  GET http://localhost:3000/api/products?search=Keychron Q1 [200 OK, 469B, 2ms]
+  √  [DD-10] status 200
+  √  [DD-10] JSON array
+  √  [DD-10] count in [1,1]
+  √  [DD-10] every name contains keyword (case-insensitive)
+  √  [DD-10] contains Bàn phím cơ Keychron Q1
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │              10 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │              10 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │              10 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │              10 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │              48 │               0 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 906ms                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 3.85kB (approx)                        │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 4ms [min: 2ms, max: 21ms, s.d.: 5ms] │
+└─────────────────────────────────────────────────────────────┘

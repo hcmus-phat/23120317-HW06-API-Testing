@@ -1,0 +1,11 @@
+tcId,keyword,expectedStatus,expectedMinCount,expectedMaxCount,mustContainName,note
+DD-01,iPhone,200,1,1,iPhone 15 Pro Max,exact partial match
+DD-02,iphone,200,1,1,iPhone 15 Pro Max,lower-case (case-insensitive ASCII)
+DD-03,IPHONE,200,1,1,iPhone 15 Pro Max,upper-case
+DD-04,Pro,200,3,3,MacBook Pro M3,substring in 3 names
+DD-05,Samsung Galaxy S24 Ultra,200,1,1,Samsung Galaxy S24 Ultra,full name
+DD-06,Bàn phím,200,1,1,Bàn phím cơ Keychron Q1,Vietnamese with diacritics
+DD-07,zzz_no_match_23120317,200,0,0,,no result -> empty array
+DD-08,M3,200,1,1,MacBook Pro M3,alphanumeric
+DD-09,a,200,1,200,,single character
+DD-10,Keychron Q1,200,1,1,Bàn phím cơ Keychron Q1,suffix

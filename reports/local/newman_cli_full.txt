@@ -1,0 +1,2266 @@
+newman
+
+HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)
+
+□ 00 Setup (tokens & test data)
+└ SETUP-01 Login admin
+  ┌
+  │ '[X-Student-Id=23120317] SETUP-01 Login admin -> POST 
+  │ {{baseUrl}}/api/login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 640B, 41ms]
+  √  [common] response time < 2000 ms
+  √  admin login 200
+
+└ SETUP-02 Login user (test@eshop.com)
+  ┌
+  │ '[X-Student-Id=23120317] SETUP-02 Login user (test@esh
+  │ op.com) -> POST {{baseUrl}}/api/login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 5ms]
+  √  [common] response time < 2000 ms
+  √  user login 200
+
+└ SETUP-03 Register second user (user2)
+  ┌
+  │ '[X-Student-Id=23120317] SETUP-03 Register second user
+  │  (user2) -> POST {{baseUrl}}/api/register'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 8ms]
+  √  [common] response time < 2000 ms
+  √  register 200
+
+└ SETUP-04 Login second user (user2)
+  ┌
+  │ '[X-Student-Id=23120317] SETUP-04 Login second user (u
+  │ ser2) -> POST {{baseUrl}}/api/login'
+  └
+  POST http://localhost:3000/api/login [200 OK, 647B, 4ms]
+  √  [common] response time < 2000 ms
+  √  user2 login 200
+
+□ FR-05 Product listing & search (GET /api/products)
+└ FR05-FIX-01 Fixture: admin creates QA05 products (not a test case)
+  ┌
+  │ '[X-Student-Id=23120317] FR05-FIX-01 Fixture: admin cr
+  │ eates QA05 products (not a test case) -> GET {{baseUrl
+  │ }}/api/products'
+  └
+  POST http://localhost:3000/api/products   POST http://localhost:3000/api/products   POST http://localhost:3000/api/products   POST http://localhost:3000/api/products   POST http://localhost:3000/api/products   POST http://localhost:3000/api/products   POST http://localhost:3000/api/products   POST http://localhost:3000/api/products [200 OK, 303B, 15ms]
+[200 OK, 303B, 13ms]
+[200 OK, 303B, 29ms]
+[200 OK, 303B, 32ms]
+[200 OK, 304B, 38ms]
+[200 OK, 304B, 39ms]
+[200 OK, 304B, 40ms]
+[200 OK, 304B, 39ms]
+  GET http://localhost:3000/api/products [200 OK, 2.33kB, 3ms]
+  √  [common] response time < 2000 ms
+
+└ FR05-AI-01 List all products without search (guest)
+  ┌
+  │ '[X-Student-Id=23120317] FR05-AI-01 List all products 
+  │ without search (guest) -> GET {{baseUrl}}/api/products
+  │ '
+  └
+  GET http://localhost:3000/api/products [200 OK, 2.33kB, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  √  Content-Type is application/json
+  √  body is a JSON array
+  √  contains the 5 seeded products + 8 fixtures
+  √  all ids are unique
+
+└ FR05-AI-02 Each item matches the product JSON schema (no extra fields)
+  ┌
+  │ '[X-Student-Id=23120317] FR05-AI-02 Each item matches 
+  │ the product JSON schema (no extra fields) -> GET {{bas
+  │ eUrl}}/api/products'
+  └
+  GET http://localhost:3000/api/products [200 OK, 2.33kB, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  √  response matches list schema
+
+└ FR05-AI-03 Search response Content-Type is JSON
+  ┌
+  │ '[X-Student-Id=23120317] FR05-AI-03 Search response Co
+  │ ntent-Type is JSON -> GET {{baseUrl}}/api/products?sea
+  │ rch=QA05'
+  └
+  GET http://localhost:3000/api/products?search=QA05 [200 OK, 1.36kB, 3ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  √  Content-Type is application/json
+  √  body is a JSON array
+
+└ FR05-AI-04 Search by exact full name
+  ┌
+  │ '[X-Student-Id=23120317] FR05-AI-04 Search by exact fu
+  │ ll name -> GET {{baseUrl}}/api/products?search=QA05%20
+  │ Alpha%20Phone'
+  └
+  GET http://localhost:3000/api/products?search=QA05%20Alpha%20Phone [200 OK, 366B, 3ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  √  contains QA05 Alpha Phone
+  √  every returned name contains "QA05 Alpha Phone" (case-insensitive)
+
+└ FR05-AI-05 Search by partial substring
+  ┌
+  │ '[X-Student-Id=23120317] FR05-AI-05 Search by partial 
+  │ substring -> GET {{baseUrl}}/api/products?search=lpha%
+  │ 20Pho'
+  └
+  GET http://localhost:3000/api/products?search=lpha%20Pho [200 OK, 366B, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  √  contains QA05 Alpha Phone
+  √  every returned name contains "lpha pho" (case-insensitive)
+
+└ FR05-AI-06 Search is case-insensitive (ASCII)
+  ┌
+  │ '[X-Student-Id=23120317] FR05-AI-06 Search is case-ins
+  │ ensitive (ASCII) -> GET {{baseUrl}}/api/products?searc
+  │ h=qa05%20ALPHA'
+  └
+  GET http://localhost:3000/api/products?search=qa05%20ALPHA [200 OK, 465B, 3ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  √  returns both QA05 Alpha Phone and QA05 alpha case
+  √  every returned name contains "qa05 alpha" (case-insensitive)
+
+└ FR05-AI-07 No-match keyword returns empty array (200, not 404)
+  ┌
+  │ '[X-Student-Id=23120317] FR05-AI-07 No-match keyword r
+  │ eturns empty array (200, not 404) -> GET {{baseUrl}}/a
+  │ pi/products?search=zzzxqqq_nomatch_QA05'
+  └
+  GET http://localhost:3000/api/products?search=zzzxqqq_nomatch_QA05 [200 OK, 267B, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  √  body is exactly []
+
+└ FR05-AI-08 Description-only keyword does not match (search by name only)
+  ┌
+  │ '[X-Student-Id=23120317] FR05-AI-08 Description-only k
+  │ eyword does not match (search by name only) -> GET {{b
+  │ aseUrl}}/api/products?search=uniqueDescOnlyQA05'
+  └
+  GET http://localhost:3000/api/products?search=uniqueDescOnlyQA05 [200 OK, 267B, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  √  body is []
+
+└ FR05-AI-09 Empty search parameter returns all products
+  ┌
+  │ '[X-Student-Id=23120317] FR05-AI-09 Empty search param
+  │ eter returns all products -> GET {{baseUrl}}/api/produ
+  │ cts?search='
+  └
+  GET http://localhost:3000/api/products?search= [200 OK, 2.33kB, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  √  length equals full list N
+
+└ FR05-AI-10 Whitespace-only search is handled gracefully
+  ┌
+  │ '[X-Student-Id=23120317] FR05-AI-10 Whitespace-only se
+  │ arch is handled gracefully -> GET {{baseUrl}}/api/prod
+  │ ucts?search=%20%20%20'
+  └
+  GET http://localhost:3000/api/products?search=%20%20%20 [200 OK, 267B, 3ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  √  Content-Type is application/json
+  √  body is a JSON array
+  √  no SQL / stack-trace text in body
+
+└ FR05-AI-11 Single-character keyword (min non-empty length)
+  ┌
+  │ '[X-Student-Id=23120317] FR05-AI-11 Single-character k
+  │ eyword (min non-empty length) -> GET {{baseUrl}}/api/p
+  │ roducts?search=Q'
+  └
+  GET http://localhost:3000/api/products?search=Q [200 OK, 1.56kB, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  √  every returned name contains "q" (case-insensitive)
+  √  contains the QA05 fixtures
+
+└ FR05-AI-12 255-character keyword matches the 255-character product
+  ┌
+  │ '[X-Student-Id=23120317] FR05-AI-12 255-character keyw
+  │ ord matches the 255-character product -> GET {{baseUrl
+  │ }}/api/products?search=QA05xxxxxxxxxxxxxxxxxxxxxxxxxxx
+  │ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+  │ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+  │ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+  │ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+  │ xxxxxxxx'
+  └
+  GET http://localhost:3000/api/products?search=QA05xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx [200 OK, 615B, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  √  exactly 1 item with 255-char name
+
+└ FR05-AI-13 Over-long keyword (5000 chars) handled gracefully
+  ┌
+  │ '[X-Student-Id=23120317] FR05-AI-13 Over-long keyword 
+  │ (5000 chars) handled gracefully -> GET {{baseUrl}}/api
+  │ /products?search=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  │ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+  └
+  GET http://localhost:3000/api/products?search=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa [200 OK, 267B, 4ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  √  body is []
+  √  no SQL / stack-trace text in body
+
+└ FR05-AI-14 Vietnamese keyword with diacritics
+  ┌
+  │ '[X-Student-Id=23120317] FR05-AI-14 Vietnamese keyword
+  │  with diacritics -> GET {{baseUrl}}/api/products?searc
+  │ h=%C4%90i%E1%BB%87n%20tho%E1%BA%A1i'
+  └
+  GET http://localhost:3000/api/products?search=%C4%90i%E1%BB%87n%20tho%E1%BA%A1i [200 OK, 377B, 3ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  √  contains "QA05 Điện thoại Beta" byte-for-byte
+
+└ FR05-AI-15 LIKE wildcard "%" is treated literally
+  ┌
+  │ '[X-Student-Id=23120317] FR05-AI-15 LIKE wildcard "%" 
+  │ is treated literally -> GET {{baseUrl}}/api/products?s
+  │ earch=%25'
+  └
+  GET http://localhost:3000/api/products?search=%25 [200 OK, 2.33kB, 3ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  1. no product name contains "%" -> body must be []
+
+└ FR05-AI-16 XSS payload in search is never returned as HTML
+  ┌
+  │ '[X-Student-Id=23120317] FR05-AI-16 XSS payload in sea
+  │ rch is never returned as HTML -> GET {{baseUrl}}/api/p
+  │ roducts?search=%3Cscript%3Ealert(1)%3C%2Fscript%3E'
+  └
+  GET http://localhost:3000/api/products?search=%3Cscript%3Ealert(1)%3C%2Fscript%3E [200 OK, 267B, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  √  Content-Type is application/json
+  √  body is a JSON array
+  √  payload not reflected
+
+└ FR05-AI-17 Public endpoint: guest, user and admin get identical results
+  ┌
+  │ '[X-Student-Id=23120317] FR05-AI-17 Public endpoint: g
+  │ uest, user and admin get identical results -> GET {{ba
+  │ seUrl}}/api/products?search=QA05'
+  └
+  GET http://localhost:3000/api/products?search=QA05 [200 OK, 1.36kB, 3ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  GET http://localhost:3000/api/products?search=QA05 [200 OK, 1.36kB, 2ms]
+  GET http://localhost:3000/api/products?search=QA05 [200 OK, 1.36kB, 2ms]
+  √  user response deep-equals guest response
+  √  admin response deep-equals guest response
+
+└ FR05-AI-18 Repeated / unknown query parameters do not break the endpoint
+  ┌
+  │ '[X-Student-Id=23120317] FR05-AI-18 Repeated / unknown
+  │  query parameters do not break the endpoint -> GET {{b
+  │ aseUrl}}/api/products?search=Alpha&search=Gamma&foo=ba
+  │ r&page=2&limit=1'
+  └
+  GET http://localhost:3000/api/products?search=Alpha&search=Gamma&foo=bar&page=2&limit=1 [200 OK, 267B, 3ms]
+  √  [common] response time < 2000 ms
+  √  no 5xx
+  √  Content-Type is application/json
+  √  body is a JSON array
+  √  no SQL / stack-trace text in body
+
+└ FR05-AI-20 Absent -> Created: new product appears in list and search
+  ┌
+  │ '[X-Student-Id=23120317] FR05-AI-20 Absent -> Created:
+  │  new product appears in list and search -> GET {{baseU
+  │ rl}}/api/products?search=QA05_NEW_STATE'
+  └
+  POST http://localhost:3000/api/products [200 OK, 304B, 7ms]
+  GET http://localhost:3000/api/products?search=QA05_NEW_STATE [200 OK, 365B, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  √  exactly 1 item QA05_NEW_STATE with price 123000, category 1
+
+└ FR05-AI-21 Created -> Renamed: search finds new name only
+  ┌
+  │ '[X-Student-Id=23120317] FR05-AI-21 Created -> Renamed
+  │ : search finds new name only -> GET {{baseUrl}}/api/pr
+  │ oducts?search=QA05_RENAMED'
+  └
+  PUT http://localhost:3000/api/products/13 [200 OK, 296B, 5ms]
+  GET http://localhost:3000/api/products?search=QA05_RENAMED [200 OK, 363B, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  √  new name found with same id and new price
+  GET http://localhost:3000/api/products?search=QA05_OLD_NAME [200 OK, 267B, 2ms]
+  √  old name no longer found
+
+└ FR05-AI-23 Created -> Deleted: product disappears from list and search
+  ┌
+  │ '[X-Student-Id=23120317] FR05-AI-23 Created -> Deleted
+  │ : product disappears from list and search -> GET {{bas
+  │ eUrl}}/api/products'
+  └
+  DELETE http://localhost:3000/api/products/7 [200 OK, 296B, 5ms]
+  GET http://localhost:3000/api/products [200 OK, 2.32kB, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  √  deleted id not in list
+  √  search QA05_TO_DELETE is []
+
+└ FR05-AI-25 Non-admin create attempt must not change the public list
+  ┌
+  │ '[X-Student-Id=23120317] FR05-AI-25 Non-admin create a
+  │ ttempt must not change the public list -> GET {{baseUr
+  │ l}}/api/products?search=QA05_HACK'
+  └
+  POST http://localhost:3000/api/products [200 OK, 304B, 5ms]
+  GET http://localhost:3000/api/products?search=QA05_HACK [200 OK, 364B, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  2. user POST /api/products is rejected with 403
+  3. QA05_HACK does not appear in search
+
+└ FR05-AI-26 Repeated reads are idempotent (no side effects)
+  ┌
+  │ '[X-Student-Id=23120317] FR05-AI-26 Repeated reads are
+  │  idempotent (no side effects) -> GET {{baseUrl}}/api/p
+  │ roducts?search=QA05'
+  └
+  GET http://localhost:3000/api/products?search=QA05 [200 OK, 1.44kB, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  GET http://localhost:3000/api/products?search=QA05 [200 OK, 1.44kB, 2ms]
+  √  second read deep-equals first read
+
+└ FR05-AI-27 SQL injection: tautology ' OR '1'='1
+  ┌
+  │ "[X-Student-Id=23120317] FR05-AI-27 SQL injection: tau
+  │ tology ' OR '1'='1 -> GET {{baseUrl}}/api/products?sea
+  │ rch='%20OR%20'1'%3D'1"
+  └
+  GET http://localhost:3000/api/products?search='%20OR%20'1'%3D'1 [200 OK, 2.41kB, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  4. injection did NOT return the whole catalogue / extra rows
+
+└ FR05-AI-28 SQL injection: comment truncation %' --
+  ┌
+  │ "[X-Student-Id=23120317] FR05-AI-28 SQL injection: com
+  │ ment truncation %' -- -> GET {{baseUrl}}/api/products?
+  │ search=%25'%20--%20"
+  └
+  GET http://localhost:3000/api/products?search=%25'%20--%20 [200 OK, 2.41kB, 3ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  5. injection did NOT return the whole catalogue / extra rows
+  √  no SQL / stack-trace text in body
+
+└ FR05-AI-29 SQL injection: UNION SELECT exfiltrates users table
+  ┌
+  │ "[X-Student-Id=23120317] FR05-AI-29 SQL injection: UNI
+  │ ON SELECT exfiltrates users table -> GET {{baseUrl}}/a
+  │ pi/products?search=x'%20UNION%20SELECT%20id%2Cemail%2C
+  │ password%2Crole%2Cname%2Cid%20FROM%20users--"
+  └
+  GET http://localhost:3000/api/products?search=x'%20UNION%20SELECT%20id%2Cemail%2Cpassword%2Crole%2Cname%2Cid%20FROM%20users-- [200 OK, 1.15kB, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  6. injection did NOT return the whole catalogue / extra rows
+  7. no user data (emails / passwords / roles) in response
+
+└ FR05-AI-30 SQL injection: boolean-blind oracle (AND 1=1 vs AND 1=2)
+  ┌
+  │ "[X-Student-Id=23120317] FR05-AI-30 SQL injection: boo
+  │ lean-blind oracle (AND 1=1 vs AND 1=2) -> GET {{baseUr
+  │ l}}/api/products?search=QA05%25'%20AND%201%3D1%20--"
+  └
+  GET http://localhost:3000/api/products?search=QA05%25'%20AND%201%3D1%20-- [200 OK, 1.44kB, 3ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  GET http://localhost:3000/api/products?search=QA05%25'%20AND%201%3D2%20-- [200 OK, 267B, 2ms]
+  8. TRUE and FALSE payloads give identical results (no boolean oracle)
+  9. TRUE payload returns [] (treated as literal text)
+
+└ FR05-AI-31 SQL injection: stacked DROP TABLE does not modify data
+  ┌
+  │ "[X-Student-Id=23120317] FR05-AI-31 SQL injection: sta
+  │ cked DROP TABLE does not modify data -> GET {{baseUrl}
+  │ }/api/products?search='%3B%20DROP%20TABLE%20products%3
+  │ B%20--"
+  └
+  GET http://localhost:3000/api/products?search='%3B%20DROP%20TABLE%20products%3B%20-- [200 OK, 2.41kB, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+ 10. injection did NOT return the whole catalogue / extra rows
+  GET http://localhost:3000/api/products [200 OK, 2.41kB, 3ms]
+  √  products table still intact
+
+└ FR05-AI-32 Single quote must not cause 500 / leak internals
+  ┌
+  │ "[X-Student-Id=23120317] FR05-AI-32 Single quote must 
+  │ not cause 500 / leak internals -> GET {{baseUrl}}/api/
+  │ products?search='"
+  └
+  GET http://localhost:3000/api/products?search=' [500 Internal Server Error, 346B, 3ms]
+  √  [common] response time < 2000 ms
+ 11. status 200
+ 12. Content-Type is application/json
+ 13. body is a JSON array
+ 14. no SQL / stack-trace text in body
+
+└ FR05-AI-33 Stored-XSS product name returned as inert JSON string
+  ┌
+  │ '[X-Student-Id=23120317] FR05-AI-33 Stored-XSS product
+  │  name returned as inert JSON string -> GET {{baseUrl}}
+  │ /api/products?search=QA05%20%3Cimg'
+  └
+  GET http://localhost:3000/api/products?search=QA05%20%3Cimg [200 OK, 394B, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  √  Content-Type is application/json
+  √  body is a JSON array
+  √  exactly 1 item, name returned literally
+
+└ FR05-AI-34 Invalid / forged / wrong-scheme token does not break the public read
+  ┌
+  │ '[X-Student-Id=23120317] FR05-AI-34 Invalid / forged /
+  │  wrong-scheme token does not break the public read -> 
+  │ GET {{baseUrl}}/api/products?search=QA05'
+  └
+  GET http://localhost:3000/api/products?search=QA05 [200 OK, 1.44kB, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  √  Content-Type is application/json
+  √  body is a JSON array
+  √  same item count as guest search
+
+└ FR05-AI-35 List response contains no sensitive data
+  ┌
+  │ '[X-Student-Id=23120317] FR05-AI-35 List response cont
+  │ ains no sensitive data -> GET {{baseUrl}}/api/products
+  │ '
+  └
+  GET http://localhost:3000/api/products [200 OK, 2.41kB, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  √  no user data (emails / passwords / roles) in response
+  √  no sensitive keys
+
+└ FR05-EXT-01 Reflected XSS through the HTML DB-error page
+  ┌
+  │ "[X-Student-Id=23120317] FR05-EXT-01 Reflected XSS thr
+  │ ough the HTML DB-error page -> GET {{baseUrl}}/api/pro
+  │ ducts?search=x'%20'%3Cimg%20src%3Dx%20onerror%3Dalert(
+  │ 1)%3E"
+  └
+  GET http://localhost:3000/api/products?search=x'%20'%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E [500 Internal Server Error, 375B, 2ms]
+  √  [common] response time < 2000 ms
+ 15. no 5xx for any search input
+ 16. Content-Type is never text/html
+ 17. payload <img ... onerror> is not reflected
+
+└ FR05-EXT-02 Blind SQLi extracts admin password character by character
+  ┌
+  │ "[X-Student-Id=23120317] FR05-EXT-02 Blind SQLi extrac
+  │ ts admin password character by character -> GET {{base
+  │ Url}}/api/products?search=zzz'%20OR%20(SELECT%20substr
+  │ (password%2C1%2C1)%20FROM%20users%20WHERE%20role%3D'ad
+  │ min')%3D'A'%20--"
+  └
+  GET http://localhost:3000/api/products?search=zzz'%20OR%20(SELECT%20substr(password%2C1%2C1)%20FROM%20users%20WHERE%20role%3D'admin')%3D'A'%20-- [200 OK, 2.41kB, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  GET http://localhost:3000/api/products?search=zzz'%20OR%20(SELECT%20substr(password%2C1%2C1)%20FROM%20users%20WHERE%20role%3D'admin')%3D'B'%20-- [200 OK, 267B, 2ms]
+ 18. response must not depend on secret data (A vs B guesses equal)
+
+└ FR05-EXT-03 Search results are a subset of the full list (no injected / foreign rows)
+  ┌
+  │ "[X-Student-Id=23120317] FR05-EXT-03 Search results ar
+  │ e a subset of the full list (no injected / foreign row
+  │ s) -> GET {{baseUrl}}/api/products?search=x'%20UNION%2
+  │ 0SELECT%20999%2C'FAKE%20%3Cb%3Erow%3C%2Fb%3E'%2C1%2C'd
+  │ '%2C''%2C1--"
+  └
+  GET http://localhost:3000/api/products?search=x'%20UNION%20SELECT%20999%2C'FAKE%20%3Cb%3Erow%3C%2Fb%3E'%2C1%2C'd'%2C''%2C1-- [200 OK, 893B, 2ms]
+  √  [common] response time < 2000 ms
+ 19. every returned item exists in the unfiltered catalogue
+
+└ FR05-EXT-04 Vietnamese case-insensitivity consistent with ASCII (BÀN PHÍM)
+  ┌
+  │ '[X-Student-Id=23120317] FR05-EXT-04 Vietnamese case-i
+  │ nsensitivity consistent with ASCII (BÀN PHÍM) -> GET {
+  │ {baseUrl}}/api/products?search=B%C3%80N%20PH%C3%8DM'
+  └
+  GET http://localhost:3000/api/products?search=B%C3%80N%20PH%C3%8DM [200 OK, 267B, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+ 20. upper-case Vietnamese keyword finds "Bàn phím cơ Keychron Q1" like "IPHONE" finds "iPhone"
+
+└ FR05-EXT-05 List item equals product detail for the same id (cross-endpoint schema)
+  ┌
+  │ '[X-Student-Id=23120317] FR05-EXT-05 List item equals 
+  │ product detail for the same id (cross-endpoint schema)
+  │  -> GET {{baseUrl}}/api/products/2'
+  └
+  GET http://localhost:3000/api/products/2 [200 OK, 480B, 3ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+ 21. detail of id 2 deep-equals its list item (price stays a number)
+
+└ FR05-EXT-06 Response does not disclose server technology (X-Powered-By)
+  ┌
+  │ '[X-Student-Id=23120317] FR05-EXT-06 Response does not
+  │  disclose server technology (X-Powered-By) -> GET {{ba
+  │ seUrl}}/api/products'
+  └
+  GET http://localhost:3000/api/products [200 OK, 2.41kB, 3ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+ 22. no X-Powered-By header
+
+□ FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions)
+└ FR10-AI-01 Owner cancels own pending order
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-01 Owner cancels own 
+  │ pending order -> PUT {{baseUrl}}/api/orders/{{orderId}
+  │ }/cancel'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 9ms]
+  ┌
+  │ 'prepareOrder: order 1 is now pending'
+  └
+  PUT http://localhost:3000/api/orders/1/cancel [200 OK, 308B, 5ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  √  JSON body with non-empty message
+  GET http://localhost:3000/api/admin/orders [200 OK, 442B, 3ms]
+  √  read-back: order 1 status is "canceled"
+
+└ FR10-AI-02 Owner cancels own confirmed order
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-02 Owner cancels own 
+  │ confirmed order -> PUT {{baseUrl}}/api/orders/{{orderI
+  │ d}}/cancel'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/2/status [200 OK, 301B, 5ms]
+  ┌
+  │ 'prepareOrder: order 2 is now confirmed'
+  └
+  PUT http://localhost:3000/api/orders/2/cancel [200 OK, 308B, 5ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  √  JSON body with non-empty message
+  GET http://localhost:3000/api/admin/orders [200 OK, 616B, 7ms]
+  √  read-back: order 2 status is "canceled"
+
+└ FR10-AI-03 Owner cannot cancel a shipping order
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-03 Owner cannot cance
+  │ l a shipping order -> PUT {{baseUrl}}/api/orders/{{ord
+  │ erId}}/cancel'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/3/status [200 OK, 301B, 6ms]
+  PUT http://localhost:3000/api/admin/orders/3/status [200 OK, 301B, 5ms]
+  ┌
+  │ 'prepareOrder: order 3 is now shipping'
+  └
+  PUT http://localhost:3000/api/orders/3/cancel [200 OK, 308B, 5ms]
+  √  [common] response time < 2000 ms
+ 23. status 400
+  GET http://localhost:3000/api/admin/orders [200 OK, 789B, 2ms]
+ 24. read-back: order 3 status is "shipping"
+
+└ FR10-AI-04 Owner cannot cancel a delivered order (final state)
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-04 Owner cannot cance
+  │ l a delivered order (final state) -> PUT {{baseUrl}}/a
+  │ pi/orders/{{orderId}}/cancel'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/4/status [200 OK, 301B, 8ms]
+  PUT http://localhost:3000/api/admin/orders/4/status [200 OK, 301B, 6ms]
+  PUT http://localhost:3000/api/admin/orders/4/status [200 OK, 301B, 4ms]
+  ┌
+  │ 'prepareOrder: order 4 is now delivered'
+  └
+  PUT http://localhost:3000/api/orders/4/cancel [400 Bad Request, 313B, 4ms]
+  √  [common] response time < 2000 ms
+  √  status 400
+  √  JSON error body with non-empty message
+  GET http://localhost:3000/api/admin/orders [200 OK, 963B, 2ms]
+  √  read-back: order 4 status is "delivered"
+
+└ FR10-AI-05 Double cancel of an already canceled order
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-05 Double cancel of a
+  │ n already canceled order -> PUT {{baseUrl}}/api/orders
+  │ /{{orderId}}/cancel'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/5/status [200 OK, 301B, 6ms]
+  ┌
+  │ 'prepareOrder: order 5 is now canceled'
+  └
+  PUT http://localhost:3000/api/orders/5/cancel [400 Bad Request, 313B, 3ms]
+  √  [common] response time < 2000 ms
+  √  status 400
+  √  JSON error body with non-empty message
+  GET http://localhost:3000/api/admin/orders [200 OK, 1.14kB, 4ms]
+  √  read-back: order 5 status is "canceled"
+
+└ FR10-AI-06 IDOR: user2 cancels user1's pending order
+  ┌
+  │ "[X-Student-Id=23120317] FR10-AI-06 IDOR: user2 cancel
+  │ s user1's pending order -> PUT {{baseUrl}}/api/orders/
+  │ {{orderId}}/cancel"
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 5ms]
+  ┌
+  │ 'prepareOrder: order 6 is now pending'
+  └
+  PUT http://localhost:3000/api/orders/6/cancel [404 Not Found, 301B, 2ms]
+  √  [common] response time < 2000 ms
+  √  status in [403,404]
+  √  JSON error body with non-empty message
+  GET http://localhost:3000/api/admin/orders [200 OK, 1.31kB, 3ms]
+  √  read-back: order 6 status is "pending"
+
+└ FR10-AI-08 Cancel without Authorization header
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-08 Cancel without Aut
+  │ horization header -> PUT {{baseUrl}}/api/orders/{{orde
+  │ rId}}/cancel'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 5ms]
+  ┌
+  │ 'prepareOrder: order 7 is now pending'
+  └
+  PUT http://localhost:3000/api/orders/7/cancel [401 Unauthorized, 301B, 1ms]
+  √  [common] response time < 2000 ms
+  √  status 401
+  √  JSON error body with non-empty message
+  GET http://localhost:3000/api/admin/orders [200 OK, 1.48kB, 4ms]
+  √  read-back: order 7 status is "pending"
+
+└ FR10-AI-09 Cancel with malformed token
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-09 Cancel with malfor
+  │ med token -> PUT {{baseUrl}}/api/orders/{{orderId}}/ca
+  │ ncel'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 5ms]
+  ┌
+  │ 'prepareOrder: order 8 is now pending'
+  └
+  PUT http://localhost:3000/api/orders/8/cancel [403 Forbidden, 295B, 2ms]
+  √  [common] response time < 2000 ms
+  √  status in [401,403]
+  √  JSON error body with non-empty message
+  GET http://localhost:3000/api/admin/orders [200 OK, 1.65kB, 3ms]
+  √  read-back: order 8 status is "pending"
+
+└ FR10-AI-10 Cancel with token but no "Bearer " prefix
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-10 Cancel with token 
+  │ but no "Bearer " prefix -> PUT {{baseUrl}}/api/orders/
+  │ {{orderId}}/cancel'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 312B, 5ms]
+  ┌
+  │ 'prepareOrder: order 9 is now pending'
+  └
+  PUT http://localhost:3000/api/orders/9/cancel [401 Unauthorized, 301B, 1ms]
+  √  [common] response time < 2000 ms
+  √  status in [401,403]
+  √  JSON error body with non-empty message
+  GET http://localhost:3000/api/admin/orders [200 OK, 1.83kB, 3ms]
+  √  read-back: order 9 status is "pending"
+
+└ FR10-AI-11 Forged alg=none JWT with role admin on admin endpoint
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-11 Forged alg=none JW
+  │ T with role admin on admin endpoint -> PUT {{baseUrl}}
+  │ /api/admin/orders/{{orderId}}/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  ┌
+  │ 'prepareOrder: order 10 is now pending'
+  └
+  PUT http://localhost:3000/api/admin/orders/10/status [403 Forbidden, 295B, 2ms]
+  √  [common] response time < 2000 ms
+  √  status in [401,403]
+  GET http://localhost:3000/api/admin/orders [200 OK, 2kB, 2ms]
+  √  read-back: order 10 status is "pending"
+
+└ FR10-AI-12 Tampered JWT (id claim changed to user1, old signature)
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-12 Tampered JWT (id c
+  │ laim changed to user1, old signature) -> PUT {{baseUrl
+  │ }}/api/orders/{{orderId}}/cancel'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  ┌
+  │ 'prepareOrder: order 11 is now pending'
+  └
+  PUT http://localhost:3000/api/orders/11/cancel [403 Forbidden, 295B, 3ms]
+  √  [common] response time < 2000 ms
+  √  status in [401,403]
+  GET http://localhost:3000/api/admin/orders [200 OK, 2.17kB, 3ms]
+  √  read-back: order 11 status is "pending"
+
+└ FR10-AI-13 Token of a deleted user can no longer cancel
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-13 Token of a deleted
+  │  user can no longer cancel -> PUT {{baseUrl}}/api/orde
+  │ rs/{{orderId}}/cancel'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 5ms]
+  POST http://localhost:3000/api/login [200 OK, 648B, 3ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  DELETE http://localhost:3000/api/admin/users/4 [200 OK, 293B, 5ms]
+  PUT http://localhost:3000/api/orders/12/cancel [200 OK, 308B, 6ms]
+  √  [common] response time < 2000 ms
+ 25. status in [401,403]
+  GET http://localhost:3000/api/admin/orders [200 OK, 2.31kB, 5ms]
+ 26. read-back: order 12 status is "pending"
+
+└ FR10-AI-14 Non-existent order id (max + 1000)
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-14 Non-existent order
+  │  id (max + 1000) -> PUT {{baseUrl}}/api/orders/{{bigId
+  │ }}/cancel'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  ┌
+  │ 'prepareOrder: order 13 is now pending'
+  └
+  PUT http://localhost:3000/api/orders/1013/cancel [404 Not Found, 301B, 3ms]
+  √  [common] response time < 2000 ms
+  √  status 404
+  √  JSON error body with non-empty message
+
+└ FR10-AI-15 Lower boundary id 0
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-15 Lower boundary id 
+  │ 0 -> PUT {{baseUrl}}/api/orders/0/cancel'
+  └
+  PUT http://localhost:3000/api/orders/0/cancel [404 Not Found, 301B, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 404
+  √  JSON error body with non-empty message
+
+└ FR10-AI-16 Non-numeric id "abc"
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-16 Non-numeric id "ab
+  │ c" -> PUT {{baseUrl}}/api/orders/abc/cancel'
+  └
+  PUT http://localhost:3000/api/orders/abc/cancel [404 Not Found, 301B, 2ms]
+  √  [common] response time < 2000 ms
+  √  status in [400,404]
+  √  JSON error body with non-empty message
+
+└ FR10-AI-17 SQL injection in :id ("1 OR 1=1")
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-17 SQL injection in :
+  │ id ("1 OR 1=1") -> PUT {{baseUrl}}/api/orders/1%20OR%2
+  │ 01%3D1/cancel'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 7ms]
+  ┌
+  │ 'prepareOrder: order 14 is now pending'
+  └
+  PUT http://localhost:3000/api/orders/1%20OR%201%3D1/cancel [404 Not Found, 301B, 3ms]
+  √  [common] response time < 2000 ms
+  √  status in [400,404]
+  GET http://localhost:3000/api/admin/orders [200 OK, 2.65kB, 2ms]
+  √  read-back: order 14 status is "pending"
+
+└ FR10-AI-18 Extra body fields on cancel are ignored (mass assignment)
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-18 Extra body fields 
+  │ on cancel are ignored (mass assignment) -> PUT {{baseU
+  │ rl}}/api/orders/{{orderId}}/cancel'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  ┌
+  │ 'prepareOrder: order 15 is now pending'
+  └
+  PUT http://localhost:3000/api/orders/15/cancel [200 OK, 308B, 6ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  GET http://localhost:3000/api/admin/orders   GET http://localhost:3000/api/admin/orders [200 OK, 2.83kB, 5ms]
+  √  read-back: order 15 status is "canceled"
+[200 OK, 2.83kB, 9ms]
+  √  user_id unchanged
+
+└ FR10-AI-20 User token cannot drive the state machine via admin endpoint
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-20 User token cannot 
+  │ drive the state machine via admin endpoint -> PUT {{ba
+  │ seUrl}}/api/admin/orders/{{orderId}}/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 7ms]
+  ┌
+  │ 'prepareOrder: order 16 is now pending'
+  └
+  PUT http://localhost:3000/api/admin/orders/16/status [200 OK, 301B, 5ms]
+  √  [common] response time < 2000 ms
+ 27. status 403
+  GET http://localhost:3000/api/admin/orders [200 OK, 3kB, 2ms]
+ 28. read-back: order 16 status is "pending"
+
+└ FR10-AI-21 No token on admin status endpoint
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-21 No token on admin 
+  │ status endpoint -> PUT {{baseUrl}}/api/admin/orders/{{
+  │ orderId}}/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  ┌
+  │ 'prepareOrder: order 17 is now pending'
+  └
+  PUT http://localhost:3000/api/admin/orders/17/status [401 Unauthorized, 301B, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 401
+  √  JSON error body with non-empty message
+  GET http://localhost:3000/api/admin/orders [200 OK, 3.18kB, 3ms]
+  √  read-back: order 17 status is "pending"
+
+└ FR10-AI-22 Schema of a successful cancel response
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-22 Schema of a succes
+  │ sful cancel response -> PUT {{baseUrl}}/api/orders/{{o
+  │ rderId}}/cancel'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  ┌
+  │ 'prepareOrder: order 18 is now pending'
+  └
+  PUT http://localhost:3000/api/orders/18/cancel [200 OK, 308B, 4ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  √  application/json + {message: string}
+
+└ FR10-AI-23 Schema of the error response for an illegal cancel
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-23 Schema of the erro
+  │ r response for an illegal cancel -> PUT {{baseUrl}}/ap
+  │ i/orders/{{orderId}}/cancel'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  PUT http://localhost:3000/api/admin/orders/19/status [200 OK, 301B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/19/status [200 OK, 301B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/19/status [200 OK, 301B, 5ms]
+  ┌
+  │ 'prepareOrder: order 19 is now delivered'
+  └
+  PUT http://localhost:3000/api/orders/19/cancel [400 Bad Request, 313B, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 400
+  √  JSON error body with non-empty message
+  √  no HTML / stack trace
+
+└ FR10-AI-24 Forward lifecycle pending -> confirmed -> shipping -> delivered
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-24 Forward lifecycle 
+  │ pending -> confirmed -> shipping -> delivered -> PUT {
+  │ {baseUrl}}/api/admin/orders/{{orderId}}/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/20/status [200 OK, 301B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/20/status [200 OK, 301B, 5ms]
+  ┌
+  │ 'prepareOrder: order 20 is now shipping'
+  └
+  PUT http://localhost:3000/api/admin/orders/20/status [200 OK, 301B, 6ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  GET http://localhost:3000/api/admin/orders [200 OK, 3.7kB, 3ms]
+  √  read-back: order 20 status is "delivered"
+
+└ FR10-AI-25 Admin cancels a pending order
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-25 Admin cancels a pe
+  │ nding order -> PUT {{baseUrl}}/api/admin/orders/{{orde
+  │ rId}}/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  ┌
+  │ 'prepareOrder: order 21 is now pending'
+  └
+  PUT http://localhost:3000/api/admin/orders/21/status [200 OK, 301B, 6ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  GET http://localhost:3000/api/admin/orders [200 OK, 3.87kB, 19ms]
+  √  read-back: order 21 status is "canceled"
+
+└ FR10-AI-26 Admin cancels a confirmed order
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-26 Admin cancels a co
+  │ nfirmed order -> PUT {{baseUrl}}/api/admin/orders/{{or
+  │ derId}}/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/22/status [200 OK, 301B, 5ms]
+  ┌
+  │ 'prepareOrder: order 22 is now confirmed'
+  └
+  PUT http://localhost:3000/api/admin/orders/22/status [200 OK, 301B, 5ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  GET http://localhost:3000/api/admin/orders [200 OK, 4.05kB, 2ms]
+  √  read-back: order 22 status is "canceled"
+
+└ FR10-AI-27 Illegal skip pending -> shipping
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-27 Illegal skip pendi
+  │ ng -> shipping -> PUT {{baseUrl}}/api/admin/orders/{{o
+  │ rderId}}/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  ┌
+  │ 'prepareOrder: order 23 is now pending'
+  └
+  PUT http://localhost:3000/api/admin/orders/23/status [400 Bad Request, 337B, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 400
+  √  JSON error body with non-empty message
+  GET http://localhost:3000/api/admin/orders [200 OK, 4.22kB, 2ms]
+  √  read-back: order 23 status is "pending"
+
+└ FR10-AI-27b Illegal skip pending -> delivered
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-27b Illegal skip pend
+  │ ing -> delivered -> PUT {{baseUrl}}/api/admin/orders/{
+  │ {orderId}}/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 4ms]
+  ┌
+  │ 'prepareOrder: order 24 is now pending'
+  └
+  PUT http://localhost:3000/api/admin/orders/24/status [400 Bad Request, 338B, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 400
+  √  JSON error body with non-empty message
+  GET http://localhost:3000/api/admin/orders [200 OK, 4.39kB, 4ms]
+  √  read-back: order 24 status is "pending"
+
+└ FR10-AI-28 Illegal skip confirmed -> delivered
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-28 Illegal skip confi
+  │ rmed -> delivered -> PUT {{baseUrl}}/api/admin/orders/
+  │ {{orderId}}/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/25/status [200 OK, 301B, 5ms]
+  ┌
+  │ 'prepareOrder: order 25 is now confirmed'
+  └
+  PUT http://localhost:3000/api/admin/orders/25/status [400 Bad Request, 340B, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 400
+  √  JSON error body with non-empty message
+  GET http://localhost:3000/api/admin/orders [200 OK, 4.57kB, 3ms]
+  √  read-back: order 25 status is "confirmed"
+
+└ FR10-AI-29 Illegal backward shipping -> confirmed
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-29 Illegal backward s
+  │ hipping -> confirmed -> PUT {{baseUrl}}/api/admin/orde
+  │ rs/{{orderId}}/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/26/status [200 OK, 301B, 4ms]
+  PUT http://localhost:3000/api/admin/orders/26/status [200 OK, 301B, 6ms]
+  ┌
+  │ 'prepareOrder: order 26 is now shipping'
+  └
+  PUT http://localhost:3000/api/admin/orders/26/status [400 Bad Request, 339B, 3ms]
+  √  [common] response time < 2000 ms
+  √  status 400
+  √  JSON error body with non-empty message
+  GET http://localhost:3000/api/admin/orders [200 OK, 4.74kB, 4ms]
+  √  read-back: order 26 status is "shipping"
+
+└ FR10-AI-30 Final state delivered: delivered -> canceled rejected
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-30 Final state delive
+  │ red: delivered -> canceled rejected -> PUT {{baseUrl}}
+  │ /api/admin/orders/{{orderId}}/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  PUT http://localhost:3000/api/admin/orders/27/status [200 OK, 301B, 4ms]
+  PUT http://localhost:3000/api/admin/orders/27/status [200 OK, 301B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/27/status [200 OK, 301B, 5ms]
+  ┌
+  │ 'prepareOrder: order 27 is now delivered'
+  └
+  PUT http://localhost:3000/api/admin/orders/27/status [400 Bad Request, 339B, 3ms]
+  √  [common] response time < 2000 ms
+  √  status 400
+  √  JSON error body with non-empty message
+  GET http://localhost:3000/api/admin/orders [200 OK, 4.92kB, 2ms]
+  √  read-back: order 27 status is "delivered"
+
+└ FR10-AI-31 Final state canceled: canceled -> delivered rejected
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-31 Final state cancel
+  │ ed: canceled -> delivered rejected -> PUT {{baseUrl}}/
+  │ api/admin/orders/{{orderId}}/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/28/status [200 OK, 301B, 5ms]
+  ┌
+  │ 'prepareOrder: order 28 is now canceled'
+  └
+  PUT http://localhost:3000/api/admin/orders/28/status [200 OK, 301B, 4ms]
+  √  [common] response time < 2000 ms
+ 29. status 400
+  √  JSON error body with non-empty message
+  GET http://localhost:3000/api/admin/orders [200 OK, 5.09kB, 3ms]
+ 30. read-back: order 28 status is "canceled"
+
+└ FR10-AI-31b Final state canceled: canceled -> confirmed rejected
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-31b Final state cance
+  │ led: canceled -> confirmed rejected -> PUT {{baseUrl}}
+  │ /api/admin/orders/{{orderId}}/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/29/status [200 OK, 301B, 4ms]
+  ┌
+  │ 'prepareOrder: order 29 is now canceled'
+  └
+  PUT http://localhost:3000/api/admin/orders/29/status [400 Bad Request, 339B, 3ms]
+  √  [common] response time < 2000 ms
+  √  status 400
+  √  JSON error body with non-empty message
+  GET http://localhost:3000/api/admin/orders [200 OK, 5.27kB, 3ms]
+  √  read-back: order 29 status is "canceled"
+
+└ FR10-AI-32 Same-state transition confirmed -> confirmed rejected
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-32 Same-state transit
+  │ ion confirmed -> confirmed rejected -> PUT {{baseUrl}}
+  │ /api/admin/orders/{{orderId}}/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/30/status [200 OK, 301B, 5ms]
+  ┌
+  │ 'prepareOrder: order 30 is now confirmed'
+  └
+  PUT http://localhost:3000/api/admin/orders/30/status [400 Bad Request, 340B, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 400
+  √  JSON error body with non-empty message
+  GET http://localhost:3000/api/admin/orders [200 OK, 5.44kB, 3ms]
+  √  read-back: order 30 status is "confirmed"
+
+└ FR10-AI-33 Admin cancel from shipping (edge absent from diagram)
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-33 Admin cancel from 
+  │ shipping (edge absent from diagram) -> PUT {{baseUrl}}
+  │ /api/admin/orders/{{orderId}}/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/31/status [200 OK, 301B, 6ms]
+  PUT http://localhost:3000/api/admin/orders/31/status [200 OK, 301B, 5ms]
+  ┌
+  │ 'prepareOrder: order 31 is now shipping'
+  └
+  PUT http://localhost:3000/api/admin/orders/31/status [400 Bad Request, 338B, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 400
+  √  JSON error body with non-empty message
+  GET http://localhost:3000/api/admin/orders [200 OK, 5.62kB, 2ms]
+  √  read-back: order 31 status is "shipping"
+
+└ FR10-AI-34 Path: confirm -> user cancel -> admin ship is refused
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-34 Path: confirm -> u
+  │ ser cancel -> admin ship is refused -> PUT {{baseUrl}}
+  │ /api/orders/{{orderId}}/cancel'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/32/status [200 OK, 301B, 5ms]
+  ┌
+  │ 'prepareOrder: order 32 is now confirmed'
+  └
+  PUT http://localhost:3000/api/orders/32/cancel [200 OK, 308B, 8ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  PUT http://localhost:3000/api/admin/orders/32/status   GET http://localhost:3000/api/admin/orders [400 Bad Request, 338B, 5ms]
+  √  admin ship after cancel -> 400
+[200 OK, 5.79kB, 6ms]
+  √  read-back: order 32 status is "canceled"
+
+└ FR10-AI-35 Path: ship -> user cancel refused -> delivery still works
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-35 Path: ship -> user
+  │  cancel refused -> delivery still works -> PUT {{baseU
+  │ rl}}/api/orders/{{orderId}}/cancel'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/33/status [200 OK, 301B, 4ms]
+  PUT http://localhost:3000/api/admin/orders/33/status [200 OK, 301B, 5ms]
+  ┌
+  │ 'prepareOrder: order 33 is now shipping'
+  └
+  PUT http://localhost:3000/api/orders/33/cancel [200 OK, 308B, 5ms]
+  √  [common] response time < 2000 ms
+ 31. status 400
+  PUT http://localhost:3000/api/admin/orders/33/status [200 OK, 301B, 5ms]
+  √  admin can still deliver -> 200
+
+└ FR10-AI-36 SQL injection in admin status body
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-36 SQL injection in a
+  │ dmin status body -> PUT {{baseUrl}}/api/admin/orders/{
+  │ {orderId}}/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  ┌
+  │ 'prepareOrder: order 34 is now pending'
+  └
+  PUT http://localhost:3000/api/admin/orders/34/status [400 Bad Request, 379B, 3ms]
+  √  [common] response time < 2000 ms
+  √  status 400
+  √  no SQL text in body
+  GET http://localhost:3000/api/admin/orders [200 OK, 6.14kB, 3ms]
+  √  read-back: order 34 status is "pending"
+
+└ FR10-AI-37 SQL injection in :id of admin status endpoint
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-37 SQL injection in :
+  │ id of admin status endpoint -> PUT {{baseUrl}}/api/adm
+  │ in/orders/1%20OR%201%3D1/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  ┌
+  │ 'prepareOrder: order 35 is now pending'
+  └
+  PUT http://localhost:3000/api/admin/orders/1%20OR%201%3D1/status [404 Not Found, 301B, 2ms]
+  √  [common] response time < 2000 ms
+  √  status in [400,404]
+  GET http://localhost:3000/api/admin/orders [200 OK, 6.31kB, 3ms]
+  √  read-back: order 35 status is "pending"
+
+└ FR10-AI-38 XSS shipping_address stored literally across transitions
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-38 XSS shipping_addre
+  │ ss stored literally across transitions -> PUT {{baseUr
+  │ l}}/api/orders/{{orderId}}/cancel'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/36/status [200 OK, 301B, 5ms]
+  ┌
+  │ 'prepareOrder: order 36 is now confirmed'
+  └
+  PUT http://localhost:3000/api/orders/36/cancel [200 OK, 308B, 5ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  GET http://localhost:3000/api/admin/orders   GET http://localhost:3000/api/admin/orders [200 OK, 6.49kB, 4ms]
+  √  read-back: order 36 status is "canceled"
+[200 OK, 6.49kB, 9ms]
+  √  shipping_address returned as the exact literal string
+
+└ FR10-AI-39 No information disclosure on illegal transition error
+  ┌
+  │ '[X-Student-Id=23120317] FR10-AI-39 No information dis
+  │ closure on illegal transition error -> PUT {{baseUrl}}
+  │ /api/admin/orders/{{orderId}}/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/37/status [200 OK, 301B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/37/status [200 OK, 301B, 4ms]
+  ┌
+  │ 'prepareOrder: order 37 is now shipping'
+  └
+  PUT http://localhost:3000/api/admin/orders/37/status [400 Bad Request, 337B, 3ms]
+  √  [common] response time < 2000 ms
+  √  status 400
+  √  JSON error body with non-empty message
+  √  no stack trace / SQL / password in body
+
+└ FR10-EXT-01 Role escalation chain: user sets role=admin via profile, then confirms own order
+  ┌
+  │ '[X-Student-Id=23120317] FR10-EXT-01 Role escalation c
+  │ hain: user sets role=admin via profile, then confirms 
+  │ own order -> PUT {{baseUrl}}/api/admin/orders/{{orderI
+  │ d}}/status'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 6ms]
+  POST http://localhost:3000/api/login [200 OK, 642B, 3ms]
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 5ms]
+  POST http://localhost:3000/api/login [200 OK, 645B, 2ms]
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 4ms]
+  ┌
+  │ 'prepareOrder: order 38 is now pending'
+  └
+  PUT http://localhost:3000/api/admin/orders/38/status [200 OK, 301B, 5ms]
+  √  [common] response time < 2000 ms
+ 32. status 403
+  GET http://localhost:3000/api/admin/orders [200 OK, 6.83kB, 3ms]
+ 33. read-back: order 38 status is "pending"
+
+└ FR10-EXT-02 2-switch path: user cancels while shipping, admin then marks it delivered
+  ┌
+  │ '[X-Student-Id=23120317] FR10-EXT-02 2-switch path: us
+  │ er cancels while shipping, admin then marks it deliver
+  │ ed -> PUT {{baseUrl}}/api/orders/{{orderId}}/cancel'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/39/status [200 OK, 301B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/39/status [200 OK, 301B, 4ms]
+  ┌
+  │ 'prepareOrder: order 39 is now shipping'
+  └
+  PUT http://localhost:3000/api/orders/39/cancel [200 OK, 308B, 6ms]
+  √  [common] response time < 2000 ms
+  PUT http://localhost:3000/api/admin/orders/39/status [200 OK, 301B, 5ms]
+ 34. sequence must be (400 user cancel, 200 deliver) - never (200 cancel, 200 deliver)
+
+└ FR10-EXT-03 Non-canonical id alias "0<id>" must not address order <id>
+  ┌
+  │ '[X-Student-Id=23120317] FR10-EXT-03 Non-canonical id 
+  │ alias "0<id>" must not address order <id> -> PUT {{bas
+  │ eUrl}}/api/orders/0{{orderId}}/cancel'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  ┌
+  │ 'prepareOrder: order 40 is now pending'
+  └
+  PUT http://localhost:3000/api/orders/040/cancel [200 OK, 308B, 8ms]
+  √  [common] response time < 2000 ms
+ 35. status in [400,404]
+  GET http://localhost:3000/api/admin/orders [200 OK, 7.18kB, 6ms]
+ 36. read-back: order 40 status is "pending"
+
+└ FR10-EXT-04 Initial state cannot be injected at checkout (status:"delivered" in body)
+  ┌
+  │ '[X-Student-Id=23120317] FR10-EXT-04 Initial state can
+  │ not be injected at checkout (status:"delivered" in bod
+  │ y) -> POST {{baseUrl}}/api/checkout'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 4ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  GET http://localhost:3000/api/admin/orders [200 OK, 7.32kB, 4ms]
+  √  read-back: order 41 status is "pending"
+
+└ FR10-EXT-05 Session token must expire (JWT has exp claim)
+  ┌
+  │ '[X-Student-Id=23120317] FR10-EXT-05 Session token mus
+  │ t expire (JWT has exp claim) -> POST {{baseUrl}}/api/l
+  │ ogin'
+  └
+  POST http://localhost:3000/api/login [200 OK, 635B, 3ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  ┌
+  │ `Using "atob" is deprecated. Use "require('atob')" ins
+  │ tead.`
+  └
+ 37. JWT payload contains exp (token lifetime limited)
+
+□ FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status)
+└ FR18-AI-01 Admin lists all orders: schema and Content-Type
+  ┌
+  │ '[X-Student-Id=23120317] FR18-AI-01 Admin lists all or
+  │ ders: schema and Content-Type -> GET {{baseUrl}}/api/a
+  │ dmin/orders'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  ┌
+  │ 'prepareOrder: order 42 is now pending'
+  └
+  GET http://localhost:3000/api/admin/orders [200 OK, 7.5kB, 3ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  √  application/json
+  √  matches order list schema
+
+└ FR18-AI-02 List contains the orders of every user
+  ┌
+  │ '[X-Student-Id=23120317] FR18-AI-02 List contains the 
+  │ orders of every user -> GET {{baseUrl}}/api/admin/orde
+  │ rs'
+  └
+  POST http://localhost:3000/api/checkout   POST http://localhost:3000/api/checkout [200 OK, 313B, 7ms]
+  ┌
+  │ 'prepareOrder: order 43 is now pending'
+  └
+[200 OK, 313B, 8ms]
+  ┌
+  │ 'prepareOrder: order 44 is now pending'
+  └
+  GET http://localhost:3000/api/admin/orders [200 OK, 7.84kB, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  √  contains orderA (user1) and orderB (user2)
+  √  >= 2 distinct user_id
+
+└ FR18-AI-03 List without Authorization header
+  ┌
+  │ '[X-Student-Id=23120317] FR18-AI-03 List without Autho
+  │ rization header -> GET {{baseUrl}}/api/admin/orders'
+  └
+  GET http://localhost:3000/api/admin/orders [401 Unauthorized, 301B, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 401
+  √  JSON error body
+  √  no order data leaked
+
+└ FR18-AI-04 List with malformed token "Bearer not-a-jwt"
+  ┌
+  │ '[X-Student-Id=23120317] FR18-AI-04 List with malforme
+  │ d token "Bearer not-a-jwt" -> GET {{baseUrl}}/api/admi
+  │ n/orders'
+  └
+  GET http://localhost:3000/api/admin/orders [403 Forbidden, 295B, 2ms]
+  √  [common] response time < 2000 ms
+  √  status in [401,403]
+  √  JSON error body
+  √  no order data leaked
+
+└ FR18-AI-05 List with a valid USER token is forbidden
+  ┌
+  │ '[X-Student-Id=23120317] FR18-AI-05 List with a valid 
+  │ USER token is forbidden -> GET {{baseUrl}}/api/admin/o
+  │ rders'
+  └
+  GET http://localhost:3000/api/admin/orders [200 OK, 7.84kB, 3ms]
+  √  [common] response time < 2000 ms
+ 38. status 403
+ 39. no order data leaked
+
+└ FR18-AI-06 Unknown query params incl. injection string are ignored
+  ┌
+  │ "[X-Student-Id=23120317] FR18-AI-06 Unknown query para
+  │ ms incl. injection string are ignored -> GET {{baseUrl
+  │ }}/api/admin/orders?user_id=2&status=pending'%20OR%20'
+  │ 1'='1"
+  └
+  GET http://localhost:3000/api/admin/orders?user_id=2&status=pending'%20OR%20'1'='1 [200 OK, 7.84kB, 3ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  √  same length as unfiltered list
+  √  no stack trace / SQL / HTML in body
+
+└ FR18-AI-07 Valid update pending -> confirmed: response and side effects
+  ┌
+  │ '[X-Student-Id=23120317] FR18-AI-07 Valid update pendi
+  │ ng -> confirmed: response and side effects -> PUT {{ba
+  │ seUrl}}/api/admin/orders/{{orderId}}/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  ┌
+  │ 'prepareOrder: order 45 is now pending'
+  └
+  PUT http://localhost:3000/api/admin/orders/45/status [200 OK, 301B, 5ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  √  JSON object with message
+  GET http://localhost:3000/api/admin/orders [200 OK, 8.02kB, 3ms]
+  √  read-back: order 45 status is "confirmed"
+
+└ FR18-AI-08 :id lower boundary 0
+  ┌
+  │ '[X-Student-Id=23120317] FR18-AI-08 :id lower boundary
+  │  0 -> PUT {{baseUrl}}/api/admin/orders/0/status'
+  └
+  PUT http://localhost:3000/api/admin/orders/0/status [404 Not Found, 301B, 4ms]
+  √  [common] response time < 2000 ms
+  √  status 404
+  √  JSON error body
+
+└ FR18-AI-08b :id lower boundary -1
+  ┌
+  │ '[X-Student-Id=23120317] FR18-AI-08b :id lower boundar
+  │ y -1 -> PUT {{baseUrl}}/api/admin/orders/-1/status'
+  └
+  PUT http://localhost:3000/api/admin/orders/-1/status [404 Not Found, 301B, 4ms]
+  √  [common] response time < 2000 ms
+  √  status 404
+  √  JSON error body
+
+└ FR18-AI-09 :id = max + 1 (non-existent)
+  ┌
+  │ '[X-Student-Id=23120317] FR18-AI-09 :id = max + 1 (non
+  │ -existent) -> PUT {{baseUrl}}/api/admin/orders/{{maxPl
+  │ us1}}/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  ┌
+  │ 'prepareOrder: order 46 is now pending'
+  └
+  PUT http://localhost:3000/api/admin/orders/47/status [404 Not Found, 301B, 3ms]
+  √  [common] response time < 2000 ms
+  √  status 404
+  √  JSON error body
+
+└ FR18-AI-10 :id overflow 9999999999999999999
+  ┌
+  │ '[X-Student-Id=23120317] FR18-AI-10 :id overflow 99999
+  │ 99999999999999 -> PUT {{baseUrl}}/api/admin/orders/999
+  │ 9999999999999999/status'
+  └
+  PUT http://localhost:3000/api/admin/orders/9999999999999999999/status [404 Not Found, 301B, 3ms]
+  √  [common] response time < 2000 ms
+  √  status 404
+  √  JSON error body
+  √  no stack trace / SQL / HTML in body
+
+└ FR18-AI-11 Non-numeric / SQL-injection :id
+  ┌
+  │ "[X-Student-Id=23120317] FR18-AI-11 Non-numeric / SQL-
+  │ injection :id -> PUT {{baseUrl}}/api/admin/orders/1;UP
+  │ DATE%20orders%20SET%20status='delivered'/status"
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  ┌
+  │ 'prepareOrder: order 47 is now pending'
+  └
+  PUT http://localhost:3000/api/admin/orders/1;UPDATE%20orders%20SET%20status='delivered'/status [404 Not Found, 301B, 2ms]
+  √  [common] response time < 2000 ms
+  √  status in [400,404]
+  √  no stack trace / SQL / HTML in body
+  GET http://localhost:3000/api/admin/orders [200 OK, 8.36kB, 2ms]
+  √  read-back: order 47 status is "pending"
+
+└ FR18-AI-12 status outside the enum (completed / cancelled / confirme)
+  ┌
+  │ '[X-Student-Id=23120317] FR18-AI-12 status outside the
+  │  enum (completed / cancelled / confirme) -> PUT {{base
+  │ Url}}/api/admin/orders/{{orderId}}/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 11ms]
+  ┌
+  │ 'prepareOrder: order 48 is now pending'
+  └
+  PUT http://localhost:3000/api/admin/orders/48/status [400 Bad Request, 338B, 3ms]
+  √  [common] response time < 2000 ms
+  √  status 400
+  √  JSON error body
+  PUT http://localhost:3000/api/admin/orders/48/status   PUT http://localhost:3000/api/admin/orders/48/status   GET http://localhost:3000/api/admin/orders [400 Bad Request, 338B, 6ms]
+  √  body {"status":"cancelled"} -> 400
+[400 Bad Request, 337B, 8ms]
+  √  body {"status":"confirme"} -> 400
+[200 OK, 8.53kB, 8ms]
+  √  read-back: order 48 status is "pending"
+
+└ FR18-AI-13 status case / whitespace variants
+  ┌
+  │ '[X-Student-Id=23120317] FR18-AI-13 status case / whit
+  │ espace variants -> PUT {{baseUrl}}/api/admin/orders/{{
+  │ orderId}}/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  ┌
+  │ 'prepareOrder: order 49 is now pending'
+  └
+  PUT http://localhost:3000/api/admin/orders/49/status [400 Bad Request, 338B, 3ms]
+  √  [common] response time < 2000 ms
+  √  status 400
+  PUT http://localhost:3000/api/admin/orders/49/status   PUT http://localhost:3000/api/admin/orders/49/status   GET http://localhost:3000/api/admin/orders [400 Bad Request, 338B, 5ms]
+  √  body {"status":"Confirmed"} -> 400
+[200 OK, 8.71kB, 6ms]
+  √  read-back: order 49 status is "pending"
+[400 Bad Request, 340B, 17ms]
+  √  body {"status":" confirmed "} -> 400
+
+└ FR18-AI-14 status missing / empty / null
+  ┌
+  │ '[X-Student-Id=23120317] FR18-AI-14 status missing / e
+  │ mpty / null -> PUT {{baseUrl}}/api/admin/orders/{{orde
+  │ rId}}/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  ┌
+  │ 'prepareOrder: order 50 is now pending'
+  └
+  PUT http://localhost:3000/api/admin/orders/50/status [400 Bad Request, 338B, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 400
+  √  JSON error body
+  PUT http://localhost:3000/api/admin/orders/50/status   PUT http://localhost:3000/api/admin/orders/50/status   GET http://localhost:3000/api/admin/orders [400 Bad Request, 329B, 5ms]
+  √  body {"status":""} -> 400
+[400 Bad Request, 333B, 5ms]
+  √  body {"status":null} -> 400
+[200 OK, 8.88kB, 5ms]
+  √  read-back: order 50 status is "pending"
+
+└ FR18-AI-15 status with wrong JSON type
+  ┌
+  │ '[X-Student-Id=23120317] FR18-AI-15 status with wrong 
+  │ JSON type -> PUT {{baseUrl}}/api/admin/orders/{{orderI
+  │ d}}/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  ┌
+  │ 'prepareOrder: order 51 is now pending'
+  └
+  PUT http://localhost:3000/api/admin/orders/51/status [400 Bad Request, 338B, 3ms]
+  √  [common] response time < 2000 ms
+  √  status 400
+  PUT http://localhost:3000/api/admin/orders/51/status   PUT http://localhost:3000/api/admin/orders/51/status   PUT http://localhost:3000/api/admin/orders/51/status   GET http://localhost:3000/api/admin/orders [400 Bad Request, 330B, 5ms]
+  √  body {"status":1} -> 400
+[400 Bad Request, 333B, 7ms]
+  √  body {"status":true} -> 400
+[400 Bad Request, 344B, 7ms]
+  √  body {"status":{"v":"confirmed"}} -> 400
+[200 OK, 9.05kB, 8ms]
+  √  read-back: order 51 status is "pending"
+
+└ FR18-AI-16 Malformed JSON body returns a JSON 400 without stack trace
+  ┌
+  │ '[X-Student-Id=23120317] FR18-AI-16 Malformed JSON bod
+  │ y returns a JSON 400 without stack trace -> PUT {{base
+  │ Url}}/api/admin/orders/{{orderId}}/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 4ms]
+  ┌
+  │ 'prepareOrder: order 52 is now pending'
+  └
+  PUT http://localhost:3000/api/admin/orders/52/status [400 Bad Request, 1.45kB, 3ms]
+  √  [common] response time < 2000 ms
+  √  status 400
+ 40. JSON error body
+ 41. no stack trace / SQL / HTML in body
+  GET http://localhost:3000/api/admin/orders [200 OK, 9.23kB, 3ms]
+  √  read-back: order 52 status is "pending"
+
+└ FR18-AI-16b Over-long status (10 000 chars)
+  ┌
+  │ '[X-Student-Id=23120317] FR18-AI-16b Over-long status 
+  │ (10 000 chars) -> PUT {{baseUrl}}/api/admin/orders/{{o
+  │ rderId}}/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  ┌
+  │ 'prepareOrder: order 53 is now pending'
+  └
+  PUT http://localhost:3000/api/admin/orders/53/status [400 Bad Request, 10.33kB, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 400
+  √  JSON error body
+  GET http://localhost:3000/api/admin/orders [200 OK, 9.4kB, 2ms]
+  √  read-back: order 53 status is "pending"
+
+└ FR18-AI-17 Extra body fields are not applied (mass assignment)
+  ┌
+  │ '[X-Student-Id=23120317] FR18-AI-17 Extra body fields 
+  │ are not applied (mass assignment) -> PUT {{baseUrl}}/a
+  │ pi/admin/orders/{{orderId}}/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 9ms]
+  ┌
+  │ 'prepareOrder: order 54 is now pending'
+  └
+  PUT http://localhost:3000/api/admin/orders/54/status [200 OK, 301B, 5ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  GET http://localhost:3000/api/admin/orders [200 OK, 9.57kB, 2ms]
+  √  only status changed
+
+└ FR18-AI-18 Update without token / with malformed token
+  ┌
+  │ '[X-Student-Id=23120317] FR18-AI-18 Update without tok
+  │ en / with malformed token -> PUT {{baseUrl}}/api/admin
+  │ /orders/{{orderId}}/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  ┌
+  │ 'prepareOrder: order 55 is now pending'
+  └
+  PUT http://localhost:3000/api/admin/orders/55/status [401 Unauthorized, 301B, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 401
+  √  JSON error body
+  PUT http://localhost:3000/api/admin/orders/55/status [403 Forbidden, 295B, 1ms]
+  √  malformed token -> 401/403
+  GET http://localhost:3000/api/admin/orders [200 OK, 9.75kB, 2ms]
+  √  read-back: order 55 status is "pending"
+
+└ FR18-AI-19 Full path keeps total_amount and shipping_address unchanged
+  ┌
+  │ '[X-Student-Id=23120317] FR18-AI-19 Full path keeps to
+  │ tal_amount and shipping_address unchanged -> PUT {{bas
+  │ eUrl}}/api/admin/orders/{{orderId}}/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/56/status [200 OK, 301B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/56/status [200 OK, 301B, 5ms]
+  ┌
+  │ 'prepareOrder: order 56 is now shipping'
+  └
+  PUT http://localhost:3000/api/admin/orders/56/status [200 OK, 301B, 4ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  GET http://localhost:3000/api/admin/orders [200 OK, 9.92kB, 3ms]
+  √  delivered with data unchanged
+
+└ FR18-AI-25 delivered is final for all 4 targets
+  ┌
+  │ '[X-Student-Id=23120317] FR18-AI-25 delivered is final
+  │  for all 4 targets -> PUT {{baseUrl}}/api/admin/orders
+  │ /{{orderId}}/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/57/status [200 OK, 301B, 4ms]
+  PUT http://localhost:3000/api/admin/orders/57/status [200 OK, 301B, 4ms]
+  PUT http://localhost:3000/api/admin/orders/57/status [200 OK, 301B, 6ms]
+  ┌
+  │ 'prepareOrder: order 57 is now delivered'
+  └
+  PUT http://localhost:3000/api/admin/orders/57/status [400 Bad Request, 338B, 3ms]
+  √  [common] response time < 2000 ms
+  √  status 400
+  PUT http://localhost:3000/api/admin/orders/57/status   PUT http://localhost:3000/api/admin/orders/57/status   PUT http://localhost:3000/api/admin/orders/57/status   GET http://localhost:3000/api/admin/orders [400 Bad Request, 340B, 4ms]
+  √  body {"status":"confirmed"} -> 400
+[400 Bad Request, 339B, 6ms]
+  √  body {"status":"shipping"} -> 400
+[400 Bad Request, 339B, 6ms]
+  √  body {"status":"canceled"} -> 400
+[200 OK, 10.1kB, 7ms]
+  √  read-back: order 57 status is "delivered"
+
+└ FR18-AI-26 canceled is final for all 4 targets
+  ┌
+  │ '[X-Student-Id=23120317] FR18-AI-26 canceled is final 
+  │ for all 4 targets -> PUT {{baseUrl}}/api/admin/orders/
+  │ {{orderId}}/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  PUT http://localhost:3000/api/admin/orders/58/status [200 OK, 301B, 5ms]
+  ┌
+  │ 'prepareOrder: order 58 is now canceled'
+  └
+  PUT http://localhost:3000/api/admin/orders/58/status [400 Bad Request, 337B, 18ms]
+  √  [common] response time < 2000 ms
+  √  status 400
+  PUT http://localhost:3000/api/admin/orders/58/status   PUT http://localhost:3000/api/admin/orders/58/status   PUT http://localhost:3000/api/admin/orders/58/status   GET http://localhost:3000/api/admin/orders [400 Bad Request, 339B, 5ms]
+  √  body {"status":"confirmed"} -> 400
+[400 Bad Request, 338B, 7ms]
+  √  body {"status":"shipping"} -> 400
+[200 OK, 10.27kB, 8ms]
+  √  read-back: order 58 status is "canceled"
+[200 OK, 301B, 16ms]
+ 42. body {"status":"delivered"} -> 400
+
+└ FR18-AI-27 Same-state pending -> pending rejected
+  ┌
+  │ '[X-Student-Id=23120317] FR18-AI-27 Same-state pending
+  │  -> pending rejected -> PUT {{baseUrl}}/api/admin/orde
+  │ rs/{{orderId}}/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  ┌
+  │ 'prepareOrder: order 59 is now pending'
+  └
+  PUT http://localhost:3000/api/admin/orders/59/status [400 Bad Request, 336B, 2ms]
+  √  [common] response time < 2000 ms
+  √  status 400
+  √  JSON error body
+  GET http://localhost:3000/api/admin/orders [200 OK, 10.45kB, 3ms]
+  √  read-back: order 59 status is "pending"
+
+└ FR18-AI-30 Data state: list reflects a new order and its status change
+  ┌
+  │ '[X-Student-Id=23120317] FR18-AI-30 Data state: list r
+  │ eflects a new order and its status change -> GET {{bas
+  │ eUrl}}/api/admin/orders'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  PUT http://localhost:3000/api/admin/orders/60/status [200 OK, 301B, 6ms]
+  ┌
+  │ 'prepareOrder: order 60 is now confirmed'
+  └
+  GET http://localhost:3000/api/admin/orders [200 OK, 10.62kB, 3ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  √  new order present with status confirmed and owner user1
+
+└ FR18-AI-31 Forged JWT: role changed to admin without re-signing
+  ┌
+  │ '[X-Student-Id=23120317] FR18-AI-31 Forged JWT: role c
+  │ hanged to admin without re-signing -> GET {{baseUrl}}/
+  │ api/admin/orders'
+  │ `Using "atob" is deprecated. Use "require('atob')" ins
+  │ tead.`
+  │ `Using "btoa" is deprecated. Use "require('btoa')" ins
+  │ tead.`
+  └
+  GET http://localhost:3000/api/admin/orders [403 Forbidden, 295B, 2ms]
+  √  [common] response time < 2000 ms
+  √  status in [401,403]
+  √  no order data leaked
+
+└ FR18-AI-32 JWT with alg:none
+  ┌
+  │ '[X-Student-Id=23120317] FR18-AI-32 JWT with alg:none 
+  │ -> GET {{baseUrl}}/api/admin/orders'
+  └
+  GET http://localhost:3000/api/admin/orders [403 Forbidden, 295B, 2ms]
+  √  [common] response time < 2000 ms
+  √  status in [401,403]
+  √  no order data leaked
+
+└ FR18-AI-33 Expired admin token is rejected
+  ┌
+  │ '[X-Student-Id=23120317] FR18-AI-33 Expired admin toke
+  │ n is rejected -> GET {{baseUrl}}/api/admin/orders'
+  └
+  GET http://localhost:3000/api/admin/orders [403 Forbidden, 295B, 2ms]
+  √  [common] response time < 2000 ms
+  √  status in [401,403]
+  √  no order data leaked
+
+└ FR18-AI-34 User changes status of own shipping order via admin route
+  ┌
+  │ '[X-Student-Id=23120317] FR18-AI-34 User changes statu
+  │ s of own shipping order via admin route -> PUT {{baseU
+  │ rl}}/api/admin/orders/{{orderId}}/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 6ms]
+  PUT http://localhost:3000/api/admin/orders/61/status [200 OK, 301B, 4ms]
+  PUT http://localhost:3000/api/admin/orders/61/status [200 OK, 301B, 5ms]
+  ┌
+  │ 'prepareOrder: order 61 is now shipping'
+  └
+  PUT http://localhost:3000/api/admin/orders/61/status [400 Bad Request, 338B, 3ms]
+  √  [common] response time < 2000 ms
+ 43. status 403
+  GET http://localhost:3000/api/admin/orders [200 OK, 10.8kB, 5ms]
+  √  read-back: order 61 status is "shipping"
+
+└ FR18-AI-35 User cancels ANOTHER user's order via admin route
+  ┌
+  │ "[X-Student-Id=23120317] FR18-AI-35 User cancels ANOTH
+  │ ER user's order via admin route -> PUT {{baseUrl}}/api
+  │ /admin/orders/{{orderId}}/status"
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  ┌
+  │ 'prepareOrder: order 62 is now pending'
+  └
+  PUT http://localhost:3000/api/admin/orders/62/status [200 OK, 301B, 5ms]
+  √  [common] response time < 2000 ms
+ 44. status 403
+  GET http://localhost:3000/api/admin/orders [200 OK, 10.97kB, 3ms]
+ 45. read-back: order 62 status is "pending"
+
+└ FR18-AI-36 XSS payload in shipping_address returned literally as JSON
+  ┌
+  │ '[X-Student-Id=23120317] FR18-AI-36 XSS payload in shi
+  │ pping_address returned literally as JSON -> GET {{base
+  │ Url}}/api/admin/orders'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  ┌
+  │ 'prepareOrder: order 63 is now pending'
+  └
+  GET http://localhost:3000/api/admin/orders [200 OK, 11.17kB, 4ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  √  application/json
+  √  shipping_address returned exactly as submitted
+
+└ FR18-AI-37 SQL injection in status body field
+  ┌
+  │ '[X-Student-Id=23120317] FR18-AI-37 SQL injection in s
+  │ tatus body field -> PUT {{baseUrl}}/api/admin/orders/{
+  │ {orderId}}/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 5ms]
+  ┌
+  │ 'prepareOrder: order 64 is now pending'
+  └
+  PUT http://localhost:3000/api/admin/orders/64/status [400 Bad Request, 357B, 3ms]
+  √  [common] response time < 2000 ms
+  √  status 400
+  GET http://localhost:3000/api/admin/orders   GET http://localhost:3000/api/admin/orders [200 OK, 11.34kB, 4ms]
+  √  read-back: order 64 status is "pending"
+[200 OK, 11.34kB, 15ms]
+  √  total_amount unchanged
+
+└ FR18-AI-38 Error responses do not disclose internals (raw body "{")
+  ┌
+  │ '[X-Student-Id=23120317] FR18-AI-38 Error responses do
+  │  not disclose internals (raw body "{") -> PUT {{baseUr
+  │ l}}/api/admin/orders/abc/status'
+  └
+  PUT http://localhost:3000/api/admin/orders/abc/status [400 Bad Request, 1.45kB, 3ms]
+  √  [common] response time < 2000 ms
+  √  status 400
+ 46. no stack trace / SQL / HTML in body
+
+└ FR18-AI-39 Order list does not expose user secrets
+  ┌
+  │ '[X-Student-Id=23120317] FR18-AI-39 Order list does no
+  │ t expose user secrets -> GET {{baseUrl}}/api/admin/ord
+  │ ers'
+  └
+  GET http://localhost:3000/api/admin/orders [200 OK, 11.34kB, 3ms]
+  √  [common] response time < 2000 ms
+  √  status 200
+  √  no password / reset_token / JWT values
+
+└ FR18-EXT-02 Status update without Content-Type (no JSON body) must not crash
+  ┌
+  │ '[X-Student-Id=23120317] FR18-EXT-02 Status update wit
+  │ hout Content-Type (no JSON body) must not crash -> PUT
+  │  {{baseUrl}}/api/admin/orders/{{orderId}}/status'
+  └
+  POST http://localhost:3000/api/checkout [200 OK, 313B, 8ms]
+  ┌
+  │ 'prepareOrder: order 65 is now pending'
+  └
+  PUT http://localhost:3000/api/admin/orders/65/status [500 Internal Server Error, 1.6kB, 3ms]
+  √  [common] response time < 2000 ms
+ 47. status 400
+ 48. JSON error body
+ 49. no stack trace / SQL / HTML in body
+  GET http://localhost:3000/api/admin/orders [200 OK, 11.52kB, 3ms]
+  √  read-back: order 65 status is "pending"
+
+└ FR18-EXT-03 Token forged with the JWT secret hard-coded in the public repo is rejected
+  ┌
+  │ '[X-Student-Id=23120317] FR18-EXT-03 Token forged with
+  │  the JWT secret hard-coded in the public repo is rejec
+  │ ted -> GET {{baseUrl}}/api/admin/orders'
+  └
+  GET http://localhost:3000/api/admin/orders [200 OK, 11.52kB, 3ms]
+  √  [common] response time < 2000 ms
+ 50. status in [401,403]
+ 51. no order data leaked
+
+└ FR18-EXT-04 Escalation chain: PUT /api/users/me role=admin, re-login, read all orders
+  ┌
+  │ '[X-Student-Id=23120317] FR18-EXT-04 Escalation chain:
+  │  PUT /api/users/me role=admin, re-login, read all orde
+  │ rs -> GET {{baseUrl}}/api/admin/orders'
+  └
+  POST http://localhost:3000/api/register [200 OK, 316B, 5ms]
+  POST http://localhost:3000/api/login [200 OK, 644B, 2ms]
+  PUT http://localhost:3000/api/users/me [200 OK, 296B, 4ms]
+  POST http://localhost:3000/api/login [200 OK, 647B, 3ms]
+  GET http://localhost:3000/api/admin/orders [200 OK, 11.52kB, 2ms]
+  √  [common] response time < 2000 ms
+ 52. status 403
+ 53. no order data leaked
+
+└ FR18-EXT-05 Valid admin JWT sent with wrong scheme "Basic" is rejected
+  ┌
+  │ '[X-Student-Id=23120317] FR18-EXT-05 Valid admin JWT s
+  │ ent with wrong scheme "Basic" is rejected -> GET {{bas
+  │ eUrl}}/api/admin/orders'
+  └
+  GET http://localhost:3000/api/admin/orders [200 OK, 11.52kB, 7ms]
+  √  [common] response time < 2000 ms
+ 54. status 401
+ 55. no order data leaked
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │             335 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │             250 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │             198 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │             457 │              55 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 13.5s                                   │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 473.28kB (approx)                      │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 5ms [min: 1ms, max: 41ms, s.d.: 5ms] │
+└─────────────────────────────────────────────────────────────┘
+
+[31m   # [39m[31m failure        [39m[31m detail                                                                                                                                                                                     [39m
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 01.  AssertionError  no product name contains "%" -> body must be []                                                                                                                                            
+                      expected 13 to deeply equal +0                                                                                                                                                             
+                      at assertion:1 in test-script                                                                                                                                                              
+                      inside "FR-05 Product listing & search (GET /api/products) / FR05-AI-15 LIKE wildcard "%" is treated literally"                                                                            
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 02.  AssertionError  user POST /api/products is rejected with 403                                                                                                                                               
+                      expected 200 to deeply equal 403                                                                                                                                                           
+                      at assertion:1 in test-script                                                                                                                                                              
+                      inside "FR-05 Product listing & search (GET /api/products) / FR05-AI-25 Non-admin create attempt must not change the public list"                                                          
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 03.  AssertionError  QA05_HACK does not appear in search                                                                                                                                                        
+                      expected [ { id: 15, name: 'QA05_HACK', …(4) } ] to deeply equal []                                                                                                                        
+                      at assertion:2 in test-script                                                                                                                                                              
+                      inside "FR-05 Product listing & search (GET /api/products) / FR05-AI-25 Non-admin create attempt must not change the public list"                                                          
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 04.  AssertionError  injection did NOT return the whole catalogue / extra rows                                                                                                                                  
+                      expected 14 to deeply equal +0                                                                                                                                                             
+                      at assertion:1 in test-script                                                                                                                                                              
+                      inside "FR-05 Product listing & search (GET /api/products) / FR05-AI-27 SQL injection: tautology ' OR '1'='1"                                                                              
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 05.  AssertionError  injection did NOT return the whole catalogue / extra rows                                                                                                                                  
+                      expected 14 to deeply equal +0                                                                                                                                                             
+                      at assertion:1 in test-script                                                                                                                                                              
+                      inside "FR-05 Product listing & search (GET /api/products) / FR05-AI-28 SQL injection: comment truncation %' --"                                                                           
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 06.  AssertionError  injection did NOT return the whole catalogue / extra rows                                                                                                                                  
+                      expected 5 to deeply equal +0                                                                                                                                                              
+                      at assertion:1 in test-script                                                                                                                                                              
+                      inside "FR-05 Product listing & search (GET /api/products) / FR05-AI-29 SQL injection: UNION SELECT exfiltrates users table"                                                               
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 07.  AssertionError  no user data (emails / passwords / roles) in response                                                                                                                                      
+                      expected '[{"id":1,"name":"admin@eshop.com","pr…' to not include '@eshop.com'                                                                                                              
+                      at assertion:2 in test-script                                                                                                                                                              
+                      inside "FR-05 Product listing & search (GET /api/products) / FR05-AI-29 SQL injection: UNION SELECT exfiltrates users table"                                                               
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 08.  AssertionError  TRUE and FALSE payloads give identical results (no boolean oracle)                                                                                                                         
+                      expected [] to deeply equal [ { id: 6, …(5) }, …(8) ]                                                                                                                                      
+                      at assertion:1 in test-script                                                                                                                                                              
+                      inside "FR-05 Product listing & search (GET /api/products) / FR05-AI-30 SQL injection: boolean-blind oracle (AND 1=1 vs AND 1=2)"                                                          
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 09.  AssertionError  TRUE payload returns [] (treated as literal text)                                                                                                                                          
+                      expected [ { id: 6, …(5) }, …(8) ] to deeply equal []                                                                                                                                      
+                      at assertion:2 in test-script                                                                                                                                                              
+                      inside "FR-05 Product listing & search (GET /api/products) / FR05-AI-30 SQL injection: boolean-blind oracle (AND 1=1 vs AND 1=2)"                                                          
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 10.  AssertionError  injection did NOT return the whole catalogue / extra rows                                                                                                                                  
+                      expected 14 to deeply equal +0                                                                                                                                                             
+                      at assertion:1 in test-script                                                                                                                                                              
+                      inside "FR-05 Product listing & search (GET /api/products) / FR05-AI-31 SQL injection: stacked DROP TABLE does not modify data"                                                            
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 11.  AssertionError  status 200                                                                                                                                                                                 
+                      expected response to have status code 200 but got 500                                                                                                                                      
+                      at assertion:0 in test-script                                                                                                                                                              
+                      inside "FR-05 Product listing & search (GET /api/products) / FR05-AI-32 Single quote must not cause 500 / leak internals"                                                                  
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 12.  AssertionError  Content-Type is application/json                                                                                                                                                           
+                      expected 'text/html; charset=utf-8' to match /^application\/json/                                                                                                                          
+                      at assertion:1 in test-script                                                                                                                                                              
+                      inside "FR-05 Product listing & search (GET /api/products) / FR05-AI-32 Single quote must not cause 500 / leak internals"                                                                  
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 13.  JSONError       body is a JSON array                                                                                                                                                                       
+                      Unexpected token '<' at 1:1                                                                                                                                                                
+                      <h1>Database Error</h1><p>SQLITE_ERROR: unrecognized token: "'"</p>                                                                                                                        
+                      ^                                                                                                                                                                                          
+                      at assertion:2 in test-script                                                                                                                                                              
+                      inside "FR-05 Product listing & search (GET /api/products) / FR05-AI-32 Single quote must not cause 500 / leak internals"                                                                  
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 14.  AssertionError  no SQL / stack-trace text in body                                                                                                                                                          
+                      expected '<h1>Database Error</h1><p>SQLITE_ERRO…' not to match /SQLITE|syntax error|SELECT |node_modules|\.js:\d+/i                                                                        
+                      at assertion:3 in test-script                                                                                                                                                              
+                      inside "FR-05 Product listing & search (GET /api/products) / FR05-AI-32 Single quote must not cause 500 / leak internals"                                                                  
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 15.  AssertionError  no 5xx for any search input                                                                                                                                                                
+                      expected 500 to be below 500                                                                                                                                                               
+                      at assertion:0 in test-script                                                                                                                                                              
+                      inside "FR-05 Product listing & search (GET /api/products) / FR05-EXT-01 Reflected XSS through the HTML DB-error page"                                                                     
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 16.  AssertionError  Content-Type is never text/html                                                                                                                                                            
+                      expected 'text/html; charset=utf-8' to not include 'text/html'                                                                                                                             
+                      at assertion:1 in test-script                                                                                                                                                              
+                      inside "FR-05 Product listing & search (GET /api/products) / FR05-EXT-01 Reflected XSS through the HTML DB-error page"                                                                     
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 17.  AssertionError  payload <img ... onerror> is not reflected                                                                                                                                                 
+                      expected '<h1>Database Error</h1><p>SQLITE_ERRO…' to not include '<img src=x onerror=alert(1)>'                                                                                            
+                      at assertion:2 in test-script                                                                                                                                                              
+                      inside "FR-05 Product listing & search (GET /api/products) / FR05-EXT-01 Reflected XSS through the HTML DB-error page"                                                                     
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 18.  AssertionError  response must not depend on secret data (A vs B guesses equal)                                                                                                                             
+                      expected 14 to deeply equal +0                                                                                                                                                             
+                      at assertion:1 in test-script                                                                                                                                                              
+                      inside "FR-05 Product listing & search (GET /api/products) / FR05-EXT-02 Blind SQLi extracts admin password character by character"                                                        
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 19.  AssertionError  every returned item exists in the unfiltered catalogue                                                                                                                                     
+                      expected [ …(13) ] to include '{"id":999,"name":"FAKE <b>row</b>","p…'                                                                                                                     
+                      at assertion:0 in test-script                                                                                                                                                              
+                      inside "FR-05 Product listing & search (GET /api/products) / FR05-EXT-03 Search results are a subset of the full list (no injected / foreign rows)"                                        
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 20.  AssertionError  upper-case Vietnamese keyword finds "Bàn phím cơ Keychron Q1" like "IPHONE" finds "iPhone"                                                                                                 
+                      expected [] to include 'Bàn phím cơ Keychron Q1'                                                                                                                                           
+                      at assertion:1 in test-script                                                                                                                                                              
+                      inside "FR-05 Product listing & search (GET /api/products) / FR05-EXT-04 Vietnamese case-insensitivity consistent with ASCII (BÀN PHÍM)"                                                   
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 21.  AssertionError  detail of id 2 deep-equals its list item (price stays a number)                                                                                                                            
+                      expected { id: 2, …(5) } to deeply equal { id: 2, …(5) }                                                                                                                                   
+                      at assertion:1 in test-script                                                                                                                                                              
+                      inside "FR-05 Product listing & search (GET /api/products) / FR05-EXT-05 List item equals product detail for the same id (cross-endpoint schema)"                                          
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 22.  AssertionError  no X-Powered-By header                                                                                                                                                                     
+                      expected true to deeply equal false                                                                                                                                                        
+                      at assertion:1 in test-script                                                                                                                                                              
+                      inside "FR-05 Product listing & search (GET /api/products) / FR05-EXT-06 Response does not disclose server technology (X-Powered-By)"                                                      
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 23.  AssertionError  status 400                                                                                                                                                                                 
+                      expected response to have status code 400 but got 200                                                                                                                                      
+                      at assertion:0 in test-script                                                                                                                                                              
+                      inside "FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-03 Owner cannot cancel a shipping order"                                                            
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 24.  AssertionError  read-back: order 3 status is "shipping"                                                                                                                                                    
+                      expected 'canceled' to deeply equal 'shipping'                                                                                                                                             
+                      at assertion:1 in test-script                                                                                                                                                              
+                      inside "FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-03 Owner cannot cancel a shipping order"                                                            
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 25.  AssertionError  status in [401,403]                                                                                                                                                                        
+                      expected [ 401, 403 ] to include 200                                                                                                                                                       
+                      at assertion:0 in test-script                                                                                                                                                              
+                      inside "FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-13 Token of a deleted user can no longer cancel"                                                    
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 26.  AssertionError  read-back: order 12 status is "pending"                                                                                                                                                    
+                      expected 'canceled' to deeply equal 'pending'                                                                                                                                              
+                      at assertion:1 in test-script                                                                                                                                                              
+                      inside "FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-13 Token of a deleted user can no longer cancel"                                                    
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 27.  AssertionError  status 403                                                                                                                                                                                 
+                      expected response to have status code 403 but got 200                                                                                                                                      
+                      at assertion:0 in test-script                                                                                                                                                              
+                      inside "FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-20 User token cannot drive the state machine via admin endpoint"                                    
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 28.  AssertionError  read-back: order 16 status is "pending"                                                                                                                                                    
+                      expected 'confirmed' to deeply equal 'pending'                                                                                                                                             
+                      at assertion:1 in test-script                                                                                                                                                              
+                      inside "FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-20 User token cannot drive the state machine via admin endpoint"                                    
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 29.  AssertionError  status 400                                                                                                                                                                                 
+                      expected response to have status code 400 but got 200                                                                                                                                      
+                      at assertion:0 in test-script                                                                                                                                                              
+                      inside "FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-31 Final state canceled: canceled -> delivered rejected"                                            
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 30.  AssertionError  read-back: order 28 status is "canceled"                                                                                                                                                   
+                      expected 'delivered' to deeply equal 'canceled'                                                                                                                                            
+                      at assertion:2 in test-script                                                                                                                                                              
+                      inside "FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-31 Final state canceled: canceled -> delivered rejected"                                            
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 31.  AssertionError  status 400                                                                                                                                                                                 
+                      expected response to have status code 400 but got 200                                                                                                                                      
+                      at assertion:0 in test-script                                                                                                                                                              
+                      inside "FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-35 Path: ship -> user cancel refused -> delivery still works"                                       
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 32.  AssertionError  status 403                                                                                                                                                                                 
+                      expected response to have status code 403 but got 200                                                                                                                                      
+                      at assertion:0 in test-script                                                                                                                                                              
+                      inside "FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-EXT-01 Role escalation chain: user sets role=admin via profile, then confirms own order"               
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 33.  AssertionError  read-back: order 38 status is "pending"                                                                                                                                                    
+                      expected 'confirmed' to deeply equal 'pending'                                                                                                                                             
+                      at assertion:1 in test-script                                                                                                                                                              
+                      inside "FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-EXT-01 Role escalation chain: user sets role=admin via profile, then confirms own order"               
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 34.  AssertionError  sequence must be (400 user cancel, 200 deliver) - never (200 cancel, 200 deliver)                                                                                                          
+                      expected [ 200, 200 ] to deeply equal [ 400, 200 ]                                                                                                                                         
+                      at assertion:0 in test-script                                                                                                                                                              
+                      inside "FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-EXT-02 2-switch path: user cancels while shipping, admin then marks it delivered"                      
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 35.  AssertionError  status in [400,404]                                                                                                                                                                        
+                      expected [ 400, 404 ] to include 200                                                                                                                                                       
+                      at assertion:0 in test-script                                                                                                                                                              
+                      inside "FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-EXT-03 Non-canonical id alias "0<id>" must not address order <id>"                                     
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 36.  AssertionError  read-back: order 40 status is "pending"                                                                                                                                                    
+                      expected 'canceled' to deeply equal 'pending'                                                                                                                                              
+                      at assertion:1 in test-script                                                                                                                                                              
+                      inside "FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-EXT-03 Non-canonical id alias "0<id>" must not address order <id>"                                     
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 37.  AssertionError  JWT payload contains exp (token lifetime limited)                                                                                                                                          
+                      expected { Object (id, role, ...) } to have property 'exp'                                                                                                                                 
+                      at assertion:1 in test-script                                                                                                                                                              
+                      inside "FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-EXT-05 Session token must expire (JWT has exp claim)"                                                  
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 38.  AssertionError  status 403                                                                                                                                                                                 
+                      expected response to have status code 403 but got 200                                                                                                                                      
+                      at assertion:0 in test-script                                                                                                                                                              
+                      inside "FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-05 List with a valid USER token is forbidden"                                   
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 39.  AssertionError  no order data leaked                                                                                                                                                                       
+                      expected '[{"id":44,"user_id":3,"total_amount":…' to not include 'shipping_address'                                                                                                        
+                      at assertion:1 in test-script                                                                                                                                                              
+                      inside "FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-05 List with a valid USER token is forbidden"                                   
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 40.  AssertionError  JSON error body                                                                                                                                                                            
+                      expected 'text/html; charset=utf-8' to include 'application/json'                                                                                                                          
+                      at assertion:1 in test-script                                                                                                                                                              
+                      inside "FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-16 Malformed JSON body returns a JSON 400 without stack trace"                  
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 41.  AssertionError  no stack trace / SQL / HTML in body                                                                                                                                                        
+                      expected '<!DOCTYPE html>\n<html lang="en">\n<h…' not to match /<html|<pre>| at |node_modules|SQLITE|SELECT /                                                                              
+                      at assertion:2 in test-script                                                                                                                                                              
+                      inside "FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-16 Malformed JSON body returns a JSON 400 without stack trace"                  
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 42.  AssertionError  body {"status":"delivered"} -> 400                                                                                                                                                         
+                      expected [ 400 ] to include 200                                                                                                                                                            
+                      at assertion:4 in test-script                                                                                                                                                              
+                      inside "FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-26 canceled is final for all 4 targets"                                         
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 43.  AssertionError  status 403                                                                                                                                                                                 
+                      expected response to have status code 403 but got 400                                                                                                                                      
+                      at assertion:0 in test-script                                                                                                                                                              
+                      inside "FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-34 User changes status of own shipping order via admin route"                   
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 44.  AssertionError  status 403                                                                                                                                                                                 
+                      expected response to have status code 403 but got 200                                                                                                                                      
+                      at assertion:0 in test-script                                                                                                                                                              
+                      inside "FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-35 User cancels ANOTHER user's order via admin route"                           
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 45.  AssertionError  read-back: order 62 status is "pending"                                                                                                                                                    
+                      expected 'canceled' to deeply equal 'pending'                                                                                                                                              
+                      at assertion:1 in test-script                                                                                                                                                              
+                      inside "FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-35 User cancels ANOTHER user's order via admin route"                           
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 46.  AssertionError  no stack trace / SQL / HTML in body                                                                                                                                                        
+                      expected '<!DOCTYPE html>\n<html lang="en">\n<h…' not to match /<html|<pre>| at |node_modules|SQLITE|SELECT /                                                                              
+                      at assertion:1 in test-script                                                                                                                                                              
+                      inside "FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-38 Error responses do not disclose internals (raw body "{")"                    
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 47.  AssertionError  status 400                                                                                                                                                                                 
+                      expected response to have status code 400 but got 500                                                                                                                                      
+                      at assertion:0 in test-script                                                                                                                                                              
+                      inside "FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-EXT-02 Status update without Content-Type (no JSON body) must not crash"           
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 48.  AssertionError  JSON error body                                                                                                                                                                            
+                      expected 'text/html; charset=utf-8' to include 'application/json'                                                                                                                          
+                      at assertion:1 in test-script                                                                                                                                                              
+                      inside "FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-EXT-02 Status update without Content-Type (no JSON body) must not crash"           
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 49.  AssertionError  no stack trace / SQL / HTML in body                                                                                                                                                        
+                      expected '<!DOCTYPE html>\n<html lang="en">\n<h…' not to match /<html|<pre>| at |node_modules|SQLITE|SELECT /                                                                              
+                      at assertion:2 in test-script                                                                                                                                                              
+                      inside "FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-EXT-02 Status update without Content-Type (no JSON body) must not crash"           
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 50.  AssertionError  status in [401,403]                                                                                                                                                                        
+                      expected [ 401, 403 ] to include 200                                                                                                                                                       
+                      at assertion:0 in test-script                                                                                                                                                              
+                      inside "FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-EXT-03 Token forged with the JWT secret hard-coded in the public repo is rejected" 
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 51.  AssertionError  no order data leaked                                                                                                                                                                       
+                      expected '[{"id":65,"user_id":2,"total_amount":…' to not include 'shipping_address'                                                                                                        
+                      at assertion:1 in test-script                                                                                                                                                              
+                      inside "FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-EXT-03 Token forged with the JWT secret hard-coded in the public repo is rejected" 
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 52.  AssertionError  status 403                                                                                                                                                                                 
+                      expected response to have status code 403 but got 200                                                                                                                                      
+                      at assertion:0 in test-script                                                                                                                                                              
+                      inside "FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-EXT-04 Escalation chain: PUT /api/users/me role=admin, re-login, read all orders"  
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 53.  AssertionError  no order data leaked                                                                                                                                                                       
+                      expected '[{"id":65,"user_id":2,"total_amount":…' to not include 'shipping_address'                                                                                                        
+                      at assertion:1 in test-script                                                                                                                                                              
+                      inside "FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-EXT-04 Escalation chain: PUT /api/users/me role=admin, re-login, read all orders"  
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 54.  AssertionError  status 401                                                                                                                                                                                 
+                      expected response to have status code 401 but got 200                                                                                                                                      
+                      at assertion:0 in test-script                                                                                                                                                              
+                      inside "FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-EXT-05 Valid admin JWT sent with wrong scheme "Basic" is rejected"                 
+[90m     [39m[90m                [39m[90m                                                                                                                                                                                            [39m
+ 55.  AssertionError  no order data leaked                                                                                                                                                                       
+                      expected '[{"id":65,"user_id":2,"total_amount":…' to not include 'shipping_address'                                                                                                        
+                      at assertion:1 in test-script                                                                                                                                                              
+                      inside "FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-EXT-05 Valid admin JWT sent with wrong scheme "Basic" is rejected"                 

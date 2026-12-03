@@ -1,0 +1,1319 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="HW06 API Testing - 23120317 (FR-05, FR-10, FR-18)" tests="125" time="0.570">
+  <testsuite name="00 Setup (tokens &amp; test data) / SETUP-01 Login admin" id="20f3e49e-9a02-4b2b-a2e4-ad2ece3fdaeb" timestamp="2026-12-03T03:27:28.241Z" tests="2" failures="0" errors="0" time="0.041">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.041" classname="00SetupTokensAmpTestDataSetup01LoginAdmin"/>
+    <testcase name="admin login 200" time="0.041" classname="00SetupTokensAmpTestDataSetup01LoginAdmin"/>
+  </testsuite>
+  <testsuite name="00 Setup (tokens &amp; test data) / SETUP-02 Login user (test@eshop.com)" id="67515531-daa8-42c9-87f9-745b9b74f077" timestamp="2026-12-03T03:27:28.241Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.005" classname="00SetupTokensAmpTestDataSetup02LoginUserTestEshopCom"/>
+    <testcase name="user login 200" time="0.005" classname="00SetupTokensAmpTestDataSetup02LoginUserTestEshopCom"/>
+  </testsuite>
+  <testsuite name="00 Setup (tokens &amp; test data) / SETUP-03 Register second user (user2)" id="eb559fbe-d5c9-4f3e-95a9-c2d5d6c53dab" timestamp="2026-12-03T03:27:28.241Z" tests="2" failures="0" errors="0" time="0.008">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.008" classname="00SetupTokensAmpTestDataSetup03RegisterSecondUserUser2"/>
+    <testcase name="register 200" time="0.008" classname="00SetupTokensAmpTestDataSetup03RegisterSecondUserUser2"/>
+  </testsuite>
+  <testsuite name="00 Setup (tokens &amp; test data) / SETUP-04 Login second user (user2)" id="e1fe7647-4f28-479b-a8a1-2c857dcad2c1" timestamp="2026-12-03T03:27:28.241Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.004" classname="00SetupTokensAmpTestDataSetup04LoginSecondUserUser2"/>
+    <testcase name="user2 login 200" time="0.004" classname="00SetupTokensAmpTestDataSetup04LoginSecondUserUser2"/>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-FIX-01 Fixture: admin creates QA05 products (not a test case)" id="3faaf0d1-7a50-4917-87cc-da0781b9c2dd" timestamp="2026-12-03T03:27:28.241Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Fix01FixtureAdminCreatesQa05ProductsNotATestCase"/>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-AI-01 List all products without search (guest)" id="6ebe3bb0-ad9f-43e2-a562-ae6e63fe7ad9" timestamp="2026-12-03T03:27:28.241Z" tests="6" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai01ListAllProductsWithoutSearchGuest"/>
+    <testcase name="status 200" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai01ListAllProductsWithoutSearchGuest"/>
+    <testcase name="Content-Type is application/json" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai01ListAllProductsWithoutSearchGuest"/>
+    <testcase name="body is a JSON array" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai01ListAllProductsWithoutSearchGuest"/>
+    <testcase name="contains the 5 seeded products + 8 fixtures" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai01ListAllProductsWithoutSearchGuest"/>
+    <testcase name="all ids are unique" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai01ListAllProductsWithoutSearchGuest"/>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-AI-02 Each item matches the product JSON schema (no extra fields)" id="a4970fa4-f67a-4494-a218-65247c8900b1" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai02EachItemMatchesTheProductJsonSchemaNoExtraFields"/>
+    <testcase name="status 200" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai02EachItemMatchesTheProductJsonSchemaNoExtraFields"/>
+    <testcase name="response matches list schema" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai02EachItemMatchesTheProductJsonSchemaNoExtraFields"/>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-AI-03 Search response Content-Type is JSON" id="f9689dc1-a5e7-4100-ad0e-efc10efb7590" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai03SearchResponseContentTypeIsJson"/>
+    <testcase name="status 200" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai03SearchResponseContentTypeIsJson"/>
+    <testcase name="Content-Type is application/json" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai03SearchResponseContentTypeIsJson"/>
+    <testcase name="body is a JSON array" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai03SearchResponseContentTypeIsJson"/>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-AI-04 Search by exact full name" id="a6268de4-8f99-4294-a061-85b9db037ac5" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai04SearchByExactFullName"/>
+    <testcase name="status 200" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai04SearchByExactFullName"/>
+    <testcase name="contains QA05 Alpha Phone" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai04SearchByExactFullName"/>
+    <testcase name="every returned name contains &quot;QA05 Alpha Phone&quot; (case-insensitive)" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai04SearchByExactFullName"/>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-AI-05 Search by partial substring" id="46a2667a-ccc6-4589-9810-deec4d6c7b79" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai05SearchByPartialSubstring"/>
+    <testcase name="status 200" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai05SearchByPartialSubstring"/>
+    <testcase name="contains QA05 Alpha Phone" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai05SearchByPartialSubstring"/>
+    <testcase name="every returned name contains &quot;lpha pho&quot; (case-insensitive)" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai05SearchByPartialSubstring"/>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-AI-06 Search is case-insensitive (ASCII)" id="21bf0157-b11f-4b25-b1fb-cbb57a15149c" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai06SearchIsCaseInsensitiveAscii"/>
+    <testcase name="status 200" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai06SearchIsCaseInsensitiveAscii"/>
+    <testcase name="returns both QA05 Alpha Phone and QA05 alpha case" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai06SearchIsCaseInsensitiveAscii"/>
+    <testcase name="every returned name contains &quot;qa05 alpha&quot; (case-insensitive)" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai06SearchIsCaseInsensitiveAscii"/>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-AI-07 No-match keyword returns empty array (200, not 404)" id="317add3c-7b29-4050-9351-009816f2d364" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai07NoMatchKeywordReturnsEmptyArray200Not404"/>
+    <testcase name="status 200" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai07NoMatchKeywordReturnsEmptyArray200Not404"/>
+    <testcase name="body is exactly []" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai07NoMatchKeywordReturnsEmptyArray200Not404"/>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-AI-08 Description-only keyword does not match (search by name only)" id="c0347fc9-4538-4a14-b183-9182bb68aafe" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai08DescriptionOnlyKeywordDoesNotMatchSearchByNameOnly"/>
+    <testcase name="status 200" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai08DescriptionOnlyKeywordDoesNotMatchSearchByNameOnly"/>
+    <testcase name="body is []" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai08DescriptionOnlyKeywordDoesNotMatchSearchByNameOnly"/>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-AI-09 Empty search parameter returns all products" id="fc58016f-8113-4d57-8836-d98dd0c01a1d" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai09EmptySearchParameterReturnsAllProducts"/>
+    <testcase name="status 200" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai09EmptySearchParameterReturnsAllProducts"/>
+    <testcase name="length equals full list N" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai09EmptySearchParameterReturnsAllProducts"/>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-AI-10 Whitespace-only search is handled gracefully" id="18774bc8-c115-4831-a23f-a1aed8478f85" timestamp="2026-12-03T03:27:28.241Z" tests="5" failures="0" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai10WhitespaceOnlySearchIsHandledGracefully"/>
+    <testcase name="status 200" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai10WhitespaceOnlySearchIsHandledGracefully"/>
+    <testcase name="Content-Type is application/json" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai10WhitespaceOnlySearchIsHandledGracefully"/>
+    <testcase name="body is a JSON array" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai10WhitespaceOnlySearchIsHandledGracefully"/>
+    <testcase name="no SQL / stack-trace text in body" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai10WhitespaceOnlySearchIsHandledGracefully"/>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-AI-11 Single-character keyword (min non-empty length)" id="11f137d4-29e9-455a-a679-141ccbc13dfc" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai11SingleCharacterKeywordMinNonEmptyLength"/>
+    <testcase name="status 200" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai11SingleCharacterKeywordMinNonEmptyLength"/>
+    <testcase name="every returned name contains &quot;q&quot; (case-insensitive)" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai11SingleCharacterKeywordMinNonEmptyLength"/>
+    <testcase name="contains the QA05 fixtures" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai11SingleCharacterKeywordMinNonEmptyLength"/>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-AI-12 255-character keyword matches the 255-character product" id="4a147a08-6caf-4ff2-83cb-e915cdfacb99" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai12255CharacterKeywordMatchesThe255CharacterProduct"/>
+    <testcase name="status 200" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai12255CharacterKeywordMatchesThe255CharacterProduct"/>
+    <testcase name="exactly 1 item with 255-char name" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai12255CharacterKeywordMatchesThe255CharacterProduct"/>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-AI-13 Over-long keyword (5000 chars) handled gracefully" id="ec2cb0c3-ddea-4bc2-9838-2a11b50d6033" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.004">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.004" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai13OverLongKeyword5000CharsHandledGracefully"/>
+    <testcase name="status 200" time="0.004" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai13OverLongKeyword5000CharsHandledGracefully"/>
+    <testcase name="body is []" time="0.004" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai13OverLongKeyword5000CharsHandledGracefully"/>
+    <testcase name="no SQL / stack-trace text in body" time="0.004" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai13OverLongKeyword5000CharsHandledGracefully"/>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-AI-14 Vietnamese keyword with diacritics" id="63e17206-6f6c-4495-a6ec-bb2ad5434624" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai14VietnameseKeywordWithDiacritics"/>
+    <testcase name="status 200" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai14VietnameseKeywordWithDiacritics"/>
+    <testcase name="contains &quot;QA05 Điện thoại Beta&quot; byte-for-byte" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai14VietnameseKeywordWithDiacritics"/>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-AI-15 LIKE wildcard &quot;%&quot; is treated literally" id="59dc1994-9422-49ac-b87a-ad220b90c438" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="1" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai15LikeWildcardQuotQuotIsTreatedLiterally"/>
+    <testcase name="status 200" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai15LikeWildcardQuotQuotIsTreatedLiterally"/>
+    <testcase name="no product name contains &quot;%&quot; -> body must be []" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai15LikeWildcardQuotQuotIsTreatedLiterally">
+      <failure type="AssertionFailure" message="expected 13 to deeply equal +0">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-05 Product listing & search (GET /api/products) / FR05-AI-15 LIKE wildcard "%" is treated literally.]]>
+        <![CDATA[Test description: no product name contains "%" -> body must be [].]]>
+        <![CDATA[Error message: expected 13 to deeply equal +0.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 13 to deeply equal +0
+   at Object.eval sandbox-script.js:2:20).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-AI-16 XSS payload in search is never returned as HTML" id="7334e0a8-81ef-4d36-bd39-665a675d6654" timestamp="2026-12-03T03:27:28.241Z" tests="5" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai16XssPayloadInSearchIsNeverReturnedAsHtml"/>
+    <testcase name="status 200" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai16XssPayloadInSearchIsNeverReturnedAsHtml"/>
+    <testcase name="Content-Type is application/json" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai16XssPayloadInSearchIsNeverReturnedAsHtml"/>
+    <testcase name="body is a JSON array" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai16XssPayloadInSearchIsNeverReturnedAsHtml"/>
+    <testcase name="payload not reflected" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai16XssPayloadInSearchIsNeverReturnedAsHtml"/>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-AI-17 Public endpoint: guest, user and admin get identical results" id="e376e36e-486c-463b-b850-8c8234fde513" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai17PublicEndpointGuestUserAndAdminGetIdenticalResults"/>
+    <testcase name="status 200" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai17PublicEndpointGuestUserAndAdminGetIdenticalResults"/>
+    <testcase name="user response deep-equals guest response" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai17PublicEndpointGuestUserAndAdminGetIdenticalResults"/>
+    <testcase name="admin response deep-equals guest response" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai17PublicEndpointGuestUserAndAdminGetIdenticalResults"/>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-AI-18 Repeated / unknown query parameters do not break the endpoint" id="d62aa095-683f-43f8-ad6c-9285948ce9a3" timestamp="2026-12-03T03:27:28.241Z" tests="5" failures="0" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai18RepeatedUnknownQueryParametersDoNotBreakTheEndpoint"/>
+    <testcase name="no 5xx" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai18RepeatedUnknownQueryParametersDoNotBreakTheEndpoint"/>
+    <testcase name="Content-Type is application/json" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai18RepeatedUnknownQueryParametersDoNotBreakTheEndpoint"/>
+    <testcase name="body is a JSON array" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai18RepeatedUnknownQueryParametersDoNotBreakTheEndpoint"/>
+    <testcase name="no SQL / stack-trace text in body" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai18RepeatedUnknownQueryParametersDoNotBreakTheEndpoint"/>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-AI-20 Absent -> Created: new product appears in list and search" id="1b30e492-d5f2-4d48-a7c9-fc061ddc6385" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai20AbsentCreatedNewProductAppearsInListAndSearch"/>
+    <testcase name="status 200" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai20AbsentCreatedNewProductAppearsInListAndSearch"/>
+    <testcase name="exactly 1 item QA05_NEW_STATE with price 123000, category 1" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai20AbsentCreatedNewProductAppearsInListAndSearch"/>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-AI-21 Created -> Renamed: search finds new name only" id="0ec18112-3f83-46c7-9dfa-559ed04c5e2e" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai21CreatedRenamedSearchFindsNewNameOnly"/>
+    <testcase name="status 200" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai21CreatedRenamedSearchFindsNewNameOnly"/>
+    <testcase name="new name found with same id and new price" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai21CreatedRenamedSearchFindsNewNameOnly"/>
+    <testcase name="old name no longer found" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai21CreatedRenamedSearchFindsNewNameOnly"/>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-AI-23 Created -> Deleted: product disappears from list and search" id="7b8d7102-da88-4d36-af59-a4049fa30bdd" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai23CreatedDeletedProductDisappearsFromListAndSearch"/>
+    <testcase name="status 200" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai23CreatedDeletedProductDisappearsFromListAndSearch"/>
+    <testcase name="deleted id not in list" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai23CreatedDeletedProductDisappearsFromListAndSearch"/>
+    <testcase name="search QA05_TO_DELETE is []" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai23CreatedDeletedProductDisappearsFromListAndSearch"/>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-AI-25 Non-admin create attempt must not change the public list" id="4f0fb0d8-026d-42d5-9aa8-0a06915cf648" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="4" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai25NonAdminCreateAttemptMustNotChangeThePublicList"/>
+    <testcase name="status 200" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai25NonAdminCreateAttemptMustNotChangeThePublicList"/>
+    <testcase name="user POST /api/products is rejected with 403" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai25NonAdminCreateAttemptMustNotChangeThePublicList">
+      <failure type="AssertionFailure" message="expected 200 to deeply equal 403">
+        <![CDATA[Failed 2 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-05 Product listing & search (GET /api/products) / FR05-AI-25 Non-admin create attempt must not change the public list.]]>
+        <![CDATA[Test description: user POST /api/products is rejected with 403.]]>
+        <![CDATA[Error message: expected 200 to deeply equal 403.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 200 to deeply equal 403
+   at Object.eval sandbox-script.js:2:27).]]>
+      </failure>
+    </testcase>
+    <testcase name="QA05_HACK does not appear in search" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai25NonAdminCreateAttemptMustNotChangeThePublicList">
+      <failure type="AssertionFailure" message="expected [ { id: 15, name: 'QA05_HACK', …(4) } ] to deeply equal []">
+        <![CDATA[Failed 2 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-05 Product listing & search (GET /api/products) / FR05-AI-25 Non-admin create attempt must not change the public list.]]>
+        <![CDATA[Test description: QA05_HACK does not appear in search.]]>
+        <![CDATA[Error message: expected [ { id: 15, name: 'QA05_HACK', …(4) } ] to deeply equal [].]]>
+        <![CDATA[Stacktrace: AssertionError: expected [ { id: 15, name: 'QA05_HACK', …(4) } ] to deeply equal []
+   at Object.eval sandbox-script.js:3:27).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-AI-26 Repeated reads are idempotent (no side effects)" id="99c494d6-6af2-4527-852d-4b44cbf91e6c" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai26RepeatedReadsAreIdempotentNoSideEffects"/>
+    <testcase name="status 200" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai26RepeatedReadsAreIdempotentNoSideEffects"/>
+    <testcase name="second read deep-equals first read" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai26RepeatedReadsAreIdempotentNoSideEffects"/>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-AI-27 SQL injection: tautology ' OR '1'='1" id="432b5986-f5f7-4a37-aa9c-e8ddbad54262" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="1" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai27SqlInjectionTautologyOr11"/>
+    <testcase name="status 200" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai27SqlInjectionTautologyOr11"/>
+    <testcase name="injection did NOT return the whole catalogue / extra rows" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai27SqlInjectionTautologyOr11">
+      <failure type="AssertionFailure" message="expected 14 to deeply equal +0">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-05 Product listing & search (GET /api/products) / FR05-AI-27 SQL injection: tautology ' OR '1'='1.]]>
+        <![CDATA[Test description: injection did NOT return the whole catalogue / extra rows.]]>
+        <![CDATA[Error message: expected 14 to deeply equal +0.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 14 to deeply equal +0
+   at Object.eval sandbox-script.js:2:29).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-AI-28 SQL injection: comment truncation %' --" id="c64581f5-4ba6-4cee-a628-bc4401278619" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="1" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai28SqlInjectionCommentTruncation"/>
+    <testcase name="status 200" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai28SqlInjectionCommentTruncation"/>
+    <testcase name="injection did NOT return the whole catalogue / extra rows" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai28SqlInjectionCommentTruncation">
+      <failure type="AssertionFailure" message="expected 14 to deeply equal +0">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-05 Product listing & search (GET /api/products) / FR05-AI-28 SQL injection: comment truncation %' --.]]>
+        <![CDATA[Test description: injection did NOT return the whole catalogue / extra rows.]]>
+        <![CDATA[Error message: expected 14 to deeply equal +0.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 14 to deeply equal +0
+   at Object.eval sandbox-script.js:2:30).]]>
+      </failure>
+    </testcase>
+    <testcase name="no SQL / stack-trace text in body" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai28SqlInjectionCommentTruncation"/>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-AI-29 SQL injection: UNION SELECT exfiltrates users table" id="c5468993-657f-4495-a9e5-e7976c62e9d3" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="2" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai29SqlInjectionUnionSelectExfiltratesUsersTable"/>
+    <testcase name="status 200" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai29SqlInjectionUnionSelectExfiltratesUsersTable"/>
+    <testcase name="injection did NOT return the whole catalogue / extra rows" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai29SqlInjectionUnionSelectExfiltratesUsersTable">
+      <failure type="AssertionFailure" message="expected 5 to deeply equal +0">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-05 Product listing & search (GET /api/products) / FR05-AI-29 SQL injection: UNION SELECT exfiltrates users table.]]>
+        <![CDATA[Test description: injection did NOT return the whole catalogue / extra rows.]]>
+        <![CDATA[Error message: expected 5 to deeply equal +0.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 5 to deeply equal +0
+   at Object.eval sandbox-script.js:2:31).]]>
+      </failure>
+    </testcase>
+    <testcase name="no user data (emails / passwords / roles) in response" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai29SqlInjectionUnionSelectExfiltratesUsersTable">
+      <failure type="AssertionFailure" message="expected '[{&quot;id&quot;:1,&quot;name&quot;:&quot;admin@eshop.com&quot;,&quot;pr…' to not include '@eshop.com'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-05 Product listing & search (GET /api/products) / FR05-AI-29 SQL injection: UNION SELECT exfiltrates users table.]]>
+        <![CDATA[Test description: no user data (emails / passwords / roles) in response.]]>
+        <![CDATA[Error message: expected '[{"id":1,"name":"admin@eshop.com","pr…' to not include '@eshop.com'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected '[{"id":1,"name":"admin@eshop.com","pr…' to not include '@eshop.com'
+   at Object.eval sandbox-script.js:3:31).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-AI-30 SQL injection: boolean-blind oracle (AND 1=1 vs AND 1=2)" id="d03ba065-e3c9-4fcd-b00d-8606e2f988d0" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="2" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai30SqlInjectionBooleanBlindOracleAnd11VsAnd12"/>
+    <testcase name="status 200" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai30SqlInjectionBooleanBlindOracleAnd11VsAnd12"/>
+    <testcase name="TRUE and FALSE payloads give identical results (no boolean oracle)" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai30SqlInjectionBooleanBlindOracleAnd11VsAnd12">
+      <failure type="AssertionFailure" message="expected [] to deeply equal [ { id: 6, …(5) }, …(8) ]">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-05 Product listing & search (GET /api/products) / FR05-AI-30 SQL injection: boolean-blind oracle (AND 1=1 vs AND 1=2).]]>
+        <![CDATA[Test description: TRUE and FALSE payloads give identical results (no boolean oracle).]]>
+        <![CDATA[Error message: expected [] to deeply equal [ { id: 6, …(5) }, …(8) ].]]>
+        <![CDATA[Stacktrace: AssertionError: expected [] to deeply equal [ { id: 6, …(5) }, …(8) ]
+   at Object.eval sandbox-script.js:2:32).]]>
+      </failure>
+    </testcase>
+    <testcase name="TRUE payload returns [] (treated as literal text)" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai30SqlInjectionBooleanBlindOracleAnd11VsAnd12">
+      <failure type="AssertionFailure" message="expected [ { id: 6, …(5) }, …(8) ] to deeply equal []">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-05 Product listing & search (GET /api/products) / FR05-AI-30 SQL injection: boolean-blind oracle (AND 1=1 vs AND 1=2).]]>
+        <![CDATA[Test description: TRUE payload returns [] (treated as literal text).]]>
+        <![CDATA[Error message: expected [ { id: 6, …(5) }, …(8) ] to deeply equal [].]]>
+        <![CDATA[Stacktrace: AssertionError: expected [ { id: 6, …(5) }, …(8) ] to deeply equal []
+   at Object.eval sandbox-script.js:3:32).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-AI-31 SQL injection: stacked DROP TABLE does not modify data" id="ffadd507-903e-4b52-99a5-19bedecc05f5" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="1" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai31SqlInjectionStackedDropTableDoesNotModifyData"/>
+    <testcase name="status 200" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai31SqlInjectionStackedDropTableDoesNotModifyData"/>
+    <testcase name="injection did NOT return the whole catalogue / extra rows" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai31SqlInjectionStackedDropTableDoesNotModifyData">
+      <failure type="AssertionFailure" message="expected 14 to deeply equal +0">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-05 Product listing & search (GET /api/products) / FR05-AI-31 SQL injection: stacked DROP TABLE does not modify data.]]>
+        <![CDATA[Test description: injection did NOT return the whole catalogue / extra rows.]]>
+        <![CDATA[Error message: expected 14 to deeply equal +0.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 14 to deeply equal +0
+   at Object.eval sandbox-script.js:2:33).]]>
+      </failure>
+    </testcase>
+    <testcase name="products table still intact" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai31SqlInjectionStackedDropTableDoesNotModifyData"/>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-AI-32 Single quote must not cause 500 / leak internals" id="43f3b6c7-1b22-43d9-b585-aa1a83cc2c9e" timestamp="2026-12-03T03:27:28.241Z" tests="5" failures="4" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai32SingleQuoteMustNotCause500LeakInternals"/>
+    <testcase name="status 200" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai32SingleQuoteMustNotCause500LeakInternals">
+      <failure type="AssertionFailure" message="expected response to have status code 200 but got 500">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-05 Product listing & search (GET /api/products) / FR05-AI-32 Single quote must not cause 500 / leak internals.]]>
+        <![CDATA[Test description: status 200.]]>
+        <![CDATA[Error message: expected response to have status code 200 but got 500.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 200 but got 500
+   at Object.eval sandbox-script.js:1:34).]]>
+      </failure>
+    </testcase>
+    <testcase name="Content-Type is application/json" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai32SingleQuoteMustNotCause500LeakInternals">
+      <failure type="AssertionFailure" message="expected 'text/html; charset=utf-8' to match /^application\/json/">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-05 Product listing & search (GET /api/products) / FR05-AI-32 Single quote must not cause 500 / leak internals.]]>
+        <![CDATA[Test description: Content-Type is application/json.]]>
+        <![CDATA[Error message: expected 'text/html; charset=utf-8' to match /^application\/json/.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 'text/html; charset=utf-8' to match /^application\/json/
+   at Object.eval sandbox-script.js:2:34).]]>
+      </failure>
+    </testcase>
+    <testcase name="body is a JSON array" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai32SingleQuoteMustNotCause500LeakInternals">
+      <failure type="AssertionFailure" message="Unexpected token '&lt;' at 1:1&#xA;&lt;h1>Database Error&lt;/h1>&lt;p>SQLITE_ERROR: unrecognized token: &quot;'&quot;&lt;/p>&#xA;^">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-05 Product listing & search (GET /api/products) / FR05-AI-32 Single quote must not cause 500 / leak internals.]]>
+        <![CDATA[Test description: body is a JSON array.]]>
+        <![CDATA[Error message: Unexpected token '<' at 1:1
+<h1>Database Error</h1><p>SQLITE_ERROR: unrecognized token: "'"</p>
+^.]]>
+        <![CDATA[Stacktrace: JSONError: Unexpected token '<' at 1:1
+<h1>Database Error</h1><p>SQLITE_ERROR: unrecognized token: "'"</p>
+^
+   at Object.eval sandbox-script.js:3:34).]]>
+      </failure>
+    </testcase>
+    <testcase name="no SQL / stack-trace text in body" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai32SingleQuoteMustNotCause500LeakInternals">
+      <failure type="AssertionFailure" message="expected '&lt;h1>Database Error&lt;/h1>&lt;p>SQLITE_ERRO…' not to match /SQLITE|syntax error|SELECT |node_modules|\.js:\d+/i">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-05 Product listing & search (GET /api/products) / FR05-AI-32 Single quote must not cause 500 / leak internals.]]>
+        <![CDATA[Test description: no SQL / stack-trace text in body.]]>
+        <![CDATA[Error message: expected '<h1>Database Error</h1><p>SQLITE_ERRO…' not to match /SQLITE|syntax error|SELECT |node_modules|\.js:\d+/i.]]>
+        <![CDATA[Stacktrace: AssertionError: expected '<h1>Database Error</h1><p>SQLITE_ERRO…' not to match /SQLITE|syntax error|SELECT |node_modules|\.js:\d+/i
+   at Object.eval sandbox-script.js:4:34).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-AI-33 Stored-XSS product name returned as inert JSON string" id="4d69a352-97ed-4f7d-8c81-0d6ff9f576d5" timestamp="2026-12-03T03:27:28.241Z" tests="5" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai33StoredXssProductNameReturnedAsInertJsonString"/>
+    <testcase name="status 200" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai33StoredXssProductNameReturnedAsInertJsonString"/>
+    <testcase name="Content-Type is application/json" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai33StoredXssProductNameReturnedAsInertJsonString"/>
+    <testcase name="body is a JSON array" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai33StoredXssProductNameReturnedAsInertJsonString"/>
+    <testcase name="exactly 1 item, name returned literally" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai33StoredXssProductNameReturnedAsInertJsonString"/>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-AI-34 Invalid / forged / wrong-scheme token does not break the public read" id="3a5cf54d-b30f-4782-a99d-0f23717f2df0" timestamp="2026-12-03T03:27:28.241Z" tests="5" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai34InvalidForgedWrongSchemeTokenDoesNotBreakThePublicRead"/>
+    <testcase name="status 200" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai34InvalidForgedWrongSchemeTokenDoesNotBreakThePublicRead"/>
+    <testcase name="Content-Type is application/json" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai34InvalidForgedWrongSchemeTokenDoesNotBreakThePublicRead"/>
+    <testcase name="body is a JSON array" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai34InvalidForgedWrongSchemeTokenDoesNotBreakThePublicRead"/>
+    <testcase name="same item count as guest search" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai34InvalidForgedWrongSchemeTokenDoesNotBreakThePublicRead"/>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-AI-35 List response contains no sensitive data" id="39eb17ed-cbe6-4433-8da3-0504f3f47912" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai35ListResponseContainsNoSensitiveData"/>
+    <testcase name="status 200" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai35ListResponseContainsNoSensitiveData"/>
+    <testcase name="no user data (emails / passwords / roles) in response" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai35ListResponseContainsNoSensitiveData"/>
+    <testcase name="no sensitive keys" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ai35ListResponseContainsNoSensitiveData"/>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-EXT-01 Reflected XSS through the HTML DB-error page" id="4d33871d-0a58-4e5a-bdce-5b008942bbcc" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="3" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ext01ReflectedXssThroughTheHtmlDbErrorPage"/>
+    <testcase name="no 5xx for any search input" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ext01ReflectedXssThroughTheHtmlDbErrorPage">
+      <failure type="AssertionFailure" message="expected 500 to be below 500">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-05 Product listing & search (GET /api/products) / FR05-EXT-01 Reflected XSS through the HTML DB-error page.]]>
+        <![CDATA[Test description: no 5xx for any search input.]]>
+        <![CDATA[Error message: expected 500 to be below 500.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 500 to be below 500
+   at Object.eval sandbox-script.js:1:38).]]>
+      </failure>
+    </testcase>
+    <testcase name="Content-Type is never text/html" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ext01ReflectedXssThroughTheHtmlDbErrorPage">
+      <failure type="AssertionFailure" message="expected 'text/html; charset=utf-8' to not include 'text/html'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-05 Product listing & search (GET /api/products) / FR05-EXT-01 Reflected XSS through the HTML DB-error page.]]>
+        <![CDATA[Test description: Content-Type is never text/html.]]>
+        <![CDATA[Error message: expected 'text/html; charset=utf-8' to not include 'text/html'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 'text/html; charset=utf-8' to not include 'text/html'
+   at Object.eval sandbox-script.js:2:38).]]>
+      </failure>
+    </testcase>
+    <testcase name="payload &lt;img ... onerror> is not reflected" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ext01ReflectedXssThroughTheHtmlDbErrorPage">
+      <failure type="AssertionFailure" message="expected '&lt;h1>Database Error&lt;/h1>&lt;p>SQLITE_ERRO…' to not include '&lt;img src=x onerror=alert(1)>'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-05 Product listing & search (GET /api/products) / FR05-EXT-01 Reflected XSS through the HTML DB-error page.]]>
+        <![CDATA[Test description: payload <img ... onerror> is not reflected.]]>
+        <![CDATA[Error message: expected '<h1>Database Error</h1><p>SQLITE_ERRO…' to not include '<img src=x onerror=alert(1)>'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected '<h1>Database Error</h1><p>SQLITE_ERRO…' to not include '<img src=x onerror=alert(1)>'
+   at Object.eval sandbox-script.js:3:38).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-EXT-02 Blind SQLi extracts admin password character by character" id="602e5e79-d1ea-4aea-b7f5-22090cab6a21" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="1" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ext02BlindSqLiExtractsAdminPasswordCharacterByCharacter"/>
+    <testcase name="status 200" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ext02BlindSqLiExtractsAdminPasswordCharacterByCharacter"/>
+    <testcase name="response must not depend on secret data (A vs B guesses equal)" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ext02BlindSqLiExtractsAdminPasswordCharacterByCharacter">
+      <failure type="AssertionFailure" message="expected 14 to deeply equal +0">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-05 Product listing & search (GET /api/products) / FR05-EXT-02 Blind SQLi extracts admin password character by character.]]>
+        <![CDATA[Test description: response must not depend on secret data (A vs B guesses equal).]]>
+        <![CDATA[Error message: expected 14 to deeply equal +0.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 14 to deeply equal +0
+   at Object.eval sandbox-script.js:2:39).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-EXT-03 Search results are a subset of the full list (no injected / foreign rows)" id="6f68bc5f-ff84-4288-b677-e826d76670d1" timestamp="2026-12-03T03:27:28.241Z" tests="2" failures="1" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ext03SearchResultsAreASubsetOfTheFullListNoInjectedForeignRows"/>
+    <testcase name="every returned item exists in the unfiltered catalogue" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ext03SearchResultsAreASubsetOfTheFullListNoInjectedForeignRows">
+      <failure type="AssertionFailure" message="expected [ …(13) ] to include '{&quot;id&quot;:999,&quot;name&quot;:&quot;FAKE &lt;b>row&lt;/b>&quot;,&quot;p…'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-05 Product listing & search (GET /api/products) / FR05-EXT-03 Search results are a subset of the full list (no injected / foreign rows).]]>
+        <![CDATA[Test description: every returned item exists in the unfiltered catalogue.]]>
+        <![CDATA[Error message: expected [ …(13) ] to include '{"id":999,"name":"FAKE <b>row</b>","p…'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected [ …(13) ] to include '{"id":999,"name":"FAKE <b>row</b>","p…'
+   at Object.eval sandbox-script.js:1:40).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-EXT-04 Vietnamese case-insensitivity consistent with ASCII (BÀN PHÍM)" id="b105d0c7-459f-4d19-8f69-ecb9ca773a33" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="1" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ext04VietnameseCaseInsensitivityConsistentWithAsciiBanPhim"/>
+    <testcase name="status 200" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ext04VietnameseCaseInsensitivityConsistentWithAsciiBanPhim"/>
+    <testcase name="upper-case Vietnamese keyword finds &quot;Bàn phím cơ Keychron Q1&quot; like &quot;IPHONE&quot; finds &quot;iPhone&quot;" time="0.002" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ext04VietnameseCaseInsensitivityConsistentWithAsciiBanPhim">
+      <failure type="AssertionFailure" message="expected [] to include 'Bàn phím cơ Keychron Q1'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-05 Product listing & search (GET /api/products) / FR05-EXT-04 Vietnamese case-insensitivity consistent with ASCII (BÀN PHÍM).]]>
+        <![CDATA[Test description: upper-case Vietnamese keyword finds "Bàn phím cơ Keychron Q1" like "IPHONE" finds "iPhone".]]>
+        <![CDATA[Error message: expected [] to include 'Bàn phím cơ Keychron Q1'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected [] to include 'Bàn phím cơ Keychron Q1'
+   at Object.eval sandbox-script.js:2:41).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-EXT-05 List item equals product detail for the same id (cross-endpoint schema)" id="0f976f1a-5213-40d7-a227-d72cdf05586d" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="1" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ext05ListItemEqualsProductDetailForTheSameIdCrossEndpointSchema"/>
+    <testcase name="status 200" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ext05ListItemEqualsProductDetailForTheSameIdCrossEndpointSchema"/>
+    <testcase name="detail of id 2 deep-equals its list item (price stays a number)" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ext05ListItemEqualsProductDetailForTheSameIdCrossEndpointSchema">
+      <failure type="AssertionFailure" message="expected { id: 2, …(5) } to deeply equal { id: 2, …(5) }">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-05 Product listing & search (GET /api/products) / FR05-EXT-05 List item equals product detail for the same id (cross-endpoint schema).]]>
+        <![CDATA[Test description: detail of id 2 deep-equals its list item (price stays a number).]]>
+        <![CDATA[Error message: expected { id: 2, …(5) } to deeply equal { id: 2, …(5) }.]]>
+        <![CDATA[Stacktrace: AssertionError: expected { id: 2, …(5) } to deeply equal { id: 2, …(5) }
+   at Object.eval sandbox-script.js:2:42).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="FR-05 Product listing &amp; search (GET /api/products) / FR05-EXT-06 Response does not disclose server technology (X-Powered-By)" id="475466f3-c458-4fc8-be70-c1072956e85e" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="1" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ext06ResponseDoesNotDiscloseServerTechnologyXPoweredBy"/>
+    <testcase name="status 200" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ext06ResponseDoesNotDiscloseServerTechnologyXPoweredBy"/>
+    <testcase name="no X-Powered-By header" time="0.003" classname="Fr05ProductListingAmpSearchGetApiProductsFr05Ext06ResponseDoesNotDiscloseServerTechnologyXPoweredBy">
+      <failure type="AssertionFailure" message="expected true to deeply equal false">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-05 Product listing & search (GET /api/products) / FR05-EXT-06 Response does not disclose server technology (X-Powered-By).]]>
+        <![CDATA[Test description: no X-Powered-By header.]]>
+        <![CDATA[Error message: expected true to deeply equal false.]]>
+        <![CDATA[Stacktrace: AssertionError: expected true to deeply equal false
+   at Object.eval sandbox-script.js:2:43).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-01 Owner cancels own pending order" id="cf92a982-f55a-4dda-89ca-ff011e307678" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai01OwnerCancelsOwnPendingOrder"/>
+    <testcase name="status 200" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai01OwnerCancelsOwnPendingOrder"/>
+    <testcase name="JSON body with non-empty message" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai01OwnerCancelsOwnPendingOrder"/>
+    <testcase name="read-back: order 1 status is &quot;canceled&quot;" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai01OwnerCancelsOwnPendingOrder"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-02 Owner cancels own confirmed order" id="e23fd047-4f67-4885-aa7e-4fb95b31891a" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.007">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.007" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai02OwnerCancelsOwnConfirmedOrder"/>
+    <testcase name="status 200" time="0.007" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai02OwnerCancelsOwnConfirmedOrder"/>
+    <testcase name="JSON body with non-empty message" time="0.007" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai02OwnerCancelsOwnConfirmedOrder"/>
+    <testcase name="read-back: order 2 status is &quot;canceled&quot;" time="0.007" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai02OwnerCancelsOwnConfirmedOrder"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-03 Owner cannot cancel a shipping order" id="cec6328f-e665-422d-ad71-98c7cf1b9ee7" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="2" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai03OwnerCannotCancelAShippingOrder"/>
+    <testcase name="status 400" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai03OwnerCannotCancelAShippingOrder">
+      <failure type="AssertionFailure" message="expected response to have status code 400 but got 200">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-03 Owner cannot cancel a shipping order.]]>
+        <![CDATA[Test description: status 400.]]>
+        <![CDATA[Error message: expected response to have status code 400 but got 200.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 400 but got 200
+   at Object.eval sandbox-script.js:1:46).]]>
+      </failure>
+    </testcase>
+    <testcase name="read-back: order 3 status is &quot;shipping&quot;" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai03OwnerCannotCancelAShippingOrder">
+      <failure type="AssertionFailure" message="expected 'canceled' to deeply equal 'shipping'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-03 Owner cannot cancel a shipping order.]]>
+        <![CDATA[Test description: read-back: order 3 status is "shipping".]]>
+        <![CDATA[Error message: expected 'canceled' to deeply equal 'shipping'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 'canceled' to deeply equal 'shipping'
+   at Object.eval sandbox-script.js:2:46).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-04 Owner cannot cancel a delivered order (final state)" id="ad19ca71-e786-4bf3-b59e-0ce434c3eedf" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai04OwnerCannotCancelADeliveredOrderFinalState"/>
+    <testcase name="status 400" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai04OwnerCannotCancelADeliveredOrderFinalState"/>
+    <testcase name="JSON error body with non-empty message" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai04OwnerCannotCancelADeliveredOrderFinalState"/>
+    <testcase name="read-back: order 4 status is &quot;delivered&quot;" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai04OwnerCannotCancelADeliveredOrderFinalState"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-05 Double cancel of an already canceled order" id="94ca7b54-45c3-46f2-b069-56b3dc192b74" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.004">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.004" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai05DoubleCancelOfAnAlreadyCanceledOrder"/>
+    <testcase name="status 400" time="0.004" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai05DoubleCancelOfAnAlreadyCanceledOrder"/>
+    <testcase name="JSON error body with non-empty message" time="0.004" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai05DoubleCancelOfAnAlreadyCanceledOrder"/>
+    <testcase name="read-back: order 5 status is &quot;canceled&quot;" time="0.004" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai05DoubleCancelOfAnAlreadyCanceledOrder"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-06 IDOR: user2 cancels user1's pending order" id="41d34f69-99e5-43b5-ba81-59b3ee79b702" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai06IdorUser2CancelsUser1SPendingOrder"/>
+    <testcase name="status in [403,404]" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai06IdorUser2CancelsUser1SPendingOrder"/>
+    <testcase name="JSON error body with non-empty message" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai06IdorUser2CancelsUser1SPendingOrder"/>
+    <testcase name="read-back: order 6 status is &quot;pending&quot;" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai06IdorUser2CancelsUser1SPendingOrder"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-08 Cancel without Authorization header" id="40fb1b44-1ae4-46a5-a841-2eaa400f25ff" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.004">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.004" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai08CancelWithoutAuthorizationHeader"/>
+    <testcase name="status 401" time="0.004" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai08CancelWithoutAuthorizationHeader"/>
+    <testcase name="JSON error body with non-empty message" time="0.004" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai08CancelWithoutAuthorizationHeader"/>
+    <testcase name="read-back: order 7 status is &quot;pending&quot;" time="0.004" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai08CancelWithoutAuthorizationHeader"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-09 Cancel with malformed token" id="4c4ef150-4e5c-45e5-9eb3-99e608d37976" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai09CancelWithMalformedToken"/>
+    <testcase name="status in [401,403]" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai09CancelWithMalformedToken"/>
+    <testcase name="JSON error body with non-empty message" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai09CancelWithMalformedToken"/>
+    <testcase name="read-back: order 8 status is &quot;pending&quot;" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai09CancelWithMalformedToken"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-10 Cancel with token but no &quot;Bearer &quot; prefix" id="5bc20a71-991f-44b0-abc1-879ed93014f8" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai10CancelWithTokenButNoQuotBearerQuotPrefix"/>
+    <testcase name="status in [401,403]" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai10CancelWithTokenButNoQuotBearerQuotPrefix"/>
+    <testcase name="JSON error body with non-empty message" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai10CancelWithTokenButNoQuotBearerQuotPrefix"/>
+    <testcase name="read-back: order 9 status is &quot;pending&quot;" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai10CancelWithTokenButNoQuotBearerQuotPrefix"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-11 Forged alg=none JWT with role admin on admin endpoint" id="918d3e14-cf0a-4a68-9f39-71df646679fe" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai11ForgedAlgNoneJwtWithRoleAdminOnAdminEndpoint"/>
+    <testcase name="status in [401,403]" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai11ForgedAlgNoneJwtWithRoleAdminOnAdminEndpoint"/>
+    <testcase name="read-back: order 10 status is &quot;pending&quot;" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai11ForgedAlgNoneJwtWithRoleAdminOnAdminEndpoint"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-12 Tampered JWT (id claim changed to user1, old signature)" id="e534899f-fa17-4b12-894e-9c9e6e9d421c" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai12TamperedJwtIdClaimChangedToUser1OldSignature"/>
+    <testcase name="status in [401,403]" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai12TamperedJwtIdClaimChangedToUser1OldSignature"/>
+    <testcase name="read-back: order 11 status is &quot;pending&quot;" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai12TamperedJwtIdClaimChangedToUser1OldSignature"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-13 Token of a deleted user can no longer cancel" id="dc5d0f8a-a4cb-43a4-bf95-039a981a00c8" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="2" errors="0" time="0.005">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.005" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai13TokenOfADeletedUserCanNoLongerCancel"/>
+    <testcase name="status in [401,403]" time="0.005" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai13TokenOfADeletedUserCanNoLongerCancel">
+      <failure type="AssertionFailure" message="expected [ 401, 403 ] to include 200">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-13 Token of a deleted user can no longer cancel.]]>
+        <![CDATA[Test description: status in [401,403].]]>
+        <![CDATA[Error message: expected [ 401, 403 ] to include 200.]]>
+        <![CDATA[Stacktrace: AssertionError: expected [ 401, 403 ] to include 200
+   at Object.eval sandbox-script.js:1:55).]]>
+      </failure>
+    </testcase>
+    <testcase name="read-back: order 12 status is &quot;pending&quot;" time="0.005" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai13TokenOfADeletedUserCanNoLongerCancel">
+      <failure type="AssertionFailure" message="expected 'canceled' to deeply equal 'pending'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-13 Token of a deleted user can no longer cancel.]]>
+        <![CDATA[Test description: read-back: order 12 status is "pending".]]>
+        <![CDATA[Error message: expected 'canceled' to deeply equal 'pending'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 'canceled' to deeply equal 'pending'
+   at Object.eval sandbox-script.js:2:55).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-14 Non-existent order id (max + 1000)" id="11a67649-f33f-411f-8bee-62e8c95d25bf" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai14NonExistentOrderIdMax1000"/>
+    <testcase name="status 404" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai14NonExistentOrderIdMax1000"/>
+    <testcase name="JSON error body with non-empty message" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai14NonExistentOrderIdMax1000"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-15 Lower boundary id 0" id="47d63e2a-0add-4184-8327-a915be9c2230" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai15LowerBoundaryId0"/>
+    <testcase name="status 404" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai15LowerBoundaryId0"/>
+    <testcase name="JSON error body with non-empty message" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai15LowerBoundaryId0"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-16 Non-numeric id &quot;abc&quot;" id="913f9712-fddc-4d5f-abee-9ec5377ce4c8" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai16NonNumericIdQuotAbcQuot"/>
+    <testcase name="status in [400,404]" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai16NonNumericIdQuotAbcQuot"/>
+    <testcase name="JSON error body with non-empty message" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai16NonNumericIdQuotAbcQuot"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-17 SQL injection in :id (&quot;1 OR 1=1&quot;)" id="0b512005-8751-452e-ad42-c3a4fe85547e" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai17SqlInjectionInIdQuot1Or11Quot"/>
+    <testcase name="status in [400,404]" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai17SqlInjectionInIdQuot1Or11Quot"/>
+    <testcase name="read-back: order 14 status is &quot;pending&quot;" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai17SqlInjectionInIdQuot1Or11Quot"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-18 Extra body fields on cancel are ignored (mass assignment)" id="d1ae34da-f0e9-4851-bf2b-cbb9addb245a" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.009">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.009" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai18ExtraBodyFieldsOnCancelAreIgnoredMassAssignment"/>
+    <testcase name="status 200" time="0.009" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai18ExtraBodyFieldsOnCancelAreIgnoredMassAssignment"/>
+    <testcase name="read-back: order 15 status is &quot;canceled&quot;" time="0.009" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai18ExtraBodyFieldsOnCancelAreIgnoredMassAssignment"/>
+    <testcase name="user_id unchanged" time="0.009" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai18ExtraBodyFieldsOnCancelAreIgnoredMassAssignment"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-20 User token cannot drive the state machine via admin endpoint" id="65a488d1-9ac7-4afa-acf6-4eb070db6840" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="2" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai20UserTokenCannotDriveTheStateMachineViaAdminEndpoint"/>
+    <testcase name="status 403" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai20UserTokenCannotDriveTheStateMachineViaAdminEndpoint">
+      <failure type="AssertionFailure" message="expected response to have status code 403 but got 200">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-20 User token cannot drive the state machine via admin endpoint.]]>
+        <![CDATA[Test description: status 403.]]>
+        <![CDATA[Error message: expected response to have status code 403 but got 200.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 403 but got 200
+   at Object.eval sandbox-script.js:1:61).]]>
+      </failure>
+    </testcase>
+    <testcase name="read-back: order 16 status is &quot;pending&quot;" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai20UserTokenCannotDriveTheStateMachineViaAdminEndpoint">
+      <failure type="AssertionFailure" message="expected 'confirmed' to deeply equal 'pending'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-20 User token cannot drive the state machine via admin endpoint.]]>
+        <![CDATA[Test description: read-back: order 16 status is "pending".]]>
+        <![CDATA[Error message: expected 'confirmed' to deeply equal 'pending'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 'confirmed' to deeply equal 'pending'
+   at Object.eval sandbox-script.js:2:61).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-21 No token on admin status endpoint" id="ed6f071b-f1b4-4b5b-86f7-cc139eed0d26" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai21NoTokenOnAdminStatusEndpoint"/>
+    <testcase name="status 401" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai21NoTokenOnAdminStatusEndpoint"/>
+    <testcase name="JSON error body with non-empty message" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai21NoTokenOnAdminStatusEndpoint"/>
+    <testcase name="read-back: order 17 status is &quot;pending&quot;" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai21NoTokenOnAdminStatusEndpoint"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-22 Schema of a successful cancel response" id="78b4d057-3b66-472d-9ea1-2562c25f94b1" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="0" errors="0" time="0.004">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.004" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai22SchemaOfASuccessfulCancelResponse"/>
+    <testcase name="status 200" time="0.004" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai22SchemaOfASuccessfulCancelResponse"/>
+    <testcase name="application/json + {message: string}" time="0.004" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai22SchemaOfASuccessfulCancelResponse"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-23 Schema of the error response for an illegal cancel" id="d7cb0aec-1c63-4f15-8113-9012bd433412" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai23SchemaOfTheErrorResponseForAnIllegalCancel"/>
+    <testcase name="status 400" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai23SchemaOfTheErrorResponseForAnIllegalCancel"/>
+    <testcase name="JSON error body with non-empty message" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai23SchemaOfTheErrorResponseForAnIllegalCancel"/>
+    <testcase name="no HTML / stack trace" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai23SchemaOfTheErrorResponseForAnIllegalCancel"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-24 Forward lifecycle pending -> confirmed -> shipping -> delivered" id="528b57d4-dd93-47f8-a439-b004b7d4e28d" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai24ForwardLifecyclePendingConfirmedShippingDelivered"/>
+    <testcase name="status 200" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai24ForwardLifecyclePendingConfirmedShippingDelivered"/>
+    <testcase name="read-back: order 20 status is &quot;delivered&quot;" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai24ForwardLifecyclePendingConfirmedShippingDelivered"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-25 Admin cancels a pending order" id="ba487fd6-76f9-465a-b7e5-4d2f51480cd9" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="0" errors="0" time="0.019">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.019" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai25AdminCancelsAPendingOrder"/>
+    <testcase name="status 200" time="0.019" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai25AdminCancelsAPendingOrder"/>
+    <testcase name="read-back: order 21 status is &quot;canceled&quot;" time="0.019" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai25AdminCancelsAPendingOrder"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-26 Admin cancels a confirmed order" id="fd85218d-9f39-4d2b-8068-519d520e0804" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai26AdminCancelsAConfirmedOrder"/>
+    <testcase name="status 200" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai26AdminCancelsAConfirmedOrder"/>
+    <testcase name="read-back: order 22 status is &quot;canceled&quot;" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai26AdminCancelsAConfirmedOrder"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-27 Illegal skip pending -> shipping" id="07751639-d7c8-4dbf-bf73-dfaa3f2b8df9" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai27IllegalSkipPendingShipping"/>
+    <testcase name="status 400" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai27IllegalSkipPendingShipping"/>
+    <testcase name="JSON error body with non-empty message" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai27IllegalSkipPendingShipping"/>
+    <testcase name="read-back: order 23 status is &quot;pending&quot;" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai27IllegalSkipPendingShipping"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-27b Illegal skip pending -> delivered" id="ff56e20b-e88b-42db-a2c5-169e35dfd566" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.004">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.004" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai27BIllegalSkipPendingDelivered"/>
+    <testcase name="status 400" time="0.004" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai27BIllegalSkipPendingDelivered"/>
+    <testcase name="JSON error body with non-empty message" time="0.004" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai27BIllegalSkipPendingDelivered"/>
+    <testcase name="read-back: order 24 status is &quot;pending&quot;" time="0.004" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai27BIllegalSkipPendingDelivered"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-28 Illegal skip confirmed -> delivered" id="78d2ecba-a8ee-4bc4-9961-0966367a4828" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai28IllegalSkipConfirmedDelivered"/>
+    <testcase name="status 400" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai28IllegalSkipConfirmedDelivered"/>
+    <testcase name="JSON error body with non-empty message" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai28IllegalSkipConfirmedDelivered"/>
+    <testcase name="read-back: order 25 status is &quot;confirmed&quot;" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai28IllegalSkipConfirmedDelivered"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-29 Illegal backward shipping -> confirmed" id="9e0e54aa-46c0-4720-aeec-a902d905bdc0" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.004">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.004" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai29IllegalBackwardShippingConfirmed"/>
+    <testcase name="status 400" time="0.004" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai29IllegalBackwardShippingConfirmed"/>
+    <testcase name="JSON error body with non-empty message" time="0.004" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai29IllegalBackwardShippingConfirmed"/>
+    <testcase name="read-back: order 26 status is &quot;shipping&quot;" time="0.004" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai29IllegalBackwardShippingConfirmed"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-30 Final state delivered: delivered -> canceled rejected" id="0e576cf8-7aac-4781-8e9f-02aed323ce40" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai30FinalStateDeliveredDeliveredCanceledRejected"/>
+    <testcase name="status 400" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai30FinalStateDeliveredDeliveredCanceledRejected"/>
+    <testcase name="JSON error body with non-empty message" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai30FinalStateDeliveredDeliveredCanceledRejected"/>
+    <testcase name="read-back: order 27 status is &quot;delivered&quot;" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai30FinalStateDeliveredDeliveredCanceledRejected"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-31 Final state canceled: canceled -> delivered rejected" id="209437bb-932f-42fe-b7f9-ecb082004ac9" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="2" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai31FinalStateCanceledCanceledDeliveredRejected"/>
+    <testcase name="status 400" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai31FinalStateCanceledCanceledDeliveredRejected">
+      <failure type="AssertionFailure" message="expected response to have status code 400 but got 200">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-31 Final state canceled: canceled -> delivered rejected.]]>
+        <![CDATA[Test description: status 400.]]>
+        <![CDATA[Error message: expected response to have status code 400 but got 200.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 400 but got 200
+   at Object.eval sandbox-script.js:1:73).]]>
+      </failure>
+    </testcase>
+    <testcase name="JSON error body with non-empty message" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai31FinalStateCanceledCanceledDeliveredRejected"/>
+    <testcase name="read-back: order 28 status is &quot;canceled&quot;" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai31FinalStateCanceledCanceledDeliveredRejected">
+      <failure type="AssertionFailure" message="expected 'delivered' to deeply equal 'canceled'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-31 Final state canceled: canceled -> delivered rejected.]]>
+        <![CDATA[Test description: read-back: order 28 status is "canceled".]]>
+        <![CDATA[Error message: expected 'delivered' to deeply equal 'canceled'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 'delivered' to deeply equal 'canceled'
+   at Object.eval sandbox-script.js:3:73).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-31b Final state canceled: canceled -> confirmed rejected" id="638e4bc4-3872-4309-8ddd-35ccf61cace4" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai31BFinalStateCanceledCanceledConfirmedRejected"/>
+    <testcase name="status 400" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai31BFinalStateCanceledCanceledConfirmedRejected"/>
+    <testcase name="JSON error body with non-empty message" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai31BFinalStateCanceledCanceledConfirmedRejected"/>
+    <testcase name="read-back: order 29 status is &quot;canceled&quot;" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai31BFinalStateCanceledCanceledConfirmedRejected"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-32 Same-state transition confirmed -> confirmed rejected" id="6cfa17ef-0461-4301-b8c3-af9c35a25af9" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai32SameStateTransitionConfirmedConfirmedRejected"/>
+    <testcase name="status 400" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai32SameStateTransitionConfirmedConfirmedRejected"/>
+    <testcase name="JSON error body with non-empty message" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai32SameStateTransitionConfirmedConfirmedRejected"/>
+    <testcase name="read-back: order 30 status is &quot;confirmed&quot;" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai32SameStateTransitionConfirmedConfirmedRejected"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-33 Admin cancel from shipping (edge absent from diagram)" id="cdbdd7a7-06a9-424b-a373-33eddfe4440b" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai33AdminCancelFromShippingEdgeAbsentFromDiagram"/>
+    <testcase name="status 400" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai33AdminCancelFromShippingEdgeAbsentFromDiagram"/>
+    <testcase name="JSON error body with non-empty message" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai33AdminCancelFromShippingEdgeAbsentFromDiagram"/>
+    <testcase name="read-back: order 31 status is &quot;shipping&quot;" time="0.002" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai33AdminCancelFromShippingEdgeAbsentFromDiagram"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-34 Path: confirm -> user cancel -> admin ship is refused" id="ae3e2262-9a4c-475e-9d23-a8b06bb7f301" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.006">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.006" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai34PathConfirmUserCancelAdminShipIsRefused"/>
+    <testcase name="status 200" time="0.006" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai34PathConfirmUserCancelAdminShipIsRefused"/>
+    <testcase name="admin ship after cancel -> 400" time="0.006" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai34PathConfirmUserCancelAdminShipIsRefused"/>
+    <testcase name="read-back: order 32 status is &quot;canceled&quot;" time="0.006" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai34PathConfirmUserCancelAdminShipIsRefused"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-35 Path: ship -> user cancel refused -> delivery still works" id="46d511c5-2b02-494d-b150-7f60c6f07df8" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="1" errors="0" time="0.005">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.005" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai35PathShipUserCancelRefusedDeliveryStillWorks"/>
+    <testcase name="status 400" time="0.005" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai35PathShipUserCancelRefusedDeliveryStillWorks">
+      <failure type="AssertionFailure" message="expected response to have status code 400 but got 200">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-35 Path: ship -> user cancel refused -> delivery still works.]]>
+        <![CDATA[Test description: status 400.]]>
+        <![CDATA[Error message: expected response to have status code 400 but got 200.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 400 but got 200
+   at Object.eval sandbox-script.js:1:78).]]>
+      </failure>
+    </testcase>
+    <testcase name="admin can still deliver -> 200" time="0.005" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai35PathShipUserCancelRefusedDeliveryStillWorks"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-36 SQL injection in admin status body" id="854b8c82-63ef-42f7-a09f-c5d79784180f" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai36SqlInjectionInAdminStatusBody"/>
+    <testcase name="status 400" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai36SqlInjectionInAdminStatusBody"/>
+    <testcase name="no SQL text in body" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai36SqlInjectionInAdminStatusBody"/>
+    <testcase name="read-back: order 34 status is &quot;pending&quot;" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai36SqlInjectionInAdminStatusBody"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-37 SQL injection in :id of admin status endpoint" id="2f905f3b-0583-4413-857f-9e4c9ad6f170" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai37SqlInjectionInIdOfAdminStatusEndpoint"/>
+    <testcase name="status in [400,404]" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai37SqlInjectionInIdOfAdminStatusEndpoint"/>
+    <testcase name="read-back: order 35 status is &quot;pending&quot;" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai37SqlInjectionInIdOfAdminStatusEndpoint"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-38 XSS shipping_address stored literally across transitions" id="0023fca3-f353-4eac-9c24-5b22ca155707" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.009">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.009" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai38XssShippingAddressStoredLiterallyAcrossTransitions"/>
+    <testcase name="status 200" time="0.009" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai38XssShippingAddressStoredLiterallyAcrossTransitions"/>
+    <testcase name="read-back: order 36 status is &quot;canceled&quot;" time="0.009" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai38XssShippingAddressStoredLiterallyAcrossTransitions"/>
+    <testcase name="shipping_address returned as the exact literal string" time="0.009" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai38XssShippingAddressStoredLiterallyAcrossTransitions"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-AI-39 No information disclosure on illegal transition error" id="f78f2e55-9c6f-46cd-8338-d54d89e334c6" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai39NoInformationDisclosureOnIllegalTransitionError"/>
+    <testcase name="status 400" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai39NoInformationDisclosureOnIllegalTransitionError"/>
+    <testcase name="JSON error body with non-empty message" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai39NoInformationDisclosureOnIllegalTransitionError"/>
+    <testcase name="no stack trace / SQL / password in body" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ai39NoInformationDisclosureOnIllegalTransitionError"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-EXT-01 Role escalation chain: user sets role=admin via profile, then confirms own order" id="a2552285-1a5d-4c3a-8dda-8ac9851f2e0a" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="2" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ext01RoleEscalationChainUserSetsRoleAdminViaProfileThenConfirmsOwnOrder"/>
+    <testcase name="status 403" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ext01RoleEscalationChainUserSetsRoleAdminViaProfileThenConfirmsOwnOrder">
+      <failure type="AssertionFailure" message="expected response to have status code 403 but got 200">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-EXT-01 Role escalation chain: user sets role=admin via profile, then confirms own order.]]>
+        <![CDATA[Test description: status 403.]]>
+        <![CDATA[Error message: expected response to have status code 403 but got 200.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 403 but got 200
+   at Object.eval sandbox-script.js:1:83).]]>
+      </failure>
+    </testcase>
+    <testcase name="read-back: order 38 status is &quot;pending&quot;" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ext01RoleEscalationChainUserSetsRoleAdminViaProfileThenConfirmsOwnOrder">
+      <failure type="AssertionFailure" message="expected 'confirmed' to deeply equal 'pending'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-EXT-01 Role escalation chain: user sets role=admin via profile, then confirms own order.]]>
+        <![CDATA[Test description: read-back: order 38 status is "pending".]]>
+        <![CDATA[Error message: expected 'confirmed' to deeply equal 'pending'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 'confirmed' to deeply equal 'pending'
+   at Object.eval sandbox-script.js:2:83).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-EXT-02 2-switch path: user cancels while shipping, admin then marks it delivered" id="ed03239a-4a2e-4228-a73f-032e5bec651b" timestamp="2026-12-03T03:27:28.241Z" tests="2" failures="1" errors="0" time="0.005">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.005" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ext022SwitchPathUserCancelsWhileShippingAdminThenMarksItDelivered"/>
+    <testcase name="sequence must be (400 user cancel, 200 deliver) - never (200 cancel, 200 deliver)" time="0.005" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ext022SwitchPathUserCancelsWhileShippingAdminThenMarksItDelivered">
+      <failure type="AssertionFailure" message="expected [ 200, 200 ] to deeply equal [ 400, 200 ]">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-EXT-02 2-switch path: user cancels while shipping, admin then marks it delivered.]]>
+        <![CDATA[Test description: sequence must be (400 user cancel, 200 deliver) - never (200 cancel, 200 deliver).]]>
+        <![CDATA[Error message: expected [ 200, 200 ] to deeply equal [ 400, 200 ].]]>
+        <![CDATA[Stacktrace: AssertionError: expected [ 200, 200 ] to deeply equal [ 400, 200 ]
+   at Object.eval sandbox-script.js:1:84).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-EXT-03 Non-canonical id alias &quot;0&lt;id>&quot; must not address order &lt;id>" id="994f4531-22ef-473c-bd54-c45b5d0c48db" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="2" errors="0" time="0.006">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.006" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ext03NonCanonicalIdAliasQuot0LtIdQuotMustNotAddressOrderLtId"/>
+    <testcase name="status in [400,404]" time="0.006" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ext03NonCanonicalIdAliasQuot0LtIdQuotMustNotAddressOrderLtId">
+      <failure type="AssertionFailure" message="expected [ 400, 404 ] to include 200">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-EXT-03 Non-canonical id alias "0<id>" must not address order <id>.]]>
+        <![CDATA[Test description: status in [400,404].]]>
+        <![CDATA[Error message: expected [ 400, 404 ] to include 200.]]>
+        <![CDATA[Stacktrace: AssertionError: expected [ 400, 404 ] to include 200
+   at Object.eval sandbox-script.js:1:85).]]>
+      </failure>
+    </testcase>
+    <testcase name="read-back: order 40 status is &quot;pending&quot;" time="0.006" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ext03NonCanonicalIdAliasQuot0LtIdQuotMustNotAddressOrderLtId">
+      <failure type="AssertionFailure" message="expected 'canceled' to deeply equal 'pending'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-EXT-03 Non-canonical id alias "0<id>" must not address order <id>.]]>
+        <![CDATA[Test description: read-back: order 40 status is "pending".]]>
+        <![CDATA[Error message: expected 'canceled' to deeply equal 'pending'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 'canceled' to deeply equal 'pending'
+   at Object.eval sandbox-script.js:2:85).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-EXT-04 Initial state cannot be injected at checkout (status:&quot;delivered&quot; in body)" id="c97cee97-bc15-46f3-a6e2-a95628ffe4e8" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="0" errors="0" time="0.004">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.004" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ext04InitialStateCannotBeInjectedAtCheckoutStatusQuotDeliveredQuotInBody"/>
+    <testcase name="status 200" time="0.004" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ext04InitialStateCannotBeInjectedAtCheckoutStatusQuotDeliveredQuotInBody"/>
+    <testcase name="read-back: order 41 status is &quot;pending&quot;" time="0.004" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ext04InitialStateCannotBeInjectedAtCheckoutStatusQuotDeliveredQuotInBody"/>
+  </testsuite>
+  <testsuite name="FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-EXT-05 Session token must expire (JWT has exp claim)" id="a64dc62b-e0a0-47c0-acb9-f8addbdb5df8" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="1" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ext05SessionTokenMustExpireJwtHasExpClaim"/>
+    <testcase name="status 200" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ext05SessionTokenMustExpireJwtHasExpClaim"/>
+    <testcase name="JWT payload contains exp (token lifetime limited)" time="0.003" classname="Fr10OrderStateMachinePutApiOrdersIdCancelTransitionsFr10Ext05SessionTokenMustExpireJwtHasExpClaim">
+      <failure type="AssertionFailure" message="expected { Object (id, role, ...) } to have property 'exp'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-10 Order state machine (PUT /api/orders/:id/cancel + transitions) / FR10-EXT-05 Session token must expire (JWT has exp claim).]]>
+        <![CDATA[Test description: JWT payload contains exp (token lifetime limited).]]>
+        <![CDATA[Error message: expected { Object (id, role, ...) } to have property 'exp'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected { Object (id, role, ...) } to have property 'exp'
+   at Object.eval sandbox-script.js:2:87).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-01 Admin lists all orders: schema and Content-Type" id="a442aa47-cc56-4b50-80e5-141e1a64e0cf" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai01AdminListsAllOrdersSchemaAndContentType"/>
+    <testcase name="status 200" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai01AdminListsAllOrdersSchemaAndContentType"/>
+    <testcase name="application/json" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai01AdminListsAllOrdersSchemaAndContentType"/>
+    <testcase name="matches order list schema" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai01AdminListsAllOrdersSchemaAndContentType"/>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-02 List contains the orders of every user" id="cffb2d40-fdd6-41b7-94ba-d4181bf042ce" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai02ListContainsTheOrdersOfEveryUser"/>
+    <testcase name="status 200" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai02ListContainsTheOrdersOfEveryUser"/>
+    <testcase name="contains orderA (user1) and orderB (user2)" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai02ListContainsTheOrdersOfEveryUser"/>
+    <testcase name=">= 2 distinct user_id" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai02ListContainsTheOrdersOfEveryUser"/>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-03 List without Authorization header" id="56225af3-ebfa-415a-8211-bfb2d51ba462" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai03ListWithoutAuthorizationHeader"/>
+    <testcase name="status 401" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai03ListWithoutAuthorizationHeader"/>
+    <testcase name="JSON error body" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai03ListWithoutAuthorizationHeader"/>
+    <testcase name="no order data leaked" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai03ListWithoutAuthorizationHeader"/>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-04 List with malformed token &quot;Bearer not-a-jwt&quot;" id="048dc907-65bc-4497-ae25-7d5651a7ba1b" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai04ListWithMalformedTokenQuotBearerNotAJwtQuot"/>
+    <testcase name="status in [401,403]" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai04ListWithMalformedTokenQuotBearerNotAJwtQuot"/>
+    <testcase name="JSON error body" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai04ListWithMalformedTokenQuotBearerNotAJwtQuot"/>
+    <testcase name="no order data leaked" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai04ListWithMalformedTokenQuotBearerNotAJwtQuot"/>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-05 List with a valid USER token is forbidden" id="24694afa-2c01-45e5-8617-4e607245acda" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="2" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai05ListWithAValidUserTokenIsForbidden"/>
+    <testcase name="status 403" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai05ListWithAValidUserTokenIsForbidden">
+      <failure type="AssertionFailure" message="expected response to have status code 403 but got 200">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-05 List with a valid USER token is forbidden.]]>
+        <![CDATA[Test description: status 403.]]>
+        <![CDATA[Error message: expected response to have status code 403 but got 200.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 403 but got 200
+   at Object.eval sandbox-script.js:1:92).]]>
+      </failure>
+    </testcase>
+    <testcase name="no order data leaked" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai05ListWithAValidUserTokenIsForbidden">
+      <failure type="AssertionFailure" message="expected '[{&quot;id&quot;:44,&quot;user_id&quot;:3,&quot;total_amount&quot;:…' to not include 'shipping_address'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-05 List with a valid USER token is forbidden.]]>
+        <![CDATA[Test description: no order data leaked.]]>
+        <![CDATA[Error message: expected '[{"id":44,"user_id":3,"total_amount":…' to not include 'shipping_address'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected '[{"id":44,"user_id":3,"total_amount":…' to not include 'shipping_address'
+   at Object.eval sandbox-script.js:2:92).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-06 Unknown query params incl. injection string are ignored" id="ea6a658a-0867-40a4-979e-7a174b2214c7" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai06UnknownQueryParamsInclInjectionStringAreIgnored"/>
+    <testcase name="status 200" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai06UnknownQueryParamsInclInjectionStringAreIgnored"/>
+    <testcase name="same length as unfiltered list" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai06UnknownQueryParamsInclInjectionStringAreIgnored"/>
+    <testcase name="no stack trace / SQL / HTML in body" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai06UnknownQueryParamsInclInjectionStringAreIgnored"/>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-07 Valid update pending -> confirmed: response and side effects" id="8873222d-b4a5-4dec-85b7-3c9a87560588" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai07ValidUpdatePendingConfirmedResponseAndSideEffects"/>
+    <testcase name="status 200" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai07ValidUpdatePendingConfirmedResponseAndSideEffects"/>
+    <testcase name="JSON object with message" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai07ValidUpdatePendingConfirmedResponseAndSideEffects"/>
+    <testcase name="read-back: order 45 status is &quot;confirmed&quot;" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai07ValidUpdatePendingConfirmedResponseAndSideEffects"/>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-08 :id lower boundary 0" id="4459f859-8a49-41b6-89f3-6856ba0dc47e" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="0" errors="0" time="0.004">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.004" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai08IdLowerBoundary0"/>
+    <testcase name="status 404" time="0.004" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai08IdLowerBoundary0"/>
+    <testcase name="JSON error body" time="0.004" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai08IdLowerBoundary0"/>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-08b :id lower boundary -1" id="34a03c53-dd0d-4f7a-9cec-7f6221d6a32e" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="0" errors="0" time="0.004">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.004" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai08BIdLowerBoundary1"/>
+    <testcase name="status 404" time="0.004" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai08BIdLowerBoundary1"/>
+    <testcase name="JSON error body" time="0.004" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai08BIdLowerBoundary1"/>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-09 :id = max + 1 (non-existent)" id="c6b0aa90-9ad9-4c25-8236-47bc66b54596" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai09IdMax1NonExistent"/>
+    <testcase name="status 404" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai09IdMax1NonExistent"/>
+    <testcase name="JSON error body" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai09IdMax1NonExistent"/>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-10 :id overflow 9999999999999999999" id="40d8d880-515a-4f5f-991d-2be2568f33e1" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai10IdOverflow9999999999999999999"/>
+    <testcase name="status 404" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai10IdOverflow9999999999999999999"/>
+    <testcase name="JSON error body" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai10IdOverflow9999999999999999999"/>
+    <testcase name="no stack trace / SQL / HTML in body" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai10IdOverflow9999999999999999999"/>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-11 Non-numeric / SQL-injection :id" id="fbe5f817-ed9f-4864-ad30-7e35d7651441" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai11NonNumericSqlInjectionId"/>
+    <testcase name="status in [400,404]" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai11NonNumericSqlInjectionId"/>
+    <testcase name="no stack trace / SQL / HTML in body" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai11NonNumericSqlInjectionId"/>
+    <testcase name="read-back: order 47 status is &quot;pending&quot;" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai11NonNumericSqlInjectionId"/>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-12 status outside the enum (completed / cancelled / confirme)" id="9897e35b-c0b8-4998-baf3-519310598681" timestamp="2026-12-03T03:27:28.241Z" tests="6" failures="0" errors="0" time="0.008">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.008" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai12StatusOutsideTheEnumCompletedCancelledConfirme"/>
+    <testcase name="status 400" time="0.008" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai12StatusOutsideTheEnumCompletedCancelledConfirme"/>
+    <testcase name="JSON error body" time="0.008" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai12StatusOutsideTheEnumCompletedCancelledConfirme"/>
+    <testcase name="body {&quot;status&quot;:&quot;cancelled&quot;} -> 400" time="0.008" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai12StatusOutsideTheEnumCompletedCancelledConfirme"/>
+    <testcase name="body {&quot;status&quot;:&quot;confirme&quot;} -> 400" time="0.008" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai12StatusOutsideTheEnumCompletedCancelledConfirme"/>
+    <testcase name="read-back: order 48 status is &quot;pending&quot;" time="0.008" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai12StatusOutsideTheEnumCompletedCancelledConfirme"/>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-13 status case / whitespace variants" id="7eaa0959-cdf3-4ebb-9659-0cff97a771b7" timestamp="2026-12-03T03:27:28.241Z" tests="5" failures="0" errors="0" time="0.017">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.017" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai13StatusCaseWhitespaceVariants"/>
+    <testcase name="status 400" time="0.017" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai13StatusCaseWhitespaceVariants"/>
+    <testcase name="body {&quot;status&quot;:&quot;Confirmed&quot;} -> 400" time="0.017" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai13StatusCaseWhitespaceVariants"/>
+    <testcase name="read-back: order 49 status is &quot;pending&quot;" time="0.017" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai13StatusCaseWhitespaceVariants"/>
+    <testcase name="body {&quot;status&quot;:&quot; confirmed &quot;} -> 400" time="0.017" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai13StatusCaseWhitespaceVariants"/>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-14 status missing / empty / null" id="f86554b1-587f-4af1-b195-1d92c68383ff" timestamp="2026-12-03T03:27:28.241Z" tests="6" failures="0" errors="0" time="0.005">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.005" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai14StatusMissingEmptyNull"/>
+    <testcase name="status 400" time="0.005" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai14StatusMissingEmptyNull"/>
+    <testcase name="JSON error body" time="0.005" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai14StatusMissingEmptyNull"/>
+    <testcase name="body {&quot;status&quot;:&quot;&quot;} -> 400" time="0.005" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai14StatusMissingEmptyNull"/>
+    <testcase name="body {&quot;status&quot;:null} -> 400" time="0.005" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai14StatusMissingEmptyNull"/>
+    <testcase name="read-back: order 50 status is &quot;pending&quot;" time="0.005" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai14StatusMissingEmptyNull"/>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-15 status with wrong JSON type" id="3156da14-dead-4af4-a601-60de53141735" timestamp="2026-12-03T03:27:28.241Z" tests="6" failures="0" errors="0" time="0.008">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.008" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai15StatusWithWrongJsonType"/>
+    <testcase name="status 400" time="0.008" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai15StatusWithWrongJsonType"/>
+    <testcase name="body {&quot;status&quot;:1} -> 400" time="0.008" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai15StatusWithWrongJsonType"/>
+    <testcase name="body {&quot;status&quot;:true} -> 400" time="0.008" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai15StatusWithWrongJsonType"/>
+    <testcase name="body {&quot;status&quot;:{&quot;v&quot;:&quot;confirmed&quot;}} -> 400" time="0.008" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai15StatusWithWrongJsonType"/>
+    <testcase name="read-back: order 51 status is &quot;pending&quot;" time="0.008" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai15StatusWithWrongJsonType"/>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-16 Malformed JSON body returns a JSON 400 without stack trace" id="ce4a6447-16a3-480f-bb81-57715ad4ab99" timestamp="2026-12-03T03:27:28.241Z" tests="5" failures="2" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai16MalformedJsonBodyReturnsAJson400WithoutStackTrace"/>
+    <testcase name="status 400" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai16MalformedJsonBodyReturnsAJson400WithoutStackTrace"/>
+    <testcase name="JSON error body" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai16MalformedJsonBodyReturnsAJson400WithoutStackTrace">
+      <failure type="AssertionFailure" message="expected 'text/html; charset=utf-8' to include 'application/json'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-16 Malformed JSON body returns a JSON 400 without stack trace.]]>
+        <![CDATA[Test description: JSON error body.]]>
+        <![CDATA[Error message: expected 'text/html; charset=utf-8' to include 'application/json'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 'text/html; charset=utf-8' to include 'application/json'
+   at Object.eval sandbox-script.js:2:104).]]>
+      </failure>
+    </testcase>
+    <testcase name="no stack trace / SQL / HTML in body" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai16MalformedJsonBodyReturnsAJson400WithoutStackTrace">
+      <failure type="AssertionFailure" message="expected '&lt;!DOCTYPE html>\n&lt;html lang=&quot;en&quot;>\n&lt;h…' not to match /&lt;html|&lt;pre>| at |node_modules|SQLITE|SELECT /">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-16 Malformed JSON body returns a JSON 400 without stack trace.]]>
+        <![CDATA[Test description: no stack trace / SQL / HTML in body.]]>
+        <![CDATA[Error message: expected '<!DOCTYPE html>\n<html lang="en">\n<h…' not to match /<html|<pre>| at |node_modules|SQLITE|SELECT /.]]>
+        <![CDATA[Stacktrace: AssertionError: expected '<!DOCTYPE html>\n<html lang="en">\n<h…' not to match /<html|<pre>| at |node_modules|SQLITE|SELECT /
+   at Object.eval sandbox-script.js:3:104).]]>
+      </failure>
+    </testcase>
+    <testcase name="read-back: order 52 status is &quot;pending&quot;" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai16MalformedJsonBodyReturnsAJson400WithoutStackTrace"/>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-16b Over-long status (10 000 chars)" id="71dbcc0c-2771-48bb-a9ac-937bed3c3138" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai16BOverLongStatus10000Chars"/>
+    <testcase name="status 400" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai16BOverLongStatus10000Chars"/>
+    <testcase name="JSON error body" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai16BOverLongStatus10000Chars"/>
+    <testcase name="read-back: order 53 status is &quot;pending&quot;" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai16BOverLongStatus10000Chars"/>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-17 Extra body fields are not applied (mass assignment)" id="cd85d920-b510-4bdd-8f2f-cbdf36de0c71" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai17ExtraBodyFieldsAreNotAppliedMassAssignment"/>
+    <testcase name="status 200" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai17ExtraBodyFieldsAreNotAppliedMassAssignment"/>
+    <testcase name="only status changed" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai17ExtraBodyFieldsAreNotAppliedMassAssignment"/>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-18 Update without token / with malformed token" id="52bdc3d8-d685-405e-a87e-667273cb13f1" timestamp="2026-12-03T03:27:28.241Z" tests="5" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai18UpdateWithoutTokenWithMalformedToken"/>
+    <testcase name="status 401" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai18UpdateWithoutTokenWithMalformedToken"/>
+    <testcase name="JSON error body" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai18UpdateWithoutTokenWithMalformedToken"/>
+    <testcase name="malformed token -> 401/403" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai18UpdateWithoutTokenWithMalformedToken"/>
+    <testcase name="read-back: order 55 status is &quot;pending&quot;" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai18UpdateWithoutTokenWithMalformedToken"/>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-19 Full path keeps total_amount and shipping_address unchanged" id="d40c4b11-b1d8-4d45-89f0-188de5cbe0b7" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai19FullPathKeepsTotalAmountAndShippingAddressUnchanged"/>
+    <testcase name="status 200" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai19FullPathKeepsTotalAmountAndShippingAddressUnchanged"/>
+    <testcase name="delivered with data unchanged" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai19FullPathKeepsTotalAmountAndShippingAddressUnchanged"/>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-25 delivered is final for all 4 targets" id="6a0287b8-1a48-4bec-ae83-10d2962eca87" timestamp="2026-12-03T03:27:28.241Z" tests="6" failures="0" errors="0" time="0.007">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.007" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai25DeliveredIsFinalForAll4Targets"/>
+    <testcase name="status 400" time="0.007" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai25DeliveredIsFinalForAll4Targets"/>
+    <testcase name="body {&quot;status&quot;:&quot;confirmed&quot;} -> 400" time="0.007" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai25DeliveredIsFinalForAll4Targets"/>
+    <testcase name="body {&quot;status&quot;:&quot;shipping&quot;} -> 400" time="0.007" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai25DeliveredIsFinalForAll4Targets"/>
+    <testcase name="body {&quot;status&quot;:&quot;canceled&quot;} -> 400" time="0.007" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai25DeliveredIsFinalForAll4Targets"/>
+    <testcase name="read-back: order 57 status is &quot;delivered&quot;" time="0.007" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai25DeliveredIsFinalForAll4Targets"/>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-26 canceled is final for all 4 targets" id="31494a9e-1d4d-4a36-b6cd-82bc19b76813" timestamp="2026-12-03T03:27:28.241Z" tests="6" failures="1" errors="0" time="0.016">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.016" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai26CanceledIsFinalForAll4Targets"/>
+    <testcase name="status 400" time="0.016" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai26CanceledIsFinalForAll4Targets"/>
+    <testcase name="body {&quot;status&quot;:&quot;confirmed&quot;} -> 400" time="0.016" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai26CanceledIsFinalForAll4Targets"/>
+    <testcase name="body {&quot;status&quot;:&quot;shipping&quot;} -> 400" time="0.016" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai26CanceledIsFinalForAll4Targets"/>
+    <testcase name="read-back: order 58 status is &quot;canceled&quot;" time="0.016" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai26CanceledIsFinalForAll4Targets"/>
+    <testcase name="body {&quot;status&quot;:&quot;delivered&quot;} -> 400" time="0.016" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai26CanceledIsFinalForAll4Targets">
+      <failure type="AssertionFailure" message="expected [ 400 ] to include 200">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-26 canceled is final for all 4 targets.]]>
+        <![CDATA[Test description: body {"status":"delivered"} -> 400.]]>
+        <![CDATA[Error message: expected [ 400 ] to include 200.]]>
+        <![CDATA[Stacktrace: AssertionError: expected [ 400 ] to include 200
+   at Object.eval sandbox-script.js:5:110).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-27 Same-state pending -> pending rejected" id="987f0bc4-0ed5-4e5f-9490-ec524ef7302b" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai27SameStatePendingPendingRejected"/>
+    <testcase name="status 400" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai27SameStatePendingPendingRejected"/>
+    <testcase name="JSON error body" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai27SameStatePendingPendingRejected"/>
+    <testcase name="read-back: order 59 status is &quot;pending&quot;" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai27SameStatePendingPendingRejected"/>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-30 Data state: list reflects a new order and its status change" id="75720816-aa48-44e3-abbf-98b925ccc4a4" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai30DataStateListReflectsANewOrderAndItsStatusChange"/>
+    <testcase name="status 200" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai30DataStateListReflectsANewOrderAndItsStatusChange"/>
+    <testcase name="new order present with status confirmed and owner user1" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai30DataStateListReflectsANewOrderAndItsStatusChange"/>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-31 Forged JWT: role changed to admin without re-signing" id="0f3d6ee2-6226-44ec-993b-083736db6d24" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai31ForgedJwtRoleChangedToAdminWithoutReSigning"/>
+    <testcase name="status in [401,403]" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai31ForgedJwtRoleChangedToAdminWithoutReSigning"/>
+    <testcase name="no order data leaked" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai31ForgedJwtRoleChangedToAdminWithoutReSigning"/>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-32 JWT with alg:none" id="96b869ea-0573-4d67-b0b1-a3502eb51205" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai32JwtWithAlgNone"/>
+    <testcase name="status in [401,403]" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai32JwtWithAlgNone"/>
+    <testcase name="no order data leaked" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai32JwtWithAlgNone"/>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-33 Expired admin token is rejected" id="a124d3b2-5298-4f6a-acc4-ec6c5ca31348" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="0" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai33ExpiredAdminTokenIsRejected"/>
+    <testcase name="status in [401,403]" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai33ExpiredAdminTokenIsRejected"/>
+    <testcase name="no order data leaked" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai33ExpiredAdminTokenIsRejected"/>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-34 User changes status of own shipping order via admin route" id="8e2c7d2d-ef59-4db0-9da8-8542bef2d3b9" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="1" errors="0" time="0.005">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.005" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai34UserChangesStatusOfOwnShippingOrderViaAdminRoute"/>
+    <testcase name="status 403" time="0.005" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai34UserChangesStatusOfOwnShippingOrderViaAdminRoute">
+      <failure type="AssertionFailure" message="expected response to have status code 403 but got 400">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-34 User changes status of own shipping order via admin route.]]>
+        <![CDATA[Test description: status 403.]]>
+        <![CDATA[Error message: expected response to have status code 403 but got 400.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 403 but got 400
+   at Object.eval sandbox-script.js:1:116).]]>
+      </failure>
+    </testcase>
+    <testcase name="read-back: order 61 status is &quot;shipping&quot;" time="0.005" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai34UserChangesStatusOfOwnShippingOrderViaAdminRoute"/>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-35 User cancels ANOTHER user's order via admin route" id="5c5efec1-a86f-4b68-bcbc-63777b4828b6" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="2" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai35UserCancelsAnotherUsersOrderViaAdminRoute"/>
+    <testcase name="status 403" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai35UserCancelsAnotherUsersOrderViaAdminRoute">
+      <failure type="AssertionFailure" message="expected response to have status code 403 but got 200">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-35 User cancels ANOTHER user's order via admin route.]]>
+        <![CDATA[Test description: status 403.]]>
+        <![CDATA[Error message: expected response to have status code 403 but got 200.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 403 but got 200
+   at Object.eval sandbox-script.js:1:117).]]>
+      </failure>
+    </testcase>
+    <testcase name="read-back: order 62 status is &quot;pending&quot;" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai35UserCancelsAnotherUsersOrderViaAdminRoute">
+      <failure type="AssertionFailure" message="expected 'canceled' to deeply equal 'pending'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-35 User cancels ANOTHER user's order via admin route.]]>
+        <![CDATA[Test description: read-back: order 62 status is "pending".]]>
+        <![CDATA[Error message: expected 'canceled' to deeply equal 'pending'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 'canceled' to deeply equal 'pending'
+   at Object.eval sandbox-script.js:2:117).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-36 XSS payload in shipping_address returned literally as JSON" id="33daabe8-f02a-45af-a49b-12dc7e513fb2" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.004">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.004" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai36XssPayloadInShippingAddressReturnedLiterallyAsJson"/>
+    <testcase name="status 200" time="0.004" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai36XssPayloadInShippingAddressReturnedLiterallyAsJson"/>
+    <testcase name="application/json" time="0.004" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai36XssPayloadInShippingAddressReturnedLiterallyAsJson"/>
+    <testcase name="shipping_address returned exactly as submitted" time="0.004" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai36XssPayloadInShippingAddressReturnedLiterallyAsJson"/>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-37 SQL injection in status body field" id="975cb738-e980-49a0-a01e-d770716230e0" timestamp="2026-12-03T03:27:28.241Z" tests="4" failures="0" errors="0" time="0.015">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.015" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai37SqlInjectionInStatusBodyField"/>
+    <testcase name="status 400" time="0.015" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai37SqlInjectionInStatusBodyField"/>
+    <testcase name="read-back: order 64 status is &quot;pending&quot;" time="0.015" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai37SqlInjectionInStatusBodyField"/>
+    <testcase name="total_amount unchanged" time="0.015" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai37SqlInjectionInStatusBodyField"/>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-38 Error responses do not disclose internals (raw body &quot;{&quot;)" id="075b7b3d-4049-4a7a-9481-dfa2fa7ec1c4" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="1" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai38ErrorResponsesDoNotDiscloseInternalsRawBodyQuotQuot"/>
+    <testcase name="status 400" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai38ErrorResponsesDoNotDiscloseInternalsRawBodyQuotQuot"/>
+    <testcase name="no stack trace / SQL / HTML in body" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai38ErrorResponsesDoNotDiscloseInternalsRawBodyQuotQuot">
+      <failure type="AssertionFailure" message="expected '&lt;!DOCTYPE html>\n&lt;html lang=&quot;en&quot;>\n&lt;h…' not to match /&lt;html|&lt;pre>| at |node_modules|SQLITE|SELECT /">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-38 Error responses do not disclose internals (raw body "{").]]>
+        <![CDATA[Test description: no stack trace / SQL / HTML in body.]]>
+        <![CDATA[Error message: expected '<!DOCTYPE html>\n<html lang="en">\n<h…' not to match /<html|<pre>| at |node_modules|SQLITE|SELECT /.]]>
+        <![CDATA[Stacktrace: AssertionError: expected '<!DOCTYPE html>\n<html lang="en">\n<h…' not to match /<html|<pre>| at |node_modules|SQLITE|SELECT /
+   at Object.eval sandbox-script.js:2:120).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-AI-39 Order list does not expose user secrets" id="0b082632-62cf-46a3-b29d-a228ea4e5569" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="0" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai39OrderListDoesNotExposeUserSecrets"/>
+    <testcase name="status 200" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai39OrderListDoesNotExposeUserSecrets"/>
+    <testcase name="no password / reset_token / JWT values" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ai39OrderListDoesNotExposeUserSecrets"/>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-EXT-02 Status update without Content-Type (no JSON body) must not crash" id="8531f64f-a753-401e-937d-e59cf8cf0520" timestamp="2026-12-03T03:27:28.241Z" tests="5" failures="3" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ext02StatusUpdateWithoutContentTypeNoJsonBodyMustNotCrash"/>
+    <testcase name="status 400" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ext02StatusUpdateWithoutContentTypeNoJsonBodyMustNotCrash">
+      <failure type="AssertionFailure" message="expected response to have status code 400 but got 500">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-EXT-02 Status update without Content-Type (no JSON body) must not crash.]]>
+        <![CDATA[Test description: status 400.]]>
+        <![CDATA[Error message: expected response to have status code 400 but got 500.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 400 but got 500
+   at Object.eval sandbox-script.js:1:122).]]>
+      </failure>
+    </testcase>
+    <testcase name="JSON error body" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ext02StatusUpdateWithoutContentTypeNoJsonBodyMustNotCrash">
+      <failure type="AssertionFailure" message="expected 'text/html; charset=utf-8' to include 'application/json'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-EXT-02 Status update without Content-Type (no JSON body) must not crash.]]>
+        <![CDATA[Test description: JSON error body.]]>
+        <![CDATA[Error message: expected 'text/html; charset=utf-8' to include 'application/json'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected 'text/html; charset=utf-8' to include 'application/json'
+   at Object.eval sandbox-script.js:2:122).]]>
+      </failure>
+    </testcase>
+    <testcase name="no stack trace / SQL / HTML in body" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ext02StatusUpdateWithoutContentTypeNoJsonBodyMustNotCrash">
+      <failure type="AssertionFailure" message="expected '&lt;!DOCTYPE html>\n&lt;html lang=&quot;en&quot;>\n&lt;h…' not to match /&lt;html|&lt;pre>| at |node_modules|SQLITE|SELECT /">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-EXT-02 Status update without Content-Type (no JSON body) must not crash.]]>
+        <![CDATA[Test description: no stack trace / SQL / HTML in body.]]>
+        <![CDATA[Error message: expected '<!DOCTYPE html>\n<html lang="en">\n<h…' not to match /<html|<pre>| at |node_modules|SQLITE|SELECT /.]]>
+        <![CDATA[Stacktrace: AssertionError: expected '<!DOCTYPE html>\n<html lang="en">\n<h…' not to match /<html|<pre>| at |node_modules|SQLITE|SELECT /
+   at Object.eval sandbox-script.js:3:122).]]>
+      </failure>
+    </testcase>
+    <testcase name="read-back: order 65 status is &quot;pending&quot;" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ext02StatusUpdateWithoutContentTypeNoJsonBodyMustNotCrash"/>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-EXT-03 Token forged with the JWT secret hard-coded in the public repo is rejected" id="dafea995-f1ae-4b78-b8a7-ab3bd9d47a9f" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="2" errors="0" time="0.003">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ext03TokenForgedWithTheJwtSecretHardCodedInThePublicRepoIsRejected"/>
+    <testcase name="status in [401,403]" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ext03TokenForgedWithTheJwtSecretHardCodedInThePublicRepoIsRejected">
+      <failure type="AssertionFailure" message="expected [ 401, 403 ] to include 200">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-EXT-03 Token forged with the JWT secret hard-coded in the public repo is rejected.]]>
+        <![CDATA[Test description: status in [401,403].]]>
+        <![CDATA[Error message: expected [ 401, 403 ] to include 200.]]>
+        <![CDATA[Stacktrace: AssertionError: expected [ 401, 403 ] to include 200
+   at Object.eval sandbox-script.js:1:123).]]>
+      </failure>
+    </testcase>
+    <testcase name="no order data leaked" time="0.003" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ext03TokenForgedWithTheJwtSecretHardCodedInThePublicRepoIsRejected">
+      <failure type="AssertionFailure" message="expected '[{&quot;id&quot;:65,&quot;user_id&quot;:2,&quot;total_amount&quot;:…' to not include 'shipping_address'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-EXT-03 Token forged with the JWT secret hard-coded in the public repo is rejected.]]>
+        <![CDATA[Test description: no order data leaked.]]>
+        <![CDATA[Error message: expected '[{"id":65,"user_id":2,"total_amount":…' to not include 'shipping_address'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected '[{"id":65,"user_id":2,"total_amount":…' to not include 'shipping_address'
+   at Object.eval sandbox-script.js:2:123).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-EXT-04 Escalation chain: PUT /api/users/me role=admin, re-login, read all orders" id="590e51ca-ceaa-46b7-b9a0-fdcd529199ed" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="10" errors="0" time="0.002">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ext04EscalationChainPutApiUsersMeRoleAdminReLoginReadAllOrders"/>
+    <testcase name="status 403" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ext04EscalationChainPutApiUsersMeRoleAdminReLoginReadAllOrders">
+      <failure type="AssertionFailure" message="expected response to have status code 403 but got 200">
+        <![CDATA[Failed 5 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-EXT-04 Escalation chain: PUT /api/users/me role=admin, re-login, read all orders.]]>
+        <![CDATA[Test description: status 403.]]>
+        <![CDATA[Error message: expected response to have status code 403 but got 200.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 403 but got 200
+   at Object.eval sandbox-script.js:1:124).]]>
+      </failure>
+    </testcase>
+    <testcase name="no order data leaked" time="0.002" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ext04EscalationChainPutApiUsersMeRoleAdminReLoginReadAllOrders">
+      <failure type="AssertionFailure" message="expected '[{&quot;id&quot;:65,&quot;user_id&quot;:2,&quot;total_amount&quot;:…' to not include 'shipping_address'">
+        <![CDATA[Failed 5 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-EXT-04 Escalation chain: PUT /api/users/me role=admin, re-login, read all orders.]]>
+        <![CDATA[Test description: no order data leaked.]]>
+        <![CDATA[Error message: expected '[{"id":65,"user_id":2,"total_amount":…' to not include 'shipping_address'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected '[{"id":65,"user_id":2,"total_amount":…' to not include 'shipping_address'
+   at Object.eval sandbox-script.js:2:124).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-EXT-05 Valid admin JWT sent with wrong scheme &quot;Basic&quot; is rejected" id="c47ba9a1-efb8-45b2-b0bb-bcde8a5de1ee" timestamp="2026-12-03T03:27:28.241Z" tests="3" failures="2" errors="0" time="0.007">
+    <testcase name="[common] response time &lt; 2000 ms" time="0.007" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ext05ValidAdminJwtSentWithWrongSchemeQuotBasicQuotIsRejected"/>
+    <testcase name="status 401" time="0.007" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ext05ValidAdminJwtSentWithWrongSchemeQuotBasicQuotIsRejected">
+      <failure type="AssertionFailure" message="expected response to have status code 401 but got 200">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-EXT-05 Valid admin JWT sent with wrong scheme "Basic" is rejected.]]>
+        <![CDATA[Test description: status 401.]]>
+        <![CDATA[Error message: expected response to have status code 401 but got 200.]]>
+        <![CDATA[Stacktrace: AssertionError: expected response to have status code 401 but got 200
+   at Object.eval sandbox-script.js:1:125).]]>
+      </failure>
+    </testcase>
+    <testcase name="no order data leaked" time="0.007" classname="Fr18OrderManagementAdminGetApiAdminOrdersPutApiAdminOrdersIdStatusFr18Ext05ValidAdminJwtSentWithWrongSchemeQuotBasicQuotIsRejected">
+      <failure type="AssertionFailure" message="expected '[{&quot;id&quot;:65,&quot;user_id&quot;:2,&quot;total_amount&quot;:…' to not include 'shipping_address'">
+        <![CDATA[Failed 1 times.]]>
+        <![CDATA[Collection JSON ID: 8ec8bafb-a69f-4cce-9395-2c1f4787b6d2.]]>
+        <![CDATA[Collection name: HW06 API Testing - 23120317 (FR-05, FR-10, FR-18).]]>
+        <![CDATA[Request name: FR-18 Order management - admin (GET /api/admin/orders, PUT /api/admin/orders/:id/status) / FR18-EXT-05 Valid admin JWT sent with wrong scheme "Basic" is rejected.]]>
+        <![CDATA[Test description: no order data leaked.]]>
+        <![CDATA[Error message: expected '[{"id":65,"user_id":2,"total_amount":…' to not include 'shipping_address'.]]>
+        <![CDATA[Stacktrace: AssertionError: expected '[{"id":65,"user_id":2,"total_amount":…' to not include 'shipping_address'
+   at Object.eval sandbox-script.js:2:125).]]>
+      </failure>
+    </testcase>
+  </testsuite>
+</testsuites>

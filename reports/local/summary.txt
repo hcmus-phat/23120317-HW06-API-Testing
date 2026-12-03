@@ -1,0 +1,42 @@
+API   executed passed failed
+FR05        38     24     14
+FR10        44     35      9
+FR18        38     28     10
+TOTAL 120 87 33
+
+FAILED TEST CASES:
+FR05-AI-15   [200] LIKE wildcard "%" is treated literally :: no product name contains "%" -> body must be []
+FR05-AI-25   [200] Non-admin create attempt must not change the public list :: user POST /api/products is rejected with 403; QA05_HACK does not appear in search
+FR05-AI-27   [200] SQL injection: tautology ' OR '1'='1 :: injection did NOT return the whole catalogue / extra rows
+FR05-AI-28   [200] SQL injection: comment truncation %' -- :: injection did NOT return the whole catalogue / extra rows
+FR05-AI-29   [200] SQL injection: UNION SELECT exfiltrates users table :: injection did NOT return the whole catalogue / extra rows; no user data (emails / passwords / roles) in response
+FR05-AI-30   [200] SQL injection: boolean-blind oracle (AND 1=1 vs AND 1=2) :: TRUE and FALSE payloads give identical results (no boolean oracle); TRUE payload returns [] (treated as literal text)
+FR05-AI-31   [200] SQL injection: stacked DROP TABLE does not modify data :: injection did NOT return the whole catalogue / extra rows
+FR05-AI-32   [500] Single quote must not cause 500 / leak internals :: status 200; Content-Type is application/json; body is a JSON array; no SQL / stack-trace text in body
+FR05-EXT-01  [500] Reflected XSS through the HTML DB-error page :: no 5xx for any search input; Content-Type is never text/html; payload <img ... onerror> is not reflected
+FR05-EXT-02  [200] Blind SQLi extracts admin password character by character :: response must not depend on secret data (A vs B guesses equal)
+FR05-EXT-03  [200] Search results are a subset of the full list (no injected / foreign ro :: every returned item exists in the unfiltered catalogue
+FR05-EXT-04  [200] Vietnamese case-insensitivity consistent with ASCII (BÀN PHÍM) :: upper-case Vietnamese keyword finds "Bàn phím cơ Keychron Q1" like "IPHONE" finds "iPhone"
+FR05-EXT-05  [200] List item equals product detail for the same id (cross-endpoint schema :: detail of id 2 deep-equals its list item (price stays a number)
+FR05-EXT-06  [200] Response does not disclose server technology (X-Powered-By) :: no X-Powered-By header
+FR10-AI-03   [200] Owner cannot cancel a shipping order :: status 400; read-back: order 3 status is "shipping"
+FR10-AI-13   [200] Token of a deleted user can no longer cancel :: status in [401,403]; read-back: order 12 status is "pending"
+FR10-AI-20   [200] User token cannot drive the state machine via admin endpoint :: status 403; read-back: order 16 status is "pending"
+FR10-AI-31   [200] Final state canceled: canceled -> delivered rejected :: status 400; read-back: order 28 status is "canceled"
+FR10-AI-35   [200] Path: ship -> user cancel refused -> delivery still works :: status 400
+FR10-EXT-01  [200] Role escalation chain: user sets role=admin via profile, then confirms :: status 403; read-back: order 38 status is "pending"
+FR10-EXT-02  [200] 2-switch path: user cancels while shipping, admin then marks it delive :: sequence must be (400 user cancel, 200 deliver) - never (200 cancel, 200 deliver)
+FR10-EXT-03  [200] Non-canonical id alias "0<id>" must not address order <id> :: status in [400,404]; read-back: order 40 status is "pending"
+FR10-EXT-05  [200] Session token must expire (JWT has exp claim) :: JWT payload contains exp (token lifetime limited)
+FR18-AI-05   [200] List with a valid USER token is forbidden :: status 403; no order data leaked
+FR18-AI-16   [200] Malformed JSON body returns a JSON 400 without stack trace :: JSON error body; no stack trace / SQL / HTML in body
+FR18-AI-26   [200] canceled is final for all 4 targets :: body {"status":"delivered"} -> 400
+FR18-AI-34   [200] User changes status of own shipping order via admin route :: status 403
+FR18-AI-35   [200] User cancels ANOTHER user's order via admin route :: status 403; read-back: order 62 status is "pending"
+FR18-AI-38   [400] Error responses do not disclose internals (raw body "{") :: no stack trace / SQL / HTML in body
+FR18-EXT-02  [200] Status update without Content-Type (no JSON body) must not crash :: status 400; JSON error body; no stack trace / SQL / HTML in body
+FR18-EXT-03  [200] Token forged with the JWT secret hard-coded in the public repo is reje :: status in [401,403]; no order data leaked
+FR18-EXT-04  [200] Escalation chain: PUT /api/users/me role=admin, re-login, read all ord :: status 403; no order data leaked
+FR18-EXT-05  [200] Valid admin JWT sent with wrong scheme "Basic" is rejected :: status 401; no order data leaked
+
+requests {'total': 335, 'pending': 0, 'failed': 0} assertions {'total': 457, 'pending': 0, 'failed': 55}
