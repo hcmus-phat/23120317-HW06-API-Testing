@@ -137,7 +137,7 @@ def main(newman_json):
         ws0.append([api, TITLES[api]] + vals)
     ws0.append(["TOTAL", "3 APIs"] + tot)
     for c in range(1, 11): ws0.cell(ws0.max_row, c).font = Font(bold=True)
-    ws0.append([]); ws0.append(["Bugs found", len(BUGS), "(15 GitHub issues filed; observations not filed: %d)" % len(OBS)])
+    ws0.append([]); ws0.append(["Bugs found", len(BUGS), "(%d GitHub issues; observations not filed: %d)" % (len(BUGS), len(OBS))])
     ws0.append(["Newman requests", stats["requests"]["total"], "assertions", stats["assertions"]["total"], "failed assertions", stats["assertions"]["failed"]])
     ws0.column_dimensions["B"].width = 70
     for col in "ACDEFGHIJ": ws0.column_dimensions[col].width = 12
