@@ -7,11 +7,11 @@ APIs (one per pool): **FR-05** product listing & search (Pool A), **FR-10** orde
 
 | No. | Criteria | Grade | Self-assessed |
 |---|---|---|---|
-| 1 | API 1 — FR-05 full pipeline (generate + audit + extend + execute + bugs) | 30 | 28 |
-| 2 | API 2 — FR-10 full pipeline | 30 | 28 |
-| 3 | API 3 — FR-18 full pipeline | 30 | 28 |
+| 1 | API 1 — FR-05 full pipeline (generate + audit + extend + execute + bugs) | 30 | 30 |
+| 2 | API 2 — FR-10 full pipeline | 30 | 30 |
+| 3 | API 3 — FR-18 full pipeline | 30 | 30 |
 | 4 | Agent Skills (AI-driven test generator) | 10 | 7 |
-| | **Total** | **100** | **91** |
+| | **Total** | **100** | **97** |
 
 ## Test summary report
 
