@@ -22,10 +22,23 @@ Actions page: https://github.com/hcmus-phat/23120317-HW06-API-Testing/actions
 
 | Run | Commit | Change | Result | Link |
 |---|---|---|---|---|
-| A — all passing | `<sha-A>` | CI enabled with the full known-bug list | ✅ 0 failed assertions | `<run URL A>` |
-| B — one failing | `<sha-B>` | removed `FR10-AI-31 BUG-FR10-02` from `ci/known_bugs.txt` (pretend the canceled→delivered bug was fixed) | ❌ exactly 1 test case fails: FR10-AI-31 (`status 400` / read-back `canceled`) | `<run URL B>` |
-| C — restored | `<sha-C>` | line restored | ✅ | `<run URL C>` |
+| **A — all passing** | [`56f07aa`](https://github.com/hcmus-phat/23120317-HW06-API-Testing/commit/56f07aa) | first push: CI with the full known-bug list | ✅ success — regression run 249 requests / **344 assertions / 0 failed**; data-driven 10 iterations / 48 assertions / 0 failed | https://github.com/hcmus-phat/23120317-HW06-API-Testing/actions/runs/47028970242 |
+| **B — one test case failing** | [`9220a87`](https://github.com/hcmus-phat/23120317-HW06-API-Testing/commit/9220a87) | removed `FR10-AI-31 BUG-FR10-02` from `ci/known_bugs.txt` (pretend the canceled→delivered bug was fixed) | ❌ failure — **exactly 1 test case fails: FR10-AI-31** (2 assertions: `status 400`, `read-back … is "canceled"`), 348 assertions total; data-driven still 0 failed | https://github.com/hcmus-phat/23120317-HW06-API-Testing/actions/runs/47029060962 |
+| C — restored | [`a9d8b88`](https://github.com/hcmus-phat/23120317-HW06-API-Testing/commit/a9d8b88) | line restored (bug is still open, issue [#30](https://github.com/KTPM2026/HW06/issues/30)) | ✅ success | https://github.com/hcmus-phat/23120317-HW06-API-Testing/actions/runs/47029342312 |
 
-Screenshots: `evidence/ci/run_A_pass.png`, `evidence/ci/run_B_fail.png`.
+Run B proves the pipeline really detects a regression: the SUT still accepts `canceled → delivered`, so as soon as the case is no longer skipped the job turns red.
 
-> Placeholders `<sha-…>` / `<run URL …>` are filled in after the repository is pushed (see the final hand-off notes).
+### Screenshots
+
+Run A (summary page) and the Newman section of its log:
+
+![run A](../evidence/ci/run_A_pass.png)
+![run A newman](../evidence/ci/run_A_newman_summary.png)
+
+Run B (failed step) and the Newman section of its log:
+
+![run B](../evidence/ci/run_B_fail_log.png)
+![run B newman](../evidence/ci/run_B_newman_summary.png)
+
+Full raw logs: `evidence/ci/run_A_full.log`, `evidence/ci/run_B_full.log`. HTML/JUnit reports: artifact `newman-reports` of each run.
+(GitHub shows step logs only to signed-in users, hence the log excerpts are rendered from `gh run view --log`.)

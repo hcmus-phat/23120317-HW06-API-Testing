@@ -61,6 +61,6 @@ Newman test cases: {b['tcs']} - collection `postman/HW06_23120317.postman_collec
 Reported by Nguyễn Đức Phát - 23120317 (HW06, {b['id']})
 """
     (ROOT / f"docs/issues/{b['id']}.md").write_text(body, encoding="utf-8")
-L += ["## Observations (not filed)", ""] + [f"- **{o[0]}**: {o[1]}" for o in OBS]
+L += ["## GitHub Issues page", "", "All 16 issues: https://github.com/KTPM2026/HW06/issues?q=is%3Aissue+author%3Ahcmus-phat — page screenshots in `evidence/issues/<BUG>_issue.png`.", "", "![issue list](../evidence/issues/_issue_list.png)", "", "## Observations (not filed)", ""] + [f"- **{o[0]}**: {o[1]}" for o in OBS]
 (ROOT / "docs/Bug_Report.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 print("ok", len(BUGS))

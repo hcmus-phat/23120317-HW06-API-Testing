@@ -133,6 +133,8 @@ Covered: all 6 valid edges, all invalid cells of interest (skips, backward, self
 | BUG-FR18-04 | Low | `Basic <jwt>` accepted | EXT |
 | BUG-FR18-05 | High | Stored XSS in Web Admin orders page | EXT (manual) |
 
+**Filed on the group tracker as issues [#25–#40](https://github.com/KTPM2026/HW06/issues?q=is%3Aissue+author%3Ahcmus-phat)** (one per bug, group template, screenshot embedded; page captures in `evidence/issues/`).
+
 Several overlap with issues already filed by a team-mate for FR-06/FR-11/FR-17 (#1, #5, #9–#14, #18, #22); my issues reference them as "Related" and add the FR-05/10/18 reproduction.
 
 ## 8. Postman features used

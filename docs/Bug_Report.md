@@ -8,22 +8,22 @@ Group issue tracker: https://github.com/KTPM2026/HW06/issues (template `.github/
 
 | Bug | Severity | FR | SEC | Found by | Title | GitHub issue |
 |---|---|---|---|---|---|---|
-| BUG-FR05-01 | Critical | FR-05 | SEC-05, SEC-01 | AI + EXT | SQL injection in GET /api/products?search= exposes the users table (plaintext passwords) | (to file) |
-| BUG-FR05-02 | High | FR-05 | SEC-04, SEC-05 | AI + EXT | GET /api/products?search= returns 500 text/html with raw SQLite error and reflects the payload (reflected XSS) | (to file) |
-| BUG-FR05-03 | Low | FR-05 | - | AI | Search does not escape LIKE wildcards: search=% or _ returns every product | (to file) |
-| BUG-FR05-04 | Critical | FR-05 / FR-12 | SEC-02, SEC-03 | AI | POST /api/products has no authentication/role check: any user (even anonymous) adds products to the public catalogue | (to file) |
-| BUG-FR10-01 | High | FR-10 | - | AI | User can cancel an order that is already in 'shipping' (PUT /api/orders/:id/cancel) | (to file) |
-| BUG-FR10-02 | High | FR-10 / FR-18 | - | AI | Final state violated: admin can move a 'canceled' order to 'delivered' | (to file) |
-| BUG-FR10-03 | Medium | FR-10 / FR-19 | SEC-02 | AI | JWT of a deleted user is still accepted: deleted user can still cancel orders | (to file) |
-| BUG-FR10-04 | Critical | FR-10 / FR-18 | SEC-06, SEC-03 | EXT | Privilege escalation: PUT /api/users/me accepts role=admin, giving full control of every order | (to file) |
-| BUG-FR10-05 | Medium | FR-10 / FR-02 | SEC-02 | EXT | Login JWT has no expiry (no exp claim) - stolen tokens work forever | (to file) |
-| BUG-FR10-06 | Low | FR-10 | - | EXT | Order id is not validated: '0<id>' (leading zero) addresses order <id> | (to file) |
-| BUG-FR18-01 | Critical | FR-18 / FR-12 | SEC-03 | AI | Admin order APIs check only that a token exists, not role=admin: any user lists all orders and changes any order's status | (to file) |
-| BUG-FR18-02 | Medium | FR-18 | SEC-05 (info disclosure) | AI + EXT | PUT /api/admin/orders/:id/status: missing/malformed JSON body gives HTML error with stack trace and absolute server paths (500 TypeError) | (to file) |
-| BUG-FR18-03 | Critical | FR-18 / FR-12 | SEC-02, SEC-03 | EXT | JWT signing secret is hard-coded in the public repository: anyone can forge an admin token | (to file) |
-| BUG-FR18-04 | Low | FR-18 | SEC-02 | EXT | Authorization scheme is not checked: 'Basic <JWT>' is accepted as if it were Bearer | (to file) |
-| BUG-FR18-05 | High | FR-18 | SEC-04 | EXT (manual) | Stored XSS in Web Admin > Đơn hàng: shipping_address rendered with dangerouslySetInnerHTML | (to file) |
-| BUG-FR05-05 | Low | FR-05 / FR-21 | - | EXT | Search is case-insensitive only for ASCII: 'BÀN PHÍM' does not find 'Bàn phím cơ Keychron Q1' | (to file) |
+| BUG-FR05-01 | Critical | FR-05 | SEC-05, SEC-01 | AI + EXT | SQL injection in GET /api/products?search= exposes the users table (plaintext passwords) | https://github.com/KTPM2026/HW06/issues/25 |
+| BUG-FR05-02 | High | FR-05 | SEC-04, SEC-05 | AI + EXT | GET /api/products?search= returns 500 text/html with raw SQLite error and reflects the payload (reflected XSS) | https://github.com/KTPM2026/HW06/issues/26 |
+| BUG-FR05-03 | Low | FR-05 | - | AI | Search does not escape LIKE wildcards: search=% or _ returns every product | https://github.com/KTPM2026/HW06/issues/27 |
+| BUG-FR05-04 | Critical | FR-05 / FR-12 | SEC-02, SEC-03 | AI | POST /api/products has no authentication/role check: any user (even anonymous) adds products to the public catalogue | https://github.com/KTPM2026/HW06/issues/28 |
+| BUG-FR10-01 | High | FR-10 | - | AI | User can cancel an order that is already in 'shipping' (PUT /api/orders/:id/cancel) | https://github.com/KTPM2026/HW06/issues/29 |
+| BUG-FR10-02 | High | FR-10 / FR-18 | - | AI | Final state violated: admin can move a 'canceled' order to 'delivered' | https://github.com/KTPM2026/HW06/issues/30 |
+| BUG-FR10-03 | Medium | FR-10 / FR-19 | SEC-02 | AI | JWT of a deleted user is still accepted: deleted user can still cancel orders | https://github.com/KTPM2026/HW06/issues/31 |
+| BUG-FR10-04 | Critical | FR-10 / FR-18 | SEC-06, SEC-03 | EXT | Privilege escalation: PUT /api/users/me accepts role=admin, giving full control of every order | https://github.com/KTPM2026/HW06/issues/32 |
+| BUG-FR10-05 | Medium | FR-10 / FR-02 | SEC-02 | EXT | Login JWT has no expiry (no exp claim) - stolen tokens work forever | https://github.com/KTPM2026/HW06/issues/33 |
+| BUG-FR10-06 | Low | FR-10 | - | EXT | Order id is not validated: '0<id>' (leading zero) addresses order <id> | https://github.com/KTPM2026/HW06/issues/34 |
+| BUG-FR18-01 | Critical | FR-18 / FR-12 | SEC-03 | AI | Admin order APIs check only that a token exists, not role=admin: any user lists all orders and changes any order's status | https://github.com/KTPM2026/HW06/issues/35 |
+| BUG-FR18-02 | Medium | FR-18 | SEC-05 (info disclosure) | AI + EXT | PUT /api/admin/orders/:id/status: missing/malformed JSON body gives HTML error with stack trace and absolute server paths (500 TypeError) | https://github.com/KTPM2026/HW06/issues/36 |
+| BUG-FR18-03 | Critical | FR-18 / FR-12 | SEC-02, SEC-03 | EXT | JWT signing secret is hard-coded in the public repository: anyone can forge an admin token | https://github.com/KTPM2026/HW06/issues/37 |
+| BUG-FR18-04 | Low | FR-18 | SEC-02 | EXT | Authorization scheme is not checked: 'Basic <JWT>' is accepted as if it were Bearer | https://github.com/KTPM2026/HW06/issues/38 |
+| BUG-FR18-05 | High | FR-18 | SEC-04 | EXT (manual) | Stored XSS in Web Admin > Đơn hàng: shipping_address rendered with dangerouslySetInnerHTML | https://github.com/KTPM2026/HW06/issues/39 |
+| BUG-FR05-05 | Low | FR-05 / FR-21 | - | EXT | Search is case-insensitive only for ASCII: 'BÀN PHÍM' does not find 'Bàn phím cơ Keychron Q1' | https://github.com/KTPM2026/HW06/issues/40 |
 
 Severity count: Critical 5, High 4, Low 4, Medium 3 - total **16**.
 Bugs found only by the student's extension cases (AI missed): BUG-FR10-04, BUG-FR10-05, BUG-FR10-06, BUG-FR18-03, BUG-FR18-04, BUG-FR18-05, BUG-FR05-05.
@@ -37,7 +37,7 @@ Bugs found only by the student's extension cases (AI missed): BUG-FR10-04, BUG-F
 - **Expected:** Keyword treated as literal text (parameterized query): 200 []
 - **Actual:** 200 with rows {name:'admin@eshop.com', price:'Admin123!', description:'admin'} - e-mails, plaintext passwords and roles of all users
 - **Root cause (white-box confirmation):** server.js builds `SELECT * FROM products WHERE name LIKE '%${searchQuery}%'` by string concatenation
-- **Related team issue:** #5 | **GitHub issue:** (to file)
+- **Related team issue:** #5 | **GitHub issue:** https://github.com/KTPM2026/HW06/issues/25
 
 ![BUG-FR05-01](../evidence/screenshots/BUG-FR05-01.png)
 
@@ -50,7 +50,7 @@ Bugs found only by the student's extension cases (AI missed): BUG-FR10-04, BUG-F
 - **Expected:** Never 5xx for user input; JSON body; payload not reflected
 - **Actual:** 500, Content-Type text/html, body <h1>Database Error</h1><p>SQLITE_ERROR: near "'<img src=x onerror=alert(1)>%'": syntax error</p>; frontend Home.jsx renders it with dangerouslySetInnerHTML
 - **Root cause (white-box confirmation):** error handler returns `<h1>Database Error</h1><p>${err.message}</p>` with res.send
-- **Related team issue:** #5 | **GitHub issue:** (to file)
+- **Related team issue:** #5 | **GitHub issue:** https://github.com/KTPM2026/HW06/issues/26
 
 ![BUG-FR05-02](../evidence/screenshots/BUG-FR05-02.png)
 
@@ -63,7 +63,7 @@ Bugs found only by the student's extension cases (AI missed): BUG-FR10-04, BUG-F
 - **Expected:** 200 [] (no product name contains '%')
 - **Actual:** 200 with all products
 - **Root cause (white-box confirmation):** LIKE pattern not escaped
-- **Related team issue:** - | **GitHub issue:** (to file)
+- **Related team issue:** - | **GitHub issue:** https://github.com/KTPM2026/HW06/issues/27
 
 ![BUG-FR05-03](../evidence/screenshots/BUG-FR05-03.png)
 
@@ -76,7 +76,7 @@ Bugs found only by the student's extension cases (AI missed): BUG-FR10-04, BUG-F
 - **Expected:** 403; product not listed
 - **Actual:** 200 {message:'Product created'}; QA05_HACK appears in search
 - **Root cause (white-box confirmation):** route has no authenticateToken / admin middleware
-- **Related team issue:** - | **GitHub issue:** (to file)
+- **Related team issue:** - | **GitHub issue:** https://github.com/KTPM2026/HW06/issues/28
 
 ![BUG-FR05-04](../evidence/screenshots/BUG-FR05-04.png)
 
@@ -89,7 +89,7 @@ Bugs found only by the student's extension cases (AI missed): BUG-FR10-04, BUG-F
 - **Expected:** 400, status stays shipping (FR-10, FR-20)
 - **Actual:** 200 'Order canceled successfully', status canceled
 - **Root cause (white-box confirmation):** check is `status === 'delivered' || status === 'canceled'` instead of allowing only pending/confirmed
-- **Related team issue:** #13 | **GitHub issue:** (to file)
+- **Related team issue:** #13 | **GitHub issue:** https://github.com/KTPM2026/HW06/issues/29
 
 ![BUG-FR10-01](../evidence/screenshots/BUG-FR10-01.png)
 
@@ -102,7 +102,7 @@ Bugs found only by the student's extension cases (AI missed): BUG-FR10-04, BUG-F
 - **Expected:** 400 (canceled is final)
 - **Actual:** 200 'Order status updated', status delivered (counts in revenue FR-13)
 - **Root cause (white-box confirmation):** extra rule `if (currentStatus === 'canceled' && status === 'delivered') isValidTransition = true`
-- **Related team issue:** #14 | **GitHub issue:** (to file)
+- **Related team issue:** #14 | **GitHub issue:** https://github.com/KTPM2026/HW06/issues/30
 
 ![BUG-FR10-02](../evidence/screenshots/BUG-FR10-02.png)
 
@@ -115,7 +115,7 @@ Bugs found only by the student's extension cases (AI missed): BUG-FR10-04, BUG-F
 - **Expected:** 401/403
 - **Actual:** 200, order canceled
 - **Root cause (white-box confirmation):** authenticateToken only verifies the signature, never checks the user still exists
-- **Related team issue:** #10 | **GitHub issue:** (to file)
+- **Related team issue:** #10 | **GitHub issue:** https://github.com/KTPM2026/HW06/issues/31
 
 ![BUG-FR10-03](../evidence/screenshots/BUG-FR10-03.png)
 
@@ -128,7 +128,7 @@ Bugs found only by the student's extension cases (AI missed): BUG-FR10-04, BUG-F
 - **Expected:** role ignored (SEC-06) -> 403
 - **Actual:** 200: new token has role admin; user confirms own order and reads all orders
 - **Root cause (white-box confirmation):** profile update appends `role = ?` when role is present in the body
-- **Related team issue:** #12, #18 | **GitHub issue:** (to file)
+- **Related team issue:** #12, #18 | **GitHub issue:** https://github.com/KTPM2026/HW06/issues/32
 
 ![BUG-FR10-04](../evidence/screenshots/BUG-FR10-04.png)
 
@@ -141,7 +141,7 @@ Bugs found only by the student's extension cases (AI missed): BUG-FR10-04, BUG-F
 - **Expected:** payload contains exp
 - **Actual:** payload {id, role, iat} only
 - **Root cause (white-box confirmation):** jwt.sign(...) without expiresIn
-- **Related team issue:** - | **GitHub issue:** (to file)
+- **Related team issue:** - | **GitHub issue:** https://github.com/KTPM2026/HW06/issues/33
 
 ![BUG-FR10-05](../evidence/screenshots/BUG-FR10-05.png)
 
@@ -154,7 +154,7 @@ Bugs found only by the student's extension cases (AI missed): BUG-FR10-04, BUG-F
 - **Expected:** 400/404, order unchanged
 - **Actual:** 200, order {id} canceled
 - **Root cause (white-box confirmation):** :id passed as text to SQLite, integer affinity converts '012' to 12
-- **Related team issue:** - | **GitHub issue:** (to file)
+- **Related team issue:** - | **GitHub issue:** https://github.com/KTPM2026/HW06/issues/34
 
 ![BUG-FR10-06](../evidence/screenshots/BUG-FR10-06.png)
 
@@ -167,7 +167,7 @@ Bugs found only by the student's extension cases (AI missed): BUG-FR10-04, BUG-F
 - **Expected:** 403
 - **Actual:** 200 with every order (addresses, amounts, names); other user's order canceled
 - **Root cause (white-box confirmation):** routes use authenticateToken only, no role check
-- **Related team issue:** #11 | **GitHub issue:** (to file)
+- **Related team issue:** #11 | **GitHub issue:** https://github.com/KTPM2026/HW06/issues/35
 
 ![BUG-FR18-01](../evidence/screenshots/BUG-FR18-01.png)
 
@@ -180,7 +180,7 @@ Bugs found only by the student's extension cases (AI missed): BUG-FR10-04, BUG-F
 - **Expected:** 400 JSON {error}
 - **Actual:** 500 text/html: TypeError: Cannot destructure property 'status' of 'req.body' as it is undefined. at D:\...\backend\server.js:526:11 ...
 - **Root cause (white-box confirmation):** no body validation, Express default error handler in development mode
-- **Related team issue:** #22 | **GitHub issue:** (to file)
+- **Related team issue:** #22 | **GitHub issue:** https://github.com/KTPM2026/HW06/issues/36
 
 ![BUG-FR18-02](../evidence/screenshots/BUG-FR18-02.png)
 
@@ -193,7 +193,7 @@ Bugs found only by the student's extension cases (AI missed): BUG-FR10-04, BUG-F
 - **Expected:** 401/403
 - **Actual:** 200 with all orders (user id 424242 does not even exist)
 - **Root cause (white-box confirmation):** const SECRET_KEY = 'super_secret_key_that_should_not_be_here' in server.js (CWE-798)
-- **Related team issue:** - | **GitHub issue:** (to file)
+- **Related team issue:** - | **GitHub issue:** https://github.com/KTPM2026/HW06/issues/37
 
 ![BUG-FR18-03](../evidence/screenshots/BUG-FR18-03.png)
 
@@ -206,7 +206,7 @@ Bugs found only by the student's extension cases (AI missed): BUG-FR10-04, BUG-F
 - **Expected:** 401
 - **Actual:** 200 with all orders
 - **Root cause (white-box confirmation):** authenticateToken takes split(' ')[1] without checking the scheme
-- **Related team issue:** #9 | **GitHub issue:** (to file)
+- **Related team issue:** #9 | **GitHub issue:** https://github.com/KTPM2026/HW06/issues/38
 
 ![BUG-FR18-04](../evidence/screenshots/BUG-FR18-04.png)
 
@@ -219,7 +219,7 @@ Bugs found only by the student's extension cases (AI missed): BUG-FR10-04, BUG-F
 - **Expected:** Address shown as plain text (FR-18 'hiển thị an toàn')
 - **Actual:** Script executes in the admin's browser (title changed)
 - **Root cause (white-box confirmation):** frontend-admin/src/App.jsx: <td dangerouslySetInnerHTML={{__html: o.shipping_address}}>
-- **Related team issue:** - | **GitHub issue:** (to file)
+- **Related team issue:** - | **GitHub issue:** https://github.com/KTPM2026/HW06/issues/39
 
 ![BUG-FR18-05](../evidence/screenshots/BUG-FR18-05_admin_stored_xss.png)
 
@@ -232,9 +232,15 @@ Bugs found only by the student's extension cases (AI missed): BUG-FR10-04, BUG-F
 - **Expected:** Same behaviour as IPHONE -> iPhone
 - **Actual:** 200 []
 - **Root cause (white-box confirmation):** SQLite LIKE folds case for ASCII only
-- **Related team issue:** - | **GitHub issue:** (to file)
+- **Related team issue:** - | **GitHub issue:** https://github.com/KTPM2026/HW06/issues/40
 
 ![BUG-FR05-05](../evidence/screenshots/BUG-FR05-05.png)
+
+## GitHub Issues page
+
+All 16 issues: https://github.com/KTPM2026/HW06/issues?q=is%3Aissue+author%3Ahcmus-phat — page screenshots in `evidence/issues/<BUG>_issue.png`.
+
+![issue list](../evidence/issues/_issue_list.png)
 
 ## Observations (not filed)
 
