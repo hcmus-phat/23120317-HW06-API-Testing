@@ -1,0 +1,79 @@
+name: HW06 API tests (Newman)
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['docs/**', '**.md']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  newman:
+    runs-on: ubuntu-latest
+    env:
+      STUDENT_ID: '23120317'
+    steps:
+      - name: Checkout test repository
+        uses: actions/checkout@v4
+
+      - name: Checkout SUT (ttbhanh/eshop-sut)
+        uses: actions/checkout@v4
+        with:
+          repository: ttbhanh/eshop-sut
+          path: sut
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install SUT backend
+        working-directory: sut/backend
+        run: npm ci
+
+      - name: Start SUT backend on localhost:3000
+        working-directory: sut/backend
+        run: |
+          nohup node server.js > ../../sut-server.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:3000/api/products > /dev/null && echo "SUT is up" && break
+            sleep 1
+          done
+
+      - name: Install Newman + htmlextra reporter
+        run: npm install -g newman newman-reporter-htmlextra
+
+      - name: Build collection from sources
+        run: node postman/build_collection.js
+
+      - name: Run Newman (CI mode, known bugs from ci/known_bugs.txt are skipped)
+        run: |
+          KNOWN=$(grep -v '^#' ci/known_bugs.txt | grep -v '^\s*$' | cut -d' ' -f1 | paste -sd, -)
+          echo "Known bugs skipped in CI: $KNOWN"
+          mkdir -p newman
+          newman run postman/HW06_23120317.postman_collection.json \
+            -e postman/local.postman_environment.json \
+            --env-var "ciMode=true" \
+            --env-var "knownBugs=$KNOWN" \
+            --env-var "studentId=$STUDENT_ID" \
+            -r cli,htmlextra,junit \
+            --reporter-htmlextra-export newman/report.html \
+            --reporter-htmlextra-title "HW06 23120317 - CI run" \
+            --reporter-junit-export newman/junit.xml
+
+      - name: Data-driven run (FR-05 search, CSV data file)
+        if: always()
+        run: |
+          newman run postman/HW06_23120317_FR05_datadriven.postman_collection.json \
+            -e postman/local.postman_environment.json \
+            -d postman/data/fr05_search_data.csv \
+            -r cli,htmlextra \
+            --reporter-htmlextra-export newman/datadriven.html
+
+      - name: Upload Newman reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-reports
+          path: |
+            newman/
+            sut-server.log

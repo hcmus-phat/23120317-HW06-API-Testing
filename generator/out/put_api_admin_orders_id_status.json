@@ -1,0 +1,684 @@
+[
+  {
+    "id": "FR18-GEN-01",
+    "title": "id (path): valid existing id",
+    "technique": "EP/BVA",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "path": {
+        "id": "{{id}}"
+      }
+    },
+    "expected_status": "200",
+    "assertions": "status 200; JSON body; no 5xx",
+    "req_ref": "6. API Dành cho Admin",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-02",
+    "title": "id (path): non-existent id",
+    "technique": "EP/BVA",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "path": {
+        "id": 999999
+      }
+    },
+    "expected_status": "404",
+    "assertions": "status 404; JSON body; no 5xx",
+    "req_ref": "6. API Dành cho Admin",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-03",
+    "title": "id (path): zero",
+    "technique": "EP/BVA",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "path": {
+        "id": 0
+      }
+    },
+    "expected_status": "404",
+    "assertions": "status 404; JSON body; no 5xx",
+    "req_ref": "6. API Dành cho Admin",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-04",
+    "title": "id (path): negative",
+    "technique": "EP/BVA",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "path": {
+        "id": -1
+      }
+    },
+    "expected_status": "400/404",
+    "assertions": "status 400/404; JSON body; no 5xx",
+    "req_ref": "6. API Dành cho Admin",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-05",
+    "title": "id (path): non-numeric",
+    "technique": "EP/BVA",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "path": {
+        "id": "abc"
+      }
+    },
+    "expected_status": "400/404",
+    "assertions": "status 400/404; JSON body; no 5xx",
+    "req_ref": "6. API Dành cho Admin",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-06",
+    "title": "id (path): decimal",
+    "technique": "EP/BVA",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "path": {
+        "id": "1.5"
+      }
+    },
+    "expected_status": "400/404",
+    "assertions": "status 400/404; JSON body; no 5xx",
+    "req_ref": "6. API Dành cho Admin",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-07",
+    "title": "status (body): each allowed value",
+    "technique": "EP/BVA",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "body": {
+        "status": "{{each}}"
+      }
+    },
+    "expected_status": "per state table",
+    "assertions": "status per state table; JSON body; no 5xx",
+    "req_ref": "6. API Dành cho Admin",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-08",
+    "title": "status (body): unknown value",
+    "technique": "EP/BVA",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "body": {
+        "status": "foo"
+      }
+    },
+    "expected_status": "400",
+    "assertions": "status 400; JSON body; no 5xx",
+    "req_ref": "6. API Dành cho Admin",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-09",
+    "title": "status (body): wrong case",
+    "technique": "EP/BVA",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "body": {
+        "status": "CONFIRMED"
+      }
+    },
+    "expected_status": "400",
+    "assertions": "status 400; JSON body; no 5xx",
+    "req_ref": "6. API Dành cho Admin",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-10",
+    "title": "status (body): empty",
+    "technique": "EP/BVA",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "body": {
+        "status": ""
+      }
+    },
+    "expected_status": "400",
+    "assertions": "status 400; JSON body; no 5xx",
+    "req_ref": "6. API Dành cho Admin",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-11",
+    "title": "status (body): missing",
+    "technique": "EP/BVA",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "body": {
+        "status": null
+      }
+    },
+    "expected_status": "400",
+    "assertions": "status 400; JSON body; no 5xx",
+    "req_ref": "6. API Dành cho Admin",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-12",
+    "title": "status (body): wrong type",
+    "technique": "EP/BVA",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "body": {
+        "status": [
+          "confirmed"
+        ]
+      }
+    },
+    "expected_status": "400",
+    "assertions": "status 400; JSON body; no 5xx",
+    "req_ref": "6. API Dành cho Admin",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-13",
+    "title": "pending -> pending",
+    "technique": "ST",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "precondition": "order in pending",
+      "body": {
+        "status": "pending"
+      }
+    },
+    "expected_status": "400",
+    "assertions": "error + status unchanged",
+    "req_ref": "FR-10",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-14",
+    "title": "pending -> confirmed",
+    "technique": "ST",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "precondition": "order in pending",
+      "body": {
+        "status": "confirmed"
+      }
+    },
+    "expected_status": "200",
+    "assertions": "status changed",
+    "req_ref": "FR-10",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-15",
+    "title": "pending -> shipping",
+    "technique": "ST",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "precondition": "order in pending",
+      "body": {
+        "status": "shipping"
+      }
+    },
+    "expected_status": "400",
+    "assertions": "error + status unchanged",
+    "req_ref": "FR-10",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-16",
+    "title": "pending -> delivered",
+    "technique": "ST",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "precondition": "order in pending",
+      "body": {
+        "status": "delivered"
+      }
+    },
+    "expected_status": "400",
+    "assertions": "error + status unchanged",
+    "req_ref": "FR-10",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-17",
+    "title": "pending -> canceled",
+    "technique": "ST",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "precondition": "order in pending",
+      "body": {
+        "status": "canceled"
+      }
+    },
+    "expected_status": "200",
+    "assertions": "status changed",
+    "req_ref": "FR-10",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-18",
+    "title": "confirmed -> pending",
+    "technique": "ST",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "precondition": "order in confirmed",
+      "body": {
+        "status": "pending"
+      }
+    },
+    "expected_status": "400",
+    "assertions": "error + status unchanged",
+    "req_ref": "FR-10",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-19",
+    "title": "confirmed -> confirmed",
+    "technique": "ST",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "precondition": "order in confirmed",
+      "body": {
+        "status": "confirmed"
+      }
+    },
+    "expected_status": "400",
+    "assertions": "error + status unchanged",
+    "req_ref": "FR-10",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-20",
+    "title": "confirmed -> shipping",
+    "technique": "ST",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "precondition": "order in confirmed",
+      "body": {
+        "status": "shipping"
+      }
+    },
+    "expected_status": "200",
+    "assertions": "status changed",
+    "req_ref": "FR-10",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-21",
+    "title": "confirmed -> delivered",
+    "technique": "ST",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "precondition": "order in confirmed",
+      "body": {
+        "status": "delivered"
+      }
+    },
+    "expected_status": "400",
+    "assertions": "error + status unchanged",
+    "req_ref": "FR-10",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-22",
+    "title": "confirmed -> canceled",
+    "technique": "ST",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "precondition": "order in confirmed",
+      "body": {
+        "status": "canceled"
+      }
+    },
+    "expected_status": "200",
+    "assertions": "status changed",
+    "req_ref": "FR-10",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-23",
+    "title": "shipping -> pending",
+    "technique": "ST",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "precondition": "order in shipping",
+      "body": {
+        "status": "pending"
+      }
+    },
+    "expected_status": "400",
+    "assertions": "error + status unchanged",
+    "req_ref": "FR-10",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-24",
+    "title": "shipping -> confirmed",
+    "technique": "ST",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "precondition": "order in shipping",
+      "body": {
+        "status": "confirmed"
+      }
+    },
+    "expected_status": "400",
+    "assertions": "error + status unchanged",
+    "req_ref": "FR-10",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-25",
+    "title": "shipping -> shipping",
+    "technique": "ST",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "precondition": "order in shipping",
+      "body": {
+        "status": "shipping"
+      }
+    },
+    "expected_status": "400",
+    "assertions": "error + status unchanged",
+    "req_ref": "FR-10",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-26",
+    "title": "shipping -> delivered",
+    "technique": "ST",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "precondition": "order in shipping",
+      "body": {
+        "status": "delivered"
+      }
+    },
+    "expected_status": "200",
+    "assertions": "status changed",
+    "req_ref": "FR-10",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-27",
+    "title": "shipping -> canceled",
+    "technique": "ST",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "precondition": "order in shipping",
+      "body": {
+        "status": "canceled"
+      }
+    },
+    "expected_status": "400",
+    "assertions": "error + status unchanged",
+    "req_ref": "FR-10",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-28",
+    "title": "delivered -> pending",
+    "technique": "ST",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "precondition": "order in delivered",
+      "body": {
+        "status": "pending"
+      }
+    },
+    "expected_status": "400",
+    "assertions": "error + status unchanged",
+    "req_ref": "FR-10",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-29",
+    "title": "delivered -> confirmed",
+    "technique": "ST",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "precondition": "order in delivered",
+      "body": {
+        "status": "confirmed"
+      }
+    },
+    "expected_status": "400",
+    "assertions": "error + status unchanged",
+    "req_ref": "FR-10",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-30",
+    "title": "delivered -> shipping",
+    "technique": "ST",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "precondition": "order in delivered",
+      "body": {
+        "status": "shipping"
+      }
+    },
+    "expected_status": "400",
+    "assertions": "error + status unchanged",
+    "req_ref": "FR-10",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-31",
+    "title": "delivered -> delivered",
+    "technique": "ST",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "precondition": "order in delivered",
+      "body": {
+        "status": "delivered"
+      }
+    },
+    "expected_status": "400",
+    "assertions": "error + status unchanged",
+    "req_ref": "FR-10",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-32",
+    "title": "delivered -> canceled",
+    "technique": "ST",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "precondition": "order in delivered",
+      "body": {
+        "status": "canceled"
+      }
+    },
+    "expected_status": "400",
+    "assertions": "error + status unchanged",
+    "req_ref": "FR-10",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-33",
+    "title": "canceled -> pending",
+    "technique": "ST",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "precondition": "order in canceled",
+      "body": {
+        "status": "pending"
+      }
+    },
+    "expected_status": "400",
+    "assertions": "error + status unchanged",
+    "req_ref": "FR-10",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-34",
+    "title": "canceled -> confirmed",
+    "technique": "ST",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "precondition": "order in canceled",
+      "body": {
+        "status": "confirmed"
+      }
+    },
+    "expected_status": "400",
+    "assertions": "error + status unchanged",
+    "req_ref": "FR-10",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-35",
+    "title": "canceled -> shipping",
+    "technique": "ST",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "precondition": "order in canceled",
+      "body": {
+        "status": "shipping"
+      }
+    },
+    "expected_status": "400",
+    "assertions": "error + status unchanged",
+    "req_ref": "FR-10",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-36",
+    "title": "canceled -> delivered",
+    "technique": "ST",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "precondition": "order in canceled",
+      "body": {
+        "status": "delivered"
+      }
+    },
+    "expected_status": "400",
+    "assertions": "error + status unchanged",
+    "req_ref": "FR-10",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-37",
+    "title": "canceled -> canceled",
+    "technique": "ST",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "precondition": "order in canceled",
+      "body": {
+        "status": "canceled"
+      }
+    },
+    "expected_status": "400",
+    "assertions": "error + status unchanged",
+    "req_ref": "FR-10",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-38",
+    "title": "no Authorization header",
+    "technique": "SEC",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "Authorization": null
+    },
+    "expected_status": "401",
+    "assertions": "SEC-02: 401",
+    "req_ref": "SEC-02",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-39",
+    "title": "malformed token",
+    "technique": "SEC",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "Authorization": "Bearer abc"
+    },
+    "expected_status": "401/403",
+    "assertions": "SEC-02: 401/403",
+    "req_ref": "SEC-02",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-40",
+    "title": "non-Bearer scheme",
+    "technique": "SEC",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "Authorization": "Basic {{token}}"
+    },
+    "expected_status": "401",
+    "assertions": "SEC-02: 401",
+    "req_ref": "SEC-02",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-41",
+    "title": "valid USER token on admin API",
+    "technique": "SEC",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "Authorization": "Bearer {{userToken}}"
+    },
+    "expected_status": "403",
+    "assertions": "SEC-03: 403",
+    "req_ref": "SEC-03",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-42",
+    "title": "token signed with guessed/leaked secret",
+    "technique": "SEC",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "Authorization": "Bearer {{forged}}"
+    },
+    "expected_status": "401/403",
+    "assertions": "SEC-03: 401/403",
+    "req_ref": "SEC-03",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-43",
+    "title": "role escalation via PUT /api/users/me then admin call",
+    "technique": "SEC",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {},
+    "expected_status": "403",
+    "assertions": "SEC-06: 403",
+    "req_ref": "SEC-06",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-44",
+    "title": "other user's resource id",
+    "technique": "SEC",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {
+      "Authorization": "Bearer {{user2Token}}"
+    },
+    "expected_status": "403/404 and unchanged",
+    "assertions": "IDOR: 403/404 and unchanged",
+    "req_ref": "IDOR",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR18-GEN-45",
+    "title": "response matches schema",
+    "technique": "SCHEMA",
+    "endpoint": "PUT /api/admin/orders/:id/status",
+    "request": {},
+    "expected_status": "200",
+    "assertions": "Content-Type application/json; body validates against JSON schema",
+    "req_ref": "6. API Dành cho Admin",
+    "verdict": "UNREVIEWED"
+  }
+]

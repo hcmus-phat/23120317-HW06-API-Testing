@@ -1,0 +1,41 @@
+# FR-10 Order State Machine: Step 2 (Domain Partitions, Boundary Values and Schema)
+
+**Base URL:** `http://localhost:3000`
+**Common setup (used in the Preconditions column):**
+- `TOKEN_A`: from `POST /api/login` with `test@eshop.com / Test1234!` (User A, role user).
+- `TOKEN_B`: from a second registered user (User B, role user).
+- `TOKEN_ADMIN`: from `POST /api/login` with `admin@eshop.com / Admin123!`.
+- **"Fresh order in state X"** means: as User A, `POST /api/cart` (1 item), then `POST /api/checkout` gives `{{orderId}}` in `pending`. Then, as admin, call `PUT /api/admin/orders/{{orderId}}/status` once per step (`confirmed` → `shipping` → `delivered`) until state X is reached. Each case uses its own new order.
+- **Read-back oracle:** `GET /api/orders/{{orderId}}` with `TOKEN_A` (or `GET /api/admin/orders`) to check the stored `status` after the call.
+- **Assumed oracles (spec gaps, see step 1 §4–5):** success is 200; an illegal transition is 400 (409/422 also accepted); a missing or invalid token is 401; a foreign order is 403 or 404; a non-existent ID is 404; **never 5xx**; error bodies are JSON with a non-empty `message` or `error` string.
+
+| ID | Title | Technique (EP/BVA/ST/SEC/SCHEMA) | Preconditions | Request (method, URL, headers, body) | Expected status | Expected response / assertions | Requirement ref |
+|---|---|---|---|---|---|---|---|
+| FR10-AI-01 | Owner cancels own `pending` order (valid partition V1 + V3) | EP / ST | Fresh order of User A in `pending` | `PUT /api/orders/{{orderId}}/cancel`<br>`Authorization: Bearer {{TOKEN_A}}`<br>no body | 200 | Body is JSON with a non-empty `message`. Read-back shows `status == "canceled"`. `total_amount`, `user_id` and `shipping_address` are unchanged. | FR-10, API §4.6 |
+| FR10-AI-02 | Owner cancels own `confirmed` order (valid partition V2) | EP / ST | Fresh order of User A, admin set to `confirmed` | `PUT /api/orders/{{orderId}}/cancel`<br>`Authorization: Bearer {{TOKEN_A}}` | 200 | Non-empty `message`. Read-back `status == "canceled"`. | FR-10, FR-20 |
+| FR10-AI-03 | Owner cannot cancel a `shipping` order (invalid partition I1) | EP / ST | Fresh order of User A at `pending→confirmed→shipping` | `PUT /api/orders/{{orderId}}/cancel`<br>`Authorization: Bearer {{TOKEN_A}}` | 400 | Error JSON with a non-empty `message`/`error` explaining the order cannot be cancelled. Read-back `status == "shipping"` (unchanged). | FR-10 ("User không được phép tự hủy" when shipping) |
+| FR10-AI-04 | Owner cannot cancel a `delivered` order (final state, I2) | EP / ST | Fresh order of User A taken to `delivered` | `PUT /api/orders/{{orderId}}/cancel`<br>`Authorization: Bearer {{TOKEN_A}}` | 400 | Error JSON with a non-empty message. Read-back `status == "delivered"`. | FR-10 final states |
+| FR10-AI-05 | Owner cannot cancel an already `canceled` order (double cancel, I3) | EP / ST | Fresh order of User A, already cancelled once via FR10-AI-01 flow | `PUT /api/orders/{{orderId}}/cancel`<br>`Authorization: Bearer {{TOKEN_A}}` (second call) | 400 | Error JSON with a non-empty message ("đơn đã hủy" or similar). Read-back `status == "canceled"`. No 200 "success". | FR-10 final states |
+| FR10-AI-06 | User B cannot cancel User A's `pending` order (IDOR, I4) | SEC / EP | Fresh order of User A in `pending`; `TOKEN_B` valid | `PUT /api/orders/{{orderIdOfA}}/cancel`<br>`Authorization: Bearer {{TOKEN_B}}` | 403 or 404 | Error JSON. Read-back with `TOKEN_A` shows `status == "pending"` (unchanged). | FR-10 ("own order"), FR-11, SEC-02 |
+| FR10-AI-07 | Cancel without an `Authorization` header (I9) | SEC / EP | Fresh order of User A in `pending` | `PUT /api/orders/{{orderId}}/cancel`<br>(no Authorization header) | 401 | Error JSON. Read-back `status == "pending"`. | SEC-02, API §4 |
+| FR10-AI-08 | Cancel with a malformed or tampered token (I11/I12) | SEC / EP | Fresh order of User A in `pending` | `PUT /api/orders/{{orderId}}/cancel`<br>`Authorization: Bearer abc.def.ghi` (also run a variant: `TOKEN_A` with one character changed in the signature) | 401 (403 accepted) | Error JSON. No 500 and no stack trace. Read-back `status == "pending"`. | SEC-02 |
+| FR10-AI-09 | Wrong auth scheme / empty Bearer (I10/I14) | SEC / BVA | Fresh order of User A in `pending` | `PUT /api/orders/{{orderId}}/cancel`<br>Variant a: `Authorization: Bearer ` (empty token)<br>Variant b: `Authorization: {{TOKEN_A}}` (no `Bearer ` prefix) | 401 | Both variants are rejected. Read-back `status == "pending"`. | SEC-02, FR-02 |
+| FR10-AI-10 | Non-existent order ID just above the maximum (I5, BVA max+1) | BVA / EP | Note `{{maxId}}` = the newest order ID from `GET /api/admin/orders`; use `{{maxId}}+1` | `PUT /api/orders/{{maxId+1}}/cancel`<br>`Authorization: Bearer {{TOKEN_A}}` | 404 | Error JSON with a non-empty message. No order is changed (admin list unchanged). | FR-10 ("lỗi với thông báo phù hợp") |
+| FR10-AI-11 | Order ID `0` and `-1` (I6, lower boundary) | BVA | `TOKEN_A` valid | `PUT /api/orders/0/cancel` and `PUT /api/orders/-1/cancel`<br>`Authorization: Bearer {{TOKEN_A}}` | 400 or 404 | Error JSON for both. Never 2xx or 5xx. | FR-10 |
+| FR10-AI-12 | Non-numeric and overflow IDs (I7) | EP / BVA | `TOKEN_A` valid | `PUT /api/orders/abc/cancel`, `PUT /api/orders/1.5/cancel`, `PUT /api/orders/99999999999999999999/cancel`<br>`Authorization: Bearer {{TOKEN_A}}` | 400 or 404 | Error JSON for each. No 500 and no DB error text in the body. | FR-10 |
+| FR10-AI-13 | SQL injection in the `:id` path param (I8) | SEC | User A has ≥ 2 orders in `pending`; note their IDs | `PUT /api/orders/1%20OR%201%3D1/cancel` (also run `1';--`)<br>`Authorization: Bearer {{TOKEN_A}}` | 400 or 404 | Error JSON with no SQL error text. Read-back: **none** of User A's or other users' orders changed to `canceled`. | SEC-05 |
+| FR10-AI-14 | Extra body fields are ignored (I16, mass assignment) | EP / SEC | Fresh order of User A in `pending` | `PUT /api/orders/{{orderId}}/cancel`<br>`Authorization: Bearer {{TOKEN_A}}`<br>`Content-Type: application/json`<br>`{"status":"delivered","user_id":999}` | 200 | Read-back `status == "canceled"` (not `delivered`). `user_id` is unchanged. | FR-10, API §4.6 |
+| FR10-AI-15 | Admin status endpoint rejects a value outside the enum | EP / BVA | Fresh order of User A in `pending` | `PUT /api/admin/orders/{{orderId}}/status`<br>`Authorization: Bearer {{TOKEN_ADMIN}}`<br>Bodies (one request each): `{"status":"CONFIRMED"}`, `{"status":"cancelled"}`, `{"status":""}`, `{"status":null}`, `{}` | 400 | Every variant is rejected with an error message. Read-back `status == "pending"`. | FR-10, FR-18, API §6.2 |
+| FR10-AI-16 | User token cannot drive admin transitions | SEC | Fresh order of User A in `confirmed` | `PUT /api/admin/orders/{{orderId}}/status`<br>`Authorization: Bearer {{TOKEN_A}}`<br>`{"status":"delivered"}` | 403 | Error JSON. Read-back `status == "confirmed"`. | SEC-03, FR-12 |
+| FR10-AI-17 | Schema: successful cancel response | SCHEMA | Fresh order of User A in `pending` | `PUT /api/orders/{{orderId}}/cancel`<br>`Authorization: Bearer {{TOKEN_A}}` | 200 | `Content-Type` contains `application/json`. Body is a JSON object with `message` of type string, non-empty. If an `order` object is returned: `id` integer equals `{{orderId}}`, `status` string `"canceled"`, `total_amount` number, `user_id` integer. No `password` field anywhere. Response time < 2 s. | API §4.6, FR-10 |
+| FR10-AI-18 | Schema: error response for an illegal transition | SCHEMA | Fresh order of User A taken to `delivered` | `PUT /api/orders/{{orderId}}/cancel`<br>`Authorization: Bearer {{TOKEN_A}}` | 400 (4xx) | `Content-Type` contains `application/json`. Body is a JSON object with exactly one of `error` or `message`, of type string, non-empty. No HTML error page, no stack trace (`at `, `.js:`), no SQL text. | FR-10 ("thông báo phù hợp") |
+
+**Coverage summary:**
+- `:id` path param: V1, V2, I1–I8 (FR10-AI-01..06, 10..13).
+- `Authorization` header: V3, I9–I12, I14 (FR10-AI-07..09); admin vs user role (FR10-AI-16).
+- Body: V5 and I16 (FR10-AI-14).
+- Admin `status` enum: invalid values (FR10-AI-15).
+- Schema checks: success and error responses (FR10-AI-17, 18).
+- Full from-state × target transition coverage (the remaining illegal admin transitions) and the ambiguity cases are left for the later steps.
+
+**Total: 18 test cases.**

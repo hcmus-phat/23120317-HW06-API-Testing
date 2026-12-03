@@ -1,0 +1,187 @@
+[
+  {
+    "id": "FR05-GEN-01",
+    "title": "search (query): absent",
+    "technique": "EP/BVA",
+    "endpoint": "GET /api/products",
+    "request": {
+      "query": {
+        "search": null
+      }
+    },
+    "expected_status": "200 all",
+    "assertions": "status 200 all; JSON body; no 5xx",
+    "req_ref": "3. Sản phẩm (Products) & Danh mục (Categories)",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR05-GEN-02",
+    "title": "search (query): empty",
+    "technique": "EP/BVA",
+    "endpoint": "GET /api/products",
+    "request": {
+      "query": {
+        "search": ""
+      }
+    },
+    "expected_status": "200 all",
+    "assertions": "status 200 all; JSON body; no 5xx",
+    "req_ref": "3. Sản phẩm (Products) & Danh mục (Categories)",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR05-GEN-03",
+    "title": "search (query): exact match",
+    "technique": "EP/BVA",
+    "endpoint": "GET /api/products",
+    "request": {
+      "query": {
+        "search": "{{known}}"
+      }
+    },
+    "expected_status": "200 >=1",
+    "assertions": "status 200 >=1; JSON body; no 5xx",
+    "req_ref": "3. Sản phẩm (Products) & Danh mục (Categories)",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR05-GEN-04",
+    "title": "search (query): partial, other case",
+    "technique": "EP/BVA",
+    "endpoint": "GET /api/products",
+    "request": {
+      "query": {
+        "search": "{{known_lower_part}}"
+      }
+    },
+    "expected_status": "200 >=1",
+    "assertions": "status 200 >=1; JSON body; no 5xx",
+    "req_ref": "3. Sản phẩm (Products) & Danh mục (Categories)",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR05-GEN-05",
+    "title": "search (query): no match",
+    "technique": "EP/BVA",
+    "endpoint": "GET /api/products",
+    "request": {
+      "query": {
+        "search": "zzz_no_match"
+      }
+    },
+    "expected_status": "200 []",
+    "assertions": "status 200 []; JSON body; no 5xx",
+    "req_ref": "3. Sản phẩm (Products) & Danh mục (Categories)",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR05-GEN-06",
+    "title": "search (query): 1 char",
+    "technique": "EP/BVA",
+    "endpoint": "GET /api/products",
+    "request": {
+      "query": {
+        "search": "a"
+      }
+    },
+    "expected_status": "200",
+    "assertions": "status 200; JSON body; no 5xx",
+    "req_ref": "3. Sản phẩm (Products) & Danh mục (Categories)",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR05-GEN-07",
+    "title": "search (query): very long 5000",
+    "technique": "EP/BVA",
+    "endpoint": "GET /api/products",
+    "request": {
+      "query": {
+        "search": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa..."
+      }
+    },
+    "expected_status": "200 []",
+    "assertions": "status 200 []; JSON body; no 5xx",
+    "req_ref": "3. Sản phẩm (Products) & Danh mục (Categories)",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR05-GEN-08",
+    "title": "search (query): LIKE wildcard %",
+    "technique": "EP/BVA",
+    "endpoint": "GET /api/products",
+    "request": {
+      "query": {
+        "search": "%"
+      }
+    },
+    "expected_status": "200 literal",
+    "assertions": "status 200 literal; JSON body; no 5xx",
+    "req_ref": "3. Sản phẩm (Products) & Danh mục (Categories)",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR05-GEN-09",
+    "title": "search (query): unicode",
+    "technique": "EP/BVA",
+    "endpoint": "GET /api/products",
+    "request": {
+      "query": {
+        "search": "Điện"
+      }
+    },
+    "expected_status": "200",
+    "assertions": "status 200; JSON body; no 5xx",
+    "req_ref": "3. Sản phẩm (Products) & Danh mục (Categories)",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR05-GEN-10",
+    "title": "SQL injection tautology in text input",
+    "technique": "SEC",
+    "endpoint": "GET /api/products",
+    "request": {
+      "payload": "' OR '1'='1"
+    },
+    "expected_status": "200 [] / 400, never 500",
+    "assertions": "SEC-05: 200 [] / 400, never 500",
+    "req_ref": "SEC-05",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR05-GEN-11",
+    "title": "UNION SELECT from users",
+    "technique": "SEC",
+    "endpoint": "GET /api/products",
+    "request": {
+      "payload": "x' UNION SELECT ... FROM users--"
+    },
+    "expected_status": "no user columns leak",
+    "assertions": "SEC-05: no user columns leak",
+    "req_ref": "SEC-05",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR05-GEN-12",
+    "title": "HTML/script payload reflected",
+    "technique": "SEC",
+    "endpoint": "GET /api/products",
+    "request": {
+      "payload": "<script>alert(1)</script>"
+    },
+    "expected_status": "JSON, never text/html",
+    "assertions": "SEC-04: JSON, never text/html",
+    "req_ref": "SEC-04",
+    "verdict": "UNREVIEWED"
+  },
+  {
+    "id": "FR05-GEN-13",
+    "title": "response matches schema",
+    "technique": "SCHEMA",
+    "endpoint": "GET /api/products",
+    "request": {},
+    "expected_status": "200",
+    "assertions": "Content-Type application/json; body validates against JSON schema",
+    "req_ref": "3. Sản phẩm (Products) & Danh mục (Categories)",
+    "verdict": "UNREVIEWED"
+  }
+]
